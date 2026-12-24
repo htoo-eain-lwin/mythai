@@ -49,7 +49,7 @@ export const LessonsPage = () => {
     const home = to(!reviewing && topic?.isClock ? { part: 'clock' } : {})
     return (
       <div className="mx-auto -mb-16 flex max-w-2xl flex-col gap-3 pt-3">
-        <div className={`flex items-center gap-3 bg-white ${isList ? 'sticky top-0 z-10 py-2' : ''}`}>
+        <div className={`flex items-center gap-3 bg-white ${isList ? 'sticky top-(--header) z-10 py-2' : ''}`}>
           <Link to={isList || reviewing ? home : to({ topic: topic!.id })} aria-label={t('back')} className={arrow}>
             ‹
           </Link>

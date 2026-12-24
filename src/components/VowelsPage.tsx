@@ -67,11 +67,11 @@ export const VowelsPage = () => {
       <table className="mt-4 -ml-1.5 w-[calc(100%+0.75rem)] table-fixed border-separate border-spacing-1.5 text-center">
         <thead>
           <tr>
-            <th scope="col" className="sticky top-16 z-10 w-[29%] bg-white text-left align-bottom text-sm font-extrabold text-quiet">
+            <th scope="col" className="sticky top-(--header) z-10 w-[29%] bg-white text-left align-bottom text-sm font-extrabold text-quiet">
               {t('vowel')}
             </th>
             {lengths.map((length) => (
-              <th key={length} scope="col" className="sticky top-16 z-10 bg-white p-0 pt-2">
+              <th key={length} scope="col" className="sticky top-(--header) z-10 bg-white p-0 pt-2">
                 <div className={`tile px-1 pt-2 pb-3 font-extrabold sm:text-lg ${toneColors[toneOf(length)]}`}>
                   {t(length)}
                   <span className="block text-sm font-medium">

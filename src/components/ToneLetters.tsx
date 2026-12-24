@@ -36,9 +36,9 @@ export const ToneLetters = ({ play, playing }: Props) => {
       <table className="mt-4 -ml-1 w-[calc(100%+0.5rem)] table-fixed border-separate border-spacing-1 text-center">
         <thead>
           <tr>
-            <td className="sticky top-16 z-10 w-[13%] bg-white" />
+            <td className="sticky top-(--header) z-10 w-[13%] bg-white" />
             {tones.map(({ tone, practice }) => (
-              <th key={tone} scope="col" className="sticky top-16 z-10 h-px bg-white p-0 pt-2">
+              <th key={tone} scope="col" className="sticky top-(--header) z-10 h-px bg-white p-0 pt-2">
                 <div className={`tile flex h-full flex-col items-center justify-center gap-x-4 px-1 pt-3 pb-3 text-xs font-extrabold sm:text-sm lg:flex-row lg:text-lg ${toneColors[tone]}`}>
                   <ToneCurve clip={practice} active={false} className="mb-1 w-full max-w-14 sm:max-w-20 sm:px-1 lg:px-0" />
                   {t(`${tone}Tone`)}

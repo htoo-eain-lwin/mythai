@@ -57,9 +57,17 @@
 
 @layer base {
   html {
+    /* The height of the header that stays in view, for what sticks below it. */
+    --header: 3rem;
     scrollbar-gutter: stable;
     /* Keeps what the keyboard lands on clear of the header, and of the bar at the bottom on a phone. */
     scroll-padding-block: 5rem 8rem;
+  }
+
+  @media (width >= 40rem) {
+    html {
+      --header: 4rem;
+    }
   }
 
   /* Burmese stacks marks above and below the line, so Latin line heights make its rows collide. */

@@ -14,9 +14,9 @@ const pages = [
   { path: '/lessons', label: 'lessons' },
 ] as const
 
-const languages: { id: Language; label: string; short: string }[] = [
-  { id: 'en', label: 'English', short: 'EN' },
-  { id: 'my', label: 'မြန်မာ', short: 'MY' },
+const languages: { id: Language; label: string }[] = [
+  { id: 'en', label: 'English' },
+  { id: 'my', label: 'မြန်မာ' },
 ]
 
 const App = () => {
@@ -29,39 +29,37 @@ const App = () => {
 
   return (
     <>
-      {/* The shadow covers the sliver above the bar that shows at a fractional scroll position. */}
-      <header className="sticky top-0 z-20 bg-purple text-white shadow-[0_-2px_var(--color-purple)] [&_:focus-visible]:outline-white">
-        <div className="mx-auto flex h-16 max-w-6xl items-center gap-1 px-4 sm:gap-6 md:gap-8 sm:px-6">
-          <Link to="/" aria-label="My Thai" className="hidden items-center text-3xl leading-none xs:flex">
+      {/* On a phone the first row scrolls away and only the tabs stay. The shadow covers the sliver above the bar that shows at a fractional scroll position. */}
+      <header className="sticky -top-12 z-20 bg-purple text-white shadow-[0_-2px_var(--color-purple)] sm:top-0 [&_:focus-visible]:-outline-offset-2 [&_:focus-visible]:outline-current">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center px-2 sm:h-16 sm:flex-nowrap sm:gap-6 sm:px-6">
+          <Link to="/" aria-label="My Thai" className="flex h-12 items-center px-2 text-3xl leading-none sm:px-0">
             🇹🇭
           </Link>
-          <nav className="flex sm:gap-2">
+          {/* The open tab is white and touches the page, so it reads as part of it. */}
+          <nav className="order-last flex h-12 w-full items-end sm:order-none sm:h-full sm:w-auto sm:gap-1">
             {pages.map(({ path, label }) => (
               <NavLink
                 key={path}
                 to={path}
                 className={({ isActive }) =>
-                  `rounded-md px-1 py-2 text-xs font-extrabold transition-colors sm:px-3 sm:text-sm md:px-4 ${isActive ? 'bg-white text-purple' : 'hover:bg-white/15'}`
+                  `flex h-11 flex-auto items-center justify-center rounded-t-lg px-1 text-sm font-extrabold transition-colors sm:h-12 sm:px-4 md:px-6 md:text-base ${isActive ? 'bg-white text-purple' : 'hover:bg-white/15'}`
                 }
               >
                 {t(label)}
               </NavLink>
             ))}
           </nav>
-          <div role="group" aria-label={t('language')} className="-mr-1 ml-auto flex items-center text-sm sm:gap-1">
-            {/* A phone has room for one, so it shows only the language to switch to. */}
-            {languages.map(({ id, label, short }) => (
+          <div role="group" aria-label={t('language')} className="mr-2 ml-auto flex rounded-md bg-black/25 p-0.5 text-xs sm:mr-0">
+            {languages.map(({ id, label }) => (
               <button
                 key={id}
                 type="button"
                 lang={id}
-                aria-label={label}
                 aria-pressed={id === language}
                 onClick={() => setLanguage(id)}
-                className="px-1 py-2 opacity-70 transition-opacity hover:opacity-100 max-sm:aria-pressed:hidden aria-pressed:font-extrabold aria-pressed:underline aria-pressed:decoration-2 aria-pressed:underline-offset-4 aria-pressed:opacity-100"
+                className="flex h-8 items-center rounded px-3 transition-colors hover:bg-white/10 aria-pressed:bg-white/25 aria-pressed:font-extrabold"
               >
-                <span className="sm:hidden">{short}</span>
-                <span className="hidden sm:inline">{label}</span>
+                {label}
               </button>
             ))}
           </div>
