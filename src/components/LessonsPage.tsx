@@ -17,14 +17,12 @@ const burmese = (number: number) => String(number).replace(/\d/g, (digit) => '�
 
 const allCards = [...new Map(lessons.flatMap(topicsOf).flatMap(({ cards }) => cards.map((card) => [card.thai, card]))).values()]
 const arrow = 'tile grid size-12 shrink-0 place-items-center bg-purple pb-1 text-2xl font-extrabold text-white'
-const textLink = 'font-extrabold underline decoration-2 underline-offset-4'
 
 export const LessonsPage = () => {
   const { language, t } = useLanguage()
   const { play, playing, failed } = useAudio()
-  const { answer, isKnown, isDue } = useProgress()
+  const { learn, isKnown, isDue } = useProgress()
   const [params, setParams] = useSearchParams()
-  const [meaningFirst, setMeaningFirst] = useState(false)
   // Answering changes what is due, so a review keeps the cards it started with.
   const [review, setReview] = useState<Card[]>([])
 
@@ -45,25 +43,21 @@ export const LessonsPage = () => {
   }
 
   if (reviewing || (topicIndex >= 0 && topic)) {
-    const isList = !reviewing && params.get('view') === 'list'
+    const isList = !reviewing && params.get('view') !== 'cards'
     const title = reviewing || !topic ? t('reviewToday') : topic.title[language]
     const next = topics.at(topicIndex + 1)
     const home = to(!reviewing && topic?.isClock ? { part: 'clock' } : {})
     return (
-      <div className={`mx-auto flex max-w-2xl flex-col gap-3 pt-3 ${isList ? '' : '-mb-20 h-[calc(100dvh-4rem)] max-h-[46rem] min-h-[27rem] pb-4'}`}>
-        <div className="flex items-center gap-3">
-          <Link to={home} aria-label={t('back')} className={arrow}>
+      <div className="mx-auto -mb-16 flex max-w-2xl flex-col gap-3 pt-3">
+        <div className={`flex items-center gap-3 bg-white ${isList ? 'sticky top-0 z-10 py-2' : ''}`}>
+          <Link to={isList || reviewing ? home : to({ topic: topic!.id })} aria-label={t('back')} className={arrow}>
             ‹
           </Link>
           <h1 className="grow text-lg leading-snug font-extrabold in-lang-my:leading-[1.7]">{title}</h1>
-          {isList ? (
-            <Link to={to({ topic: topic!.id })} replace className={textLink}>
+          {isList && (
+            <Link to={to({ topic: topic!.id, view: 'cards' })} className="tile shrink-0 bg-yellow px-3 pt-2.5 xs:px-5 pb-3.5 font-extrabold">
               {t('practise')}
             </Link>
-          ) : (
-            <button type="button" onClick={() => setMeaningFirst(!meaningFirst)} className="shrink-0 rounded-md px-2 py-1 text-sm ring-2 ring-rule ring-inset">
-              {t(meaningFirst ? 'meaningFirst' : 'thaiFirst')} ⇄
-            </button>
           )}
         </div>
         {isList && <ToneKey />}
@@ -85,18 +79,13 @@ export const LessonsPage = () => {
             ))}
           </ul>
         ) : (
-          <>
-            <Flashcards key={`${reviewing ? 'review' : `${lesson.id} ${topic!.id}`} ${meaningFirst}`} cards={reviewing ? review : topic!.cards} sound={sound} meaningFirst={meaningFirst} onAnswer={answer}>
-              <Link to={next && !reviewing ? to({ topic: next.id }) : home} replace className="tile bg-yellow px-5 pt-3 pb-4 font-extrabold">
-                {next && !reviewing ? `${t('nextTopic')}: ${next.title[language]}` : t('lessons')}
-              </Link>
-            </Flashcards>
-            {!reviewing && (
-              <Link to={to({ topic: topic!.id, view: 'list' })} replace className="self-center text-sm text-quiet underline underline-offset-4">
-                {t('allWords')}
-              </Link>
-            )}
-          </>
+          <Flashcards
+            key={reviewing ? 'review' : `${lesson.id} ${topic!.id}`}
+            cards={reviewing ? review : topic!.cards}
+            sound={sound}
+            onLearn={learn}
+            next={next && !reviewing ? { to: to({ topic: next.id }), label: `${t('nextTopic')}: ${next.title[language]}` } : { to: home, label: t('lessons') }}
+          />
         )}
         <AudioError show={failed} />
       </div>

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-/** How well each Thai word is known. The step is how many times in a row it came back and was still known. */
+/** Which Thai words have been learned. The step is how many times a word has come back since. */
 type Progress = Record<string, { step: number; due: number }>
 
 const storageKey = 'mythai-progress'
@@ -24,10 +24,10 @@ const readSaved = (): Progress => {
 export const useProgress = () => {
   const [progress, setProgress] = useState(readSaved)
 
-  const answer = (word: string, known: boolean) => {
+  const learn = (word: string) => {
     const before = progress[word]
     // Going over a word again before it is due is fine, but does not count as remembering it for longer.
-    const step = !known ? 0 : before && before.step > 0 && before.due > today() ? before.step : Math.min((before?.step ?? 0) + 1, waits.length - 1)
+    const step = before && before.step > 0 && before.due > today() ? before.step : Math.min((before?.step ?? 0) + 1, waits.length - 1)
     const next = { ...progress, [word]: { step, due: today() + waits[step] } }
     setProgress(next)
     try {
@@ -38,7 +38,7 @@ export const useProgress = () => {
   }
 
   return {
-    answer,
+    learn,
     isKnown: (word: string) => (progress[word]?.step ?? 0) > 0,
     isDue: (word: string) => word in progress && progress[word].due <= today(),
   }
