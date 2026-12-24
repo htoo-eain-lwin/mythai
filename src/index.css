@@ -34,6 +34,8 @@
   --animate-pop: pop 0.35s cubic-bezier(0.3, 1.6, 0.6, 1) both;
 }
 
+@custom-variant in-lang-my (:where(html[lang='my']) &);
+
 /* A solid block that presses down: give it a bg colour and a text colour. */
 @utility tile {
   border-radius: 0.375rem;
