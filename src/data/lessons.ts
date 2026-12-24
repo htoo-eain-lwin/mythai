@@ -9,7 +9,7 @@ export type LessonWord = Both & {
   reading: string
   note?: Both
   audio?: string
-  /** False when the word or its meaning still has to be checked. */
+  /** False when the word or its meaning still has to be checked. It then stays off the site. */
   sure: boolean
 }
 
@@ -29,10 +29,33 @@ export type Lesson = {
 
 const files = import.meta.glob<Omit<Lesson, 'id'>>('./lessons/*.json', { eager: true, import: 'default' })
 
+const join = (a: Both, b: Both): Both => ({ en: `${a.en} · ${b.en}`, my: `${a.my} · ${b.my}` })
+
+/** A class can be split over several recordings. Everything from one day is one lesson. */
+const combine = (a: Lesson, b: Omit<Lesson, 'id'>): Lesson => ({
+  ...a,
+  title: join(a.title, b.title),
+  summary: join(a.summary, b.summary),
+  groups: [...a.groups, ...b.groups],
+  clock: a.clock && b.clock ? { ...a.clock, parts: [...a.clock.parts, ...b.clock.parts], tips: [...a.clock.tips, ...b.clock.tips] } : (a.clock ?? b.clock),
+})
+
+/** Words that nobody has confirmed stay off the site. */
+const confirmed = (groups: Lesson['groups']) =>
+  groups.map((group) => ({ ...group, words: group.words.filter(({ sure }) => sure) })).filter(({ words }) => words.length > 0)
+
+const byDate = new Map<string, Lesson>()
+for (const path of Object.keys(files).sort()) {
+  const lesson = { ...files[path], groups: confirmed(files[path].groups) }
+  const earlier = byDate.get(lesson.date)
+  byDate.set(lesson.date, earlier ? combine(earlier, lesson) : { ...lesson, id: lesson.date })
+}
+
 /** Newest first. */
-export const lessons: Lesson[] = Object.entries(files)
-  .map(([path, lesson]) => ({ ...lesson, id: path.slice('./lessons/'.length, -'.json'.length) }))
-  .sort((a, b) => b.id.localeCompare(a.id))
+export const lessons: Lesson[] = [...byDate.values()].sort((a, b) => b.id.localeCompare(a.id))
+
+/** Links made before lessons were combined end in the recording's number: 2026-12-12_141. */
+export const lessonIndex = (id: string | null) => lessons.findIndex((lesson) => lesson.id === id?.slice(0, 10))
 
 const marks: Record<string, Tone> = { '\u0300': 'low', '\u0302': 'falling', '\u0301': 'high', '\u030c': 'rising' }
 
@@ -47,7 +70,6 @@ export type Card = {
   meaning: Both
   note?: Both
   audio?: string
-  sure: boolean
 }
 
 export type Topic = { id: string; title: Both; cards: Card[]; isClock: boolean }
@@ -58,13 +80,13 @@ export const topicsOf = ({ groups, clock }: Lesson): Topic[] => [
     id: `${index + 1}`,
     title,
     isClock: false,
-    cards: words.map(({ thai, reading, note, audio, sure, en, my }) => ({ thai, reading, note, audio, sure, meaning: { en, my } })),
+    cards: words.map(({ thai, reading, note, audio, en, my }) => ({ thai, reading, note, audio, meaning: { en, my } })),
   })),
   ...(clock?.parts ?? []).map(({ name, rows }, index) => ({
     id: `clock-${index + 1}`,
     title: name,
     isClock: true,
-    cards: rows.map(({ time, thai, reading, audio }) => ({ thai, reading, audio, sure: true, meaning: { en: time, my: time } })),
+    cards: rows.map(({ time, thai, reading, audio }) => ({ thai, reading, audio, meaning: { en: time, my: time } })),
   })),
   ...(clock?.tips.length
     ? [
@@ -72,7 +94,7 @@ export const topicsOf = ({ groups, clock }: Lesson): Topic[] => [
           id: 'clock-minutes',
           title: { en: 'Minutes and half past', my: 'မိနစ် နဲ့ နာရီခွဲ' },
           isClock: true,
-          cards: clock.tips.map(({ thai, audio, en, my }) => ({ thai, audio, sure: true, meaning: { en, my } })),
+          cards: clock.tips.map(({ thai, audio, en, my }) => ({ thai, audio, meaning: { en, my } })),
         },
       ]
     : []),

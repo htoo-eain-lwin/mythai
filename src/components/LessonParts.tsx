@@ -51,11 +51,10 @@ export const Speaker = ({ card, sound }: { card: Card; sound: Sound }) => {
 }
 
 export const Meaning = ({ card, large = false }: { card: Card; large?: boolean }) => {
-  const { language, t } = useLanguage()
+  const { language } = useLanguage()
   return (
     <div>
       <p className={large ? 'text-2xl font-extrabold text-balance' : 'text-lg'}>{card.meaning[language]}</p>
-      {!card.sure && <p className="mt-1 inline-block rounded-md border-2 border-red px-2 text-sm">{t('notChecked')}</p>}
       {card.note && <p className="mt-1 text-sm text-quiet">{card.note[language]}</p>}
     </div>
   )

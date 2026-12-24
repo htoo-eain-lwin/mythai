@@ -1,5 +1,5 @@
 import { consonants } from '../data/consonants'
-import { lessons, topicsOf } from '../data/lessons'
+import { lessonIndex, lessons, topicsOf } from '../data/lessons'
 import { soundsIn, spellTone, toneRules, tones } from '../data/tones'
 import { vowels } from '../data/vowels'
 
@@ -19,7 +19,7 @@ const soundsOn = (path: string, lessonId: string | null): string[] => {
         ...groups.flatMap((id) => Object.values(toneRules[id]).map(({ slug }) => slug)),
       ].map((slug) => `audio/tones/${slug}.mp3`)
     case '/lessons': {
-      const lesson = lessons.find(({ id }) => id === lessonId) ?? lessons[0]
+      const lesson = lessons[Math.max(lessonIndex(lessonId), 0)]
       return topicsOf(lesson).flatMap(({ cards }) => cards.flatMap(({ audio }) => audio ?? []))
     }
     default:

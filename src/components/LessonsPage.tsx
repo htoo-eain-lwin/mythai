@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { lessons, topicsOf, type Card, type Lesson, type Topic } from '../data/lessons'
+import { lessonIndex, lessons, topicsOf, type Card, type Lesson, type Topic } from '../data/lessons'
 import { useLanguage } from '../lib/language'
 import { useProgress } from '../lib/progress'
 import { useAudio } from '../lib/useAudio'
@@ -26,8 +26,7 @@ export const LessonsPage = () => {
   // Answering changes what is due, so a review keeps the cards it started with.
   const [review, setReview] = useState<Card[]>([])
 
-  const found = lessons.findIndex(({ id }) => id === params.get('lesson'))
-  const position = Math.max(found, 0)
+  const position = Math.max(lessonIndex(params.get('lesson')), 0)
   const lesson = lessons[position]
   const topics = topicsOf(lesson)
   const topicIndex = topics.findIndex(({ id }) => id === params.get('topic'))
