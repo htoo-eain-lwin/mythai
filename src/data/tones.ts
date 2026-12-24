@@ -1,4 +1,4 @@
-import type { ConsonantClass } from './consonants'
+import { consonants, type ConsonantClass } from './consonants'
 import type { Tone } from './vowels'
 
 export type ToneClip = {
@@ -98,11 +98,14 @@ const initialSounds: Record<string, string> = {
 }
 export const soundOf = (letter: string) => Object.keys(initialSounds).find((sound) => initialSounds[sound].includes(letter)) ?? ''
 
+/** The letters of a group by how they sound, the everyday letter first: ท ธ ฑ ฒ. */
+export const soundsIn = (group: ConsonantClass) => {
+  const letters = consonants.filter((consonant) => consonant.class === group).map(({ letter }) => letter)
+  return [...new Set(letters.map(soundOf))].map((sound) => ({ sound, letters: [...initialSounds[sound]].filter((letter) => letters.includes(letter)) }))
+}
+
 const highLetters: Record<string, string> = { kh: 'ข', ch: 'ฉ', th: 'ถ', ph: 'ผ', f: 'ฝ', s: 'ส', h: 'ห' }
 const lowLetters: Record<string, string> = { kh: 'ค', ch: 'ช', th: 'ท', ph: 'พ', f: 'ฟ', s: 'ซ', h: 'ฮ' }
-
-/** ณ and ฬ are never written after ห, so the everyday letter of the same sound takes their place. */
-const afterHo: Record<string, string> = { ณ: 'น', ฬ: 'ล' }
 
 const ownMarks: Record<ConsonantClass, Partial<Record<Tone, string>>> = {
   middle: { mid: '', low: '่', falling: '้', high: '๊', rising: '๋' },
@@ -120,7 +123,7 @@ export const spellTone = (letter: string, group: ConsonantClass, tone: Tone): { 
   const sound = soundOf(letter)
   return group === 'high'
     ? { thai: `${lowLetters[sound]}${ownMarks.low[tone]}า`, borrowed: true }
-    : { thai: `${highLetters[sound] ?? `ห${afterHo[letter] ?? letter}`}${ownMarks.high[tone]}า`, borrowed: true }
+    : { thai: `${highLetters[sound] ?? `ห${letter}`}${ownMarks.high[tone]}า`, borrowed: true }
 }
 
 /** The tone rules, each with a syllable that follows it. Only middle class letters take ๊ and ๋. */

@@ -77,7 +77,7 @@ export const VowelsPage = () => {
                         <span lang="th" className="block font-thai text-5xl leading-[1.5] font-bold">
                           {example.letter}
                         </span>
-                        <span className="block sm:text-lg">{t('group')}</span>
+                        <span className="block sm:text-lg">{t(example.class)}</span>
                         <span className="block font-medium">
                           {t('tone')}: {t(`${tones[index]}Tone`)}
                         </span>

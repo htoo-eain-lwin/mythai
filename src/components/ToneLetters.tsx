@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { consonants, type ConsonantClass } from '../data/consonants'
-import { soundOf, spellTone, tones } from '../data/tones'
+import type { ConsonantClass } from '../data/consonants'
+import { soundsIn, spellTone, tones } from '../data/tones'
 import { useLanguage } from '../lib/language'
 import { toneColors } from '../lib/toneColors'
 import { Phrases } from './Phrases'
@@ -10,11 +10,10 @@ import { ThaiText } from './ThaiText'
 import { ToneCurve } from './ToneCurve'
 
 const classes: ConsonantClass[] = ['middle', 'high', 'low']
-const inClass = (id: ConsonantClass) => consonants.filter((consonant) => consonant.class === id)
 
 type Props = { play: (src: string) => void; playing: string | null }
 
-/** Every consonant with า in all five tones, always in the same order. */
+/** Every consonant sound with า in all five tones, always in the same order. Letters that sound the same share a row. */
 export const ToneLetters = ({ play, playing }: Props) => {
   const { t } = useLanguage()
   const [selected, setSelected] = useState<ConsonantClass>('middle')
@@ -29,7 +28,7 @@ export const ToneLetters = ({ play, playing }: Props) => {
         label={t('letterTones')}
         selected={selected}
         onSelect={setSelected}
-        tabs={classes.map((id) => ({ id, label: t(id), count: inClass(id).length, color: 'bg-ink text-white' }))}
+        tabs={classes.map((id) => ({ id, label: t(id), color: 'bg-ink text-white' }))}
       />
       <p className="mt-4 max-w-prose">
         <ThaiText text={t(`${selected}Rule`)} />
@@ -49,18 +48,22 @@ export const ToneLetters = ({ play, playing }: Props) => {
           </tr>
         </thead>
         <tbody>
-          {inClass(selected).map(({ letter }) => (
-            <tr key={letter}>
+          {soundsIn(selected).map(({ sound, letters: [letter, ...others] }) => (
+            <tr key={sound}>
               <th scope="row" className="py-1 text-left font-medium">
                 <span lang="th" className="block font-thai text-3xl leading-[1.6] font-bold sm:text-4xl sm:leading-[1.6]">
                   {letter}
                 </span>
-                <span className="text-xs text-quiet sm:text-sm">{soundOf(letter)}aa</span>
+                {others.length > 0 && (
+                  <span lang="th" className="-mt-1 block font-thai text-xs leading-[1.6] font-semibold whitespace-nowrap xs:text-base xs:leading-[1.6] sm:text-xl sm:leading-[1.6]">
+                    {others.join(' ')}
+                  </span>
+                )}
+                <span className="text-xs text-quiet sm:text-sm">{sound}aa</span>
               </th>
               {tones.map(({ tone }) => {
                 const { thai, borrowed } = spellTone(letter, selected, tone)
-                // The part after # keeps apart letters that share a recording, such as ด and ฎ.
-                const src = `audio/tones/${soundOf(letter)}aa-${tone}.mp3#${letter}`
+                const src = `audio/tones/${sound}aa-${tone}.mp3#letters`
                 return (
                   <td key={tone} className="h-px p-0">
                     <button

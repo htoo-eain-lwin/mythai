@@ -1,4 +1,4 @@
-type Tab<Id extends string> = { id: Id; label: string; count: number; color?: string }
+type Tab<Id extends string> = { id: Id; label: string; count?: number; color?: string }
 
 type Props<Id extends string> = { label: string; tabs: Tab<Id>[]; selected: Id; onSelect: (id: Id) => void }
 
@@ -13,7 +13,7 @@ export const Tabs = <Id extends string>({ label, tabs, selected, onSelect }: Pro
         onClick={() => onSelect(id)}
         className={`tile px-3 pt-2 pb-3 text-sm font-extrabold sm:px-5 ${id === selected ? color : 'bg-rule text-ink'}`}
       >
-        {label} <span className="font-medium tabular-nums opacity-80">{count}</span>
+        {label} {count !== undefined && <span className="font-medium tabular-nums opacity-80">{count}</span>}
       </button>
     ))}
   </div>

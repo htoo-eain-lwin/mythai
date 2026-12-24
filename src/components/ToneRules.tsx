@@ -70,12 +70,12 @@ export const ToneRules = ({ play, isPlaying }: Props) => {
                   <span lang="th" className="block font-thai text-4xl leading-relaxed font-bold">
                     {letter}
                   </span>
-                  <span className="block text-sm font-extrabold">{t('group')}</span>
+                  <span className="block text-sm font-extrabold">{t(id)}</span>
                 </button>
               ))}
             </div>
             <p className="mt-2 text-sm text-quiet">
-              <ThaiText text={t(`${selectedClass}Book`)} />{' '}
+              {t(`${selectedClass}Book`)}{' '}
               <Link to={`/consonants?class=${selectedClass}`} className="font-medium text-ink underline decoration-2 underline-offset-4">
                 {t('seeLetters')}
               </Link>
@@ -113,7 +113,7 @@ export const ToneRules = ({ play, isPlaying }: Props) => {
           <span className="min-w-0 grow" aria-live="polite">
             <span className="block text-lg font-extrabold sm:text-3xl">{t(`${result.tone}Tone`)}</span>
             <span className="block text-xs font-medium sm:text-sm">
-              <ThaiText text={t(selectedClass)} /> + {t(spelling)}
+              {t(selectedClass)} + {t(spelling)}
             </span>
             <span className="block text-xs font-medium sm:text-sm">
               {result.sound} · {result.meaning?.[language] ?? t('practiceSound')}
@@ -140,7 +140,7 @@ export const ToneRules = ({ play, isPlaying }: Props) => {
               <td />
               {classes.map(({ id }) => (
                 <th key={id} scope="col" className="px-1 py-3 font-extrabold">
-                  <ThaiText text={t(id)} />
+                  {t(id)}
                 </th>
               ))}
             </tr>
