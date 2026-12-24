@@ -1,33 +1,24 @@
 import type { ToneClip } from '../data/tones'
+import type { Tone } from '../data/vowels'
 
-const width = 100
-const height = 80
-const seconds = 0.46
-const highest = 5
-const lowest = -7.5
-const yOf = (semitones: number) => ((highest - semitones) / (highest - lowest)) * height
-
-/** A smooth line through the measured points: each point steers the curve and the midpoints join it up. */
-const pathOf = ({ duration, pitch }: ToneClip) => {
-  const points = pitch.map((semitones, index) => [
-    3 + (index / (pitch.length - 1)) * (duration / seconds) * (width - 6),
-    yOf(semitones),
-  ])
-  const [first, ...rest] = points
-  const last = rest[rest.length - 1]
-  const curves = rest.slice(0, -1).map(([x, y], index) => {
-    const [nextX, nextY] = rest[index + 1]
-    return `Q${x} ${y} ${(x + nextX) / 2} ${(y + nextY) / 2}`
-  })
-  return `M${first}${curves.join('')}L${last}`
+/**
+ * The shape of each tone the way textbooks draw it, high voice at the top. A recording drifts down at the end of every
+ * syllable, which makes a measured mid tone look like a low one.
+ */
+const shapes: Record<Tone, string> = {
+  mid: 'M5 40H95',
+  low: 'M5 52C30 66 60 70 95 71',
+  falling: 'M5 20C35 4 55 10 95 70',
+  high: 'M5 28C40 34 65 28 95 7',
+  rising: 'M5 56C35 82 60 78 95 14',
 }
 
-/** The clip's own pitch, on one scale for every clip. It is drawn in time with the voice while the clip plays. */
+/** Drawn in time with the voice while the clip plays. The thin line is the middle of the voice. */
 export const ToneCurve = ({ clip, active, className }: { clip: ToneClip; active: boolean; className: string }) => {
-  const d = pathOf(clip)
+  const d = shapes[clip.tone]
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} className={`overflow-visible ${className}`} fill="none" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={`M0 ${yOf(0)}H${width}`} className="stroke-current opacity-40" strokeWidth="1" />
+    <svg viewBox="0 0 100 80" className={`overflow-visible ${className}`} fill="none" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M0 40H100" className="stroke-current opacity-40" strokeWidth="1" />
       <path d={d} className={active ? 'stroke-current opacity-30 motion-reduce:opacity-100' : 'stroke-current'} />
       {active && (
         <path

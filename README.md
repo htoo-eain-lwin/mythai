@@ -25,7 +25,7 @@ npm run dev
 - `public/audio/vowels/<middle|high|low>/<slug>.mp3` says one syllable of the vowel table, such as กะ, ขะ or คะ. The four standalone vowels sit directly in `public/audio/vowels`.
 - `public/audio/tones/<slug>.mp3` says one syllable for the Tones page. `<sound>aa-<tone>.mp3` serves every letter with that sound, so ด and ฎ share `daa-mid.mp3`. The five ก clips are cut from one take of "กา, ก่า, ก้า, ก๊า, ก๋า", because the voice says ก๊า alone with the wrong tone.
 
-The Tones page draws the pitch measured in each clip (`src/data/tones.ts`), so a new recording needs new numbers there.
+The tone lines are the simple textbook shapes, not measurements (`src/components/ToneCurve.tsx`). They are drawn in time with the voice, so a new recording needs its start and length in `src/data/tones.ts`.
 
 The clips are synthetic: Microsoft's Thai neural voice (Premwadee), through the unofficial `edge-tts` client. Check Microsoft's terms before any commercial use.
 

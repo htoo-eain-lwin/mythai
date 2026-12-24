@@ -55,8 +55,10 @@ const text = {
     nextTopic: 'Next topic',
     oneMoreTime: 'One more time',
     fiveTones: 'One syllable, five tones',
-    fiveTonesIntro: 'In Thai, a different tone makes a different word. Tap a syllable, listen to how the voice goes up or down, then say it yourself.',
-    midOrLow: 'Mid or low? Both drift down a little, but low sinks deeper.',
+    fiveTonesIntro: 'The letter stays the same and only the tone mark changes. The line shows how the voice moves. Tap a syllable, listen, then say it yourself.',
+    fiveWords: 'Change the tone, change the word',
+    fiveWordsIntro: 'All five words below sound like “khaa”. Only the tone is different, and so is the meaning. Some are written with ข and some with ค, but both letters make the same “kh” sound.',
+    midOrLow: 'Mid or low? Mid stays nearly level. Low sinks down.',
     highOrRising: 'High or rising? Both go up at the end, but rising dips much lower first.',
     letterTones: 'Tones, letter by letter',
     letterTonesIntro: 'Every row has the same five tones in the same order. Tap along a row and repeat each one. Letters that sound the same share a row. Everything is written with า (aa).',
@@ -152,8 +154,10 @@ const text = {
     nextTopic: 'နောက်ခေါင်းစဉ်',
     oneMoreTime: 'တစ်ခါ ပြန်လုပ်မယ်',
     fiveTones: 'စာလုံးတစ်လုံး၊ အသံ ငါးမျိုး',
-    fiveTonesIntro: 'ထိုင်းစကားမှာ အသံ အတက်အကျ ပြောင်းရင် အဓိပ္ပာယ်လည်း ပြောင်းသွားပါတယ်။ စာလုံးကို နှိပ်ပြီး အသံ ဘယ်လို တက်သလဲ၊ ဘယ်လို ကျသလဲ နားထောင်ပါ။ ပြီးရင် လိုက်ဆိုကြည့်ပါ။',
-    midOrLow: '“အလယ်” နဲ့ “အနိမ့်” ဘာကွာလဲ။ နှစ်မျိုးလုံး နည်းနည်း ကျသွားပေမဲ့ “အနိမ့်” က ပိုနိမ့်တဲ့အထိ ဆင်းသွားပါတယ်။',
+    fiveTonesIntro: 'ဗျည်းက အတူတူပါပဲ။ အပေါ်က အသံအမှတ်အသားပဲ ပြောင်းသွားပါတယ်။ မျဉ်းက အသံ ဘယ်လို တက်သလဲ၊ ဘယ်လို ကျသလဲ ပြထားတာပါ။ စာလုံးကို နှိပ်ပြီး နားထောင်ပါ။ ပြီးရင် လိုက်ဆိုကြည့်ပါ။',
+    fiveWords: 'အသံပြောင်းရင် အဓိပ္ပာယ်လည်း ပြောင်းတယ်',
+    fiveWordsIntro: 'အောက်က စကားလုံး ငါးလုံးစလုံးက “khaa” လို့ ထွက်ပါတယ်။ အသံ အတက်အကျပဲ ကွာပြီး အဓိပ္ပာယ်တွေ မတူကြပါဘူး။ တချို့ကို ข နဲ့ ရေးပြီး တချို့ကို ค နဲ့ ရေးပေမဲ့ နှစ်လုံးစလုံး “kh” လို့ပဲ အသံထွက်ပါတယ်။',
+    midOrLow: '“အလယ်” နဲ့ “အနိမ့်” ဘာကွာလဲ။ “အလယ်” က အသံ ညီညီလေး ရှိနေပြီး “အနိမ့်” က အောက်ကို ဆင်းသွားပါတယ်။',
     highOrRising: '“အမြင့်” နဲ့ “အတက်” ဘာကွာလဲ။ နှစ်မျိုးလုံး အဆုံးမှာ တက်ပေမဲ့ “အတက်” က အရင် အများကြီး နိမ့်သွားပြီးမှ ပြန်တက်ပါတယ်။',
     letterTones: 'ဗျည်းအလိုက် အသံများ',
     letterTonesIntro: 'အတန်းတိုင်းမှာ အသံငါးမျိုးကို အစဉ်တူ စီထားပါတယ်။ ဘယ်ကနေ ညာကို တစ်ခုချင်း နှိပ်ပြီး လိုက်ဆိုပါ။ အသံတူတဲ့ ဗျည်းတွေကို တစ်တန်းတည်း စုထားပါတယ်။ အားလုံးကို า (အာ) နဲ့ ရေးထားပါတယ်။',
@@ -201,13 +205,14 @@ const text = {
 
 export type TextKey = keyof (typeof text)['en']
 
-const storageKey = 'mythai-language'
+// Not the older 'mythai-language', which was saved as English on a first visit without anyone choosing it.
+const storageKey = 'mythai-chosen-language'
 
 const readSaved = (): Language => {
   try {
-    return localStorage.getItem(storageKey) === 'my' ? 'my' : 'en'
+    return localStorage.getItem(storageKey) === 'en' ? 'en' : 'my'
   } catch {
-    return 'en'
+    return 'my'
   }
 }
 
@@ -216,16 +221,20 @@ type LanguageContext = { language: Language; setLanguage: (language: Language) =
 const Context = createContext<LanguageContext | null>(null)
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [language, setLanguage] = useState<Language>(readSaved)
+  const [language, setShown] = useState<Language>(readSaved)
 
   useEffect(() => {
     document.documentElement.lang = language
+  }, [language])
+
+  const setLanguage = (chosen: Language) => {
+    setShown(chosen)
     try {
-      localStorage.setItem(storageKey, language)
+      localStorage.setItem(storageKey, chosen)
     } catch {
       // Private browsing can block storage; the choice then lasts until the page closes.
     }
-  }, [language])
+  }
 
   return <Context value={{ language, setLanguage, t: (key) => text[language][key] }}>{children}</Context>
 }
