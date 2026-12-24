@@ -28,6 +28,7 @@
           "reading": "boo",
           "en": "ribbon, bow",
           "my": "ဖဲပြား",
+          "audio": "audio/lessons/4f49ca421e89.mp3",
           "sure": true,
           "note": {
             "en": "Often also spelled โบว์.",
@@ -58,6 +59,7 @@
           "reading": "chuu khɔɔ",
           "en": "to stretch the neck up",
           "my": "လည်ပင်းထောင်တယ်",
+          "audio": "audio/lessons/35e988c360c1.mp3",
           "sure": true
         },
         {
@@ -92,6 +94,7 @@
           "reading": "bay buaa",
           "en": "lotus leaf",
           "my": "ကြာရွက်",
+          "audio": "audio/lessons/21dbacf56145.mp3",
           "sure": true,
           "note": {
             "en": "ใบ (bay) = leaf. บัว (buaa) = lotus.",
@@ -267,6 +270,7 @@
           "reading": "an níi phaa sǎa thay phûut yang ngay",
           "en": "how do you say this in Thai?",
           "my": "ဒါကို ထိုင်းလို ဘယ်လိုပြောလဲ",
+          "audio": "audio/lessons/2a17912fb5b5.mp3",
           "sure": true
         },
         {
@@ -425,6 +429,7 @@
           "reading": "mây dây kin khâaw ləəy",
           "en": "didn't eat at all",
           "my": "ထမင်း လုံးဝ မစားခဲ့ဘူး",
+          "audio": "audio/lessons/f5a28d3e32f1.mp3",
           "sure": true
         },
         {
@@ -432,6 +437,7 @@
           "reading": "kin lâw",
           "en": "to drink alcohol",
           "my": "အရက်သောက်တယ်",
+          "audio": "audio/lessons/2508a332fc75.mp3",
           "sure": true
         },
         {
@@ -447,6 +453,7 @@
           "reading": "mòt lɛ́ɛw",
           "en": "all gone, finished",
           "my": "ကုန်သွားပြီ",
+          "audio": "audio/lessons/13efb164659a.mp3",
           "sure": true,
           "note": {
             "en": "Add a verb in front: ขายหมดแล้ว = sold out, กินหมดแล้ว = eaten up.",
@@ -692,6 +699,7 @@
           "reading": "tham aa hǎan / tham kàp khâaw",
           "en": "to cook",
           "my": "ဟင်းချက်တယ်",
+          "audio": "audio/lessons/8d217a880721.mp3",
           "sure": true,
           "note": {
             "en": "Both mean the same.",
@@ -723,6 +731,7 @@
           "reading": "thǔu bâan",
           "en": "to mop the floor",
           "my": "ကြမ်းတိုက်တယ်",
+          "audio": "audio/lessons/c1ed69178b30.mp3",
           "sure": true
         },
         {
@@ -730,6 +739,7 @@
           "reading": "láang hɔ̂ɔng náam / khàt hɔ̂ɔng náam",
           "en": "to clean the toilet / to scrub the toilet",
           "my": "အိမ်သာဆေးတယ် / အိမ်သာတိုက်တယ်",
+          "audio": "audio/lessons/464d940e76a2.mp3",
           "sure": true
         }
       ]
@@ -788,6 +798,7 @@
           "reading": "kèp phâa",
           "en": "to bring in or put away clothes",
           "my": "အဝတ်သိမ်းတယ်",
+          "audio": "audio/lessons/3ca10b6cd757.mp3",
           "sure": true
         },
         {

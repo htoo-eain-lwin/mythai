@@ -110,6 +110,7 @@
           "reading": "pay",
           "en": "to go",
           "my": "သွားတယ်",
+          "audio": "audio/lessons/ed56a62b357b.mp3",
           "sure": true
         },
         {
@@ -268,6 +269,7 @@
           "reading": "tham",
           "en": "to do, to make",
           "my": "လုပ်တယ်",
+          "audio": "audio/lessons/012a49a1ab33.mp3",
           "sure": true
         },
         {
@@ -502,6 +504,7 @@
           "reading": "khray",
           "en": "who?",
           "my": "ဘယ်သူလဲ",
+          "audio": "audio/lessons/7763561eb358.mp3",
           "sure": true,
           "note": {
             "en": "คนนี้เป็นใคร = Who is this person?",
@@ -644,6 +647,7 @@
           "reading": "tàang tàang",
           "en": "various, all kinds of",
           "my": "အမျိုးမျိုး",
+          "audio": "audio/lessons/53dc97dcbf14.mp3",
           "sure": true,
           "note": {
             "en": "ๆ means say the word twice.",
@@ -707,6 +711,7 @@
           "reading": "tǔaa",
           "en": "ticket",
           "my": "လက်မှတ်",
+          "audio": "audio/lessons/885ff4ab31ea.mp3",
           "sure": true,
           "note": {
             "en": "Add the transport after it: ตั๋วรถไฟ = train ticket, ตั๋วเครื่องบิน = plane ticket.",
@@ -772,6 +777,7 @@
           "reading": "an",
           "en": "counting word for small things",
           "my": "ခု",
+          "audio": "audio/lessons/497940c1437d.mp3",
           "sure": true
         },
         {
@@ -807,6 +813,7 @@
           "reading": "wan yùt hâa wan",
           "en": "five days off",
           "my": "အားလပ်ရက် ၅ ရက်",
+          "audio": "audio/lessons/6baa77c6129c.mp3",
           "sure": true
         },
         {
@@ -834,6 +841,7 @@
           "reading": "plaa hâa tuaa",
           "en": "five fish",
           "my": "ငါး ငါးကောင်",
+          "audio": "audio/lessons/27900baec0d4.mp3",
           "sure": true
         },
         {
@@ -841,6 +849,7 @@
           "reading": "ngəən sìp bàat",
           "en": "ten baht",
           "my": "ငွေ ၁၀ ဘတ်",
+          "audio": "audio/lessons/1cffcbd8f229.mp3",
           "sure": true
         },
         {

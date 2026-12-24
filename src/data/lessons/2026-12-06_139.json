@@ -47,6 +47,7 @@
           "reading": "khɔ̌ɔng cháy",
           "en": "everyday items",
           "my": "အသုံးအဆောင် ပစ္စည်း",
+          "audio": "audio/lessons/5816fd63218c.mp3",
           "sure": true
         },
         {
@@ -145,6 +146,7 @@
           "reading": "wee laa nǎy",
           "en": "what time, when?",
           "my": "ဘယ်အချိန်လဲ",
+          "audio": "audio/lessons/3f9849670a69.mp3",
           "sure": true,
           "note": {
             "en": "Means the same as ตอนไหน.",
@@ -224,6 +226,7 @@
           "reading": "raw",
           "en": "we",
           "my": "ငါတို့၊ ကျွန်တော်တို့",
+          "audio": "audio/lessons/f82494e8cdb2.mp3",
           "sure": true
         },
         {
@@ -319,6 +322,7 @@
           "reading": "phûu yǐng thîi nâa rák",
           "en": "a girl who is cute",
           "my": "ချစ်စရာကောင်းတဲ့ ကောင်မလေး",
+          "audio": "audio/lessons/1a5d2dd52237.mp3",
           "sure": true,
           "note": {
             "en": "ที่ (thîi) links a thing to its description, like တဲ့ in Burmese. The order is the reverse of Burmese.",
@@ -342,6 +346,7 @@
           "reading": "sɨ̂aa thîi phǒm yàak dây",
           "en": "the shirt I want",
           "my": "ကျွန်တော် လိုချင်တဲ့ အင်္ကျီ",
+          "audio": "audio/lessons/0514b2d5ef42.mp3",
           "sure": true
         },
         {
@@ -361,6 +366,7 @@
           "reading": "phǒm sân",
           "en": "short hair",
           "my": "ဆံပင်တို",
+          "audio": "audio/lessons/7499a972cddb.mp3",
           "sure": true
         }
       ]
@@ -388,6 +394,7 @@
           "reading": "lɛ́ɛw rɨ̌ɨ yang / lɛ́ɛw yang",
           "en": "...yet? done or not?",
           "my": "ပြီးပြီလား",
+          "audio": "audio/lessons/aa47f944c5c5.mp3",
           "sure": true,
           "note": {
             "en": "The second form is the short one: กินแล้วยัง.",
@@ -411,6 +418,7 @@
           "reading": "yang mây dây tham",
           "en": "have not done it yet",
           "my": "မလုပ်ရသေးဘူး",
+          "audio": "audio/lessons/9c8084855420.mp3",
           "sure": true,
           "note": {
             "en": "ยังไม่ได้ + verb = have not had the chance yet: ยังไม่ได้ไป.",
@@ -564,6 +572,7 @@
           "reading": "khəəy phûut kàp khon thay",
           "en": "have talked with a Thai person",
           "my": "ထိုင်းလူမျိုးနဲ့ စကားပြောဖူးတယ်",
+          "audio": "audio/lessons/060395c9a73e.mp3",
           "sure": true
         },
         {
@@ -635,6 +644,7 @@
           "reading": "sɨ̂aa khɛ̌ɛn yaaw",
           "en": "long-sleeved shirt",
           "my": "အင်္ကျီ လက်ရှည်",
+          "audio": "audio/lessons/f6f618b33b39.mp3",
           "sure": true,
           "note": {
             "en": "ยาว (yaaw) = long.",
@@ -646,6 +656,7 @@
           "reading": "sɨ̂aa khɛ̌ɛn sân",
           "en": "short-sleeved shirt",
           "my": "အင်္ကျီ လက်တို",
+          "audio": "audio/lessons/72c09eddfa3e.mp3",
           "sure": true,
           "note": {
             "en": "สั้น (sân) = short.",
@@ -693,6 +704,7 @@
           "reading": "sɨ̂aa chán nay",
           "en": "bra",
           "my": "အတွင်းခံ (အပေါ်)",
+          "audio": "audio/lessons/f51aec6cd851.mp3",
           "sure": true,
           "note": {
             "en": "ชั้น (chán) = layer. ใน (nay) = inside.",
@@ -704,6 +716,7 @@
           "reading": "kaang keeng nay",
           "en": "underpants",
           "my": "အတွင်းခံ ဘောင်းဘီ",
+          "audio": "audio/lessons/8cbfc3611504.mp3",
           "sure": true
         },
         {
@@ -718,6 +731,7 @@
           "reading": "phâa thǔng",
           "en": "wrap skirt (women)",
           "my": "ထဘီ",
+          "audio": "audio/lessons/f458e3c729d7.mp3",
           "sure": true
         },
         {
@@ -725,6 +739,7 @@
           "reading": "phɨ̌ɨn",
           "en": "counting word for cloth",
           "my": "ထည် (ပုဆိုး၊ ထဘီ)",
+          "audio": "audio/lessons/7dd1ee8a7c6e.mp3",
           "sure": true,
           "note": {
             "en": "โสร่งสองผืน = two sarongs. Shirts and trousers use ตัว.",
@@ -736,6 +751,7 @@
           "reading": "phâa",
           "en": "cloth",
           "my": "အထည်၊ အဝတ်",
+          "audio": "audio/lessons/180c430da1f2.mp3",
           "sure": true
         },
         {
@@ -762,6 +778,7 @@
           "reading": "mùaak",
           "en": "hat, cap",
           "my": "ဦးထုပ်",
+          "audio": "audio/lessons/a01b5a959e17.mp3",
           "sure": true,
           "note": {
             "en": "Count hats and bags with ใบ.",
@@ -773,6 +790,7 @@
           "reading": "krà pǎw",
           "en": "bag, handbag",
           "my": "အိတ်၊ လက်ကိုင်အိတ်",
+          "audio": "audio/lessons/005144477a48.mp3",
           "sure": true
         },
         {
@@ -780,6 +798,7 @@
           "reading": "krà pǎw pêe",
           "en": "backpack",
           "my": "ကျောပိုးအိတ်",
+          "audio": "audio/lessons/a0fb460891fd.mp3",
           "sure": true
         },
         {
@@ -787,6 +806,7 @@
           "reading": "rɔɔng tháaw",
           "en": "shoes",
           "my": "ဖိနပ်",
+          "audio": "audio/lessons/304a44d09824.mp3",
           "sure": true,
           "note": {
             "en": "Many people say l for r: lɔɔng tháaw.",
@@ -798,6 +818,7 @@
           "reading": "rɔɔng tháaw sôn sǔung",
           "en": "high heels",
           "my": "ဒေါက်ဖိနပ်",
+          "audio": "audio/lessons/137b6ff4b591.mp3",
           "sure": true,
           "note": {
             "en": "ส้น (sôn) = heel. สูง (sǔung) = high, tall.",
@@ -809,6 +830,7 @@
           "reading": "rɔɔng tháaw phâa bay",
           "en": "sneakers",
           "my": "ပတ္တူဖိနပ်၊ အားကစားဖိနပ်",
+          "audio": "audio/lessons/deb202ab3420.mp3",
           "sure": true
         },
         {
@@ -816,6 +838,7 @@
           "reading": "khâang",
           "en": "one side, one of a pair",
           "my": "ဖက် (တစ်ဖက်)",
+          "audio": "audio/lessons/6e5a1d3a91e8.mp3",
           "sure": true,
           "note": {
             "en": "รองเท้าหนึ่งข้าง = one shoe.",
@@ -827,6 +850,7 @@
           "reading": "khûu",
           "en": "pair, couple",
           "my": "စုံ၊ တွဲ",
+          "audio": "audio/lessons/1119fd41e756.mp3",
           "sure": true,
           "note": {
             "en": "รองเท้าหนึ่งคู่ = one pair of shoes.",
@@ -838,6 +862,7 @@
           "reading": "wɛ̂n taa",
           "en": "glasses",
           "my": "မျက်မှန်",
+          "audio": "audio/lessons/d180b26d24e5.mp3",
           "sure": true,
           "note": {
             "en": "ใส่แว่น = to wear glasses. Count them with อัน.",
@@ -857,6 +882,7 @@
           "reading": "sǔung",
           "en": "high, tall",
           "my": "မြင့်တယ်",
+          "audio": "audio/lessons/91e1ecaaa4bc.mp3",
           "sure": true,
           "note": {
             "en": "ตัวสูง = tall (a person).",
@@ -897,6 +923,7 @@
           "reading": "tɔ̂ɔng",
           "en": "must, have to",
           "my": "...ရမယ်",
+          "audio": "audio/lessons/8a20e67252fb.mp3",
           "sure": true,
           "note": {
             "en": "It goes before the verb: ต้องทำ = must do it.",
@@ -908,6 +935,7 @@
           "reading": "khuaan",
           "en": "should",
           "my": "...သင့်တယ်",
+          "audio": "audio/lessons/128eaba4b37b.mp3",
           "sure": true,
           "note": {
             "en": "It goes before the verb: ควรไป = should go, ไม่ควรไป = should not go.",
@@ -941,6 +969,7 @@
           "reading": "kam lang",
           "en": "to be doing something now",
           "my": "...နေတယ်",
+          "audio": "audio/lessons/b1a8d7a650ad.mp3",
           "sure": true,
           "note": {
             "en": "It goes before the verb, often with อยู่ after it: กำลังกินอยู่ = is eating.",
@@ -960,6 +989,7 @@
           "reading": "khɨɨn níi",
           "en": "tonight",
           "my": "ဒီည",
+          "audio": "audio/lessons/c21cb49102b0.mp3",
           "sure": true
         },
         {
@@ -967,6 +997,7 @@
           "reading": "kin à ray dii",
           "en": "what would be good to eat?",
           "my": "ဘာစားရင် ကောင်းမလဲ",
+          "audio": "audio/lessons/99ea330e353e.mp3",
           "sure": true,
           "note": {
             "en": "ดี at the end asks for an idea: ไปไหนดี = where shall we go?",
@@ -978,6 +1009,7 @@
           "reading": "khà nǒm",
           "en": "snack, sweet",
           "my": "မုန့်",
+          "audio": "audio/lessons/0e3a3a14af0d.mp3",
           "sure": true,
           "note": {
             "en": "ขนมพม่า = Burmese snacks.",
@@ -989,6 +1021,7 @@
           "reading": "lûuk mǎa",
           "en": "puppy",
           "my": "ခွေးကလေး",
+          "audio": "audio/lessons/fddc06d04a32.mp3",
           "sure": true
         }
       ]

@@ -56,6 +56,7 @@
           "reading": "yàak kin máy",
           "en": "do you want to eat it?",
           "my": "စားချင်လား",
+          "audio": "audio/lessons/a9f1f8136ca1.mp3",
           "sure": true,
           "note": {
             "en": "Put ไหม at the end to ask. Change the verb: อยากไปไหม = do you want to go?",
@@ -75,6 +76,7 @@
           "reading": "mây yàak kin à ray lɛ́ɛw",
           "en": "do not want to eat anything any more",
           "my": "ဘာမှ မစားချင်တော့ဘူး",
+          "audio": "audio/lessons/b3c0af2851e2.mp3",
           "sure": true,
           "note": {
             "en": "With ไม่, อะไร means anything.",
@@ -94,6 +96,7 @@
           "reading": "yàa pay",
           "en": "do not go",
           "my": "မသွားနဲ့",
+          "audio": "audio/lessons/191290098f32.mp3",
           "sure": true
         },
         {
@@ -101,6 +104,7 @@
           "reading": "mây khuaan phûut bɛ̀ɛp níi",
           "en": "should not talk like this",
           "my": "ဒီလို မပြောသင့်ဘူး",
+          "audio": "audio/lessons/c070c40073e6.mp3",
           "sure": true,
           "note": {
             "en": "แบบนี้ (bɛ̀ɛp níi) = like this.",
@@ -112,6 +116,7 @@
           "reading": "tɔ̂ɔng pay riian",
           "en": "have to go to class",
           "my": "ကျောင်းသွားရမယ်၊ စာသွားသင်ရမယ်",
+          "audio": "audio/lessons/1a1f5cdbc3c0.mp3",
           "sure": true
         },
         {
@@ -159,6 +164,7 @@
           "reading": "pay tà làat lɛ́ɛw",
           "en": "have gone to the market",
           "my": "ဈေးသွားပြီးပြီ",
+          "audio": "audio/lessons/229f5f90c661.mp3",
           "sure": true
         },
         {
@@ -166,6 +172,7 @@
           "reading": "kin dây lɛ́ɛw",
           "en": "you can eat now",
           "my": "စားလို့ ရပြီ",
+          "audio": "audio/lessons/8381ca293871.mp3",
           "sure": true,
           "note": {
             "en": "Verb + ได้แล้ว = it is OK to do it now.",
@@ -193,6 +200,7 @@
           "reading": "dây pay tà làat",
           "en": "got to go to the market",
           "my": "ဈေးသွားခဲ့ရတယ်",
+          "audio": "audio/lessons/2cbced9fd912.mp3",
           "sure": true,
           "note": {
             "en": "ได้ before the verb: it happened. ได้ after the verb: can.",
