@@ -19,6 +19,8 @@ export type Lesson = {
   title: Both
   summary: Both
   groups: { title: Both; words: LessonWord[] }[]
+  /** Words that are in the lesson, but stay off the site until somebody confirms them. */
+  hidden: string[]
   clock?: {
     title: Both
     note: Both
@@ -27,24 +29,46 @@ export type Lesson = {
   }
 }
 
-/** One small file per recording, named by its date. Each is only downloaded when its lesson is opened. */
+type LessonFile = Omit<Lesson, 'id' | 'hidden'>
+
+/** The address of each recording's file, which is named by its date. A file is only downloaded when its lesson is needed. */
 const folder = './lessons/'
-const files = import.meta.glob<Omit<Lesson, 'id'>>('./lessons/*.json', { import: 'default' })
+const files = import.meta.glob<string>('./lessons/*.json', { eager: true, query: '?url&no-inline', import: 'default' })
+
+/** The lesson's file is not on the site any more: this page is older than the site. */
+export class LessonGone extends Error {}
+
+// Fetched instead of imported, because browsers may remember a failed import until the page is reloaded.
+const download = async (path: string): Promise<LessonFile> => {
+  const response = await fetch(files[path])
+  if (response.status === 404) throw new LessonGone(path)
+  if (!response.ok) throw new Error(`${response.status} for ${path}`)
+  try {
+    return (await response.json()) as LessonFile
+  } catch (error) {
+    // Some hosts answer with a web page when a file is missing.
+    throw error instanceof SyntaxError ? new LessonGone(path) : error
+  }
+}
 
 const join = (a: Both, b: Both): Both => ({ en: `${a.en} · ${b.en}`, my: `${a.my} · ${b.my}` })
 
 /** A class can be split over several recordings. Everything from one day is one lesson. */
-const combine = (a: Lesson, b: Omit<Lesson, 'id'>): Lesson => ({
+const combine = (a: Lesson, b: Lesson): Lesson => ({
   ...a,
   title: join(a.title, b.title),
   summary: join(a.summary, b.summary),
   groups: [...a.groups, ...b.groups],
+  hidden: [...a.hidden, ...b.hidden],
   clock: a.clock && b.clock ? { ...a.clock, parts: [...a.clock.parts, ...b.clock.parts], tips: [...a.clock.tips, ...b.clock.tips] } : (a.clock ?? b.clock),
 })
 
-/** Words that nobody has confirmed stay off the site. */
-const confirmed = (groups: Lesson['groups']) =>
-  groups.map((group) => ({ ...group, words: group.words.filter(({ sure }) => sure) })).filter(({ words }) => words.length > 0)
+const withoutUnconfirmed = (file: LessonFile, id: string): Lesson => ({
+  ...file,
+  id,
+  groups: file.groups.map((group) => ({ ...group, words: group.words.filter(({ sure }) => sure) })).filter(({ words }) => words.length > 0),
+  hidden: file.groups.flatMap(({ words }) => words.filter(({ sure }) => !sure).map(({ thai }) => thai)),
+})
 
 const recordings = new Map<string, string[]>()
 for (const path of Object.keys(files).sort()) {
@@ -55,6 +79,9 @@ for (const path of Object.keys(files).sort()) {
 /** The date of every lesson, newest first. A lesson's date is its id. */
 export const days = [...recordings.keys()].sort().reverse()
 
+/** A number that changes when a recording is added, removed or renamed. */
+export const listVersion = [...Object.keys(files).sort().join()].reduce((sum, character) => (sum * 31 + character.charCodeAt(0)) >>> 0, 0)
+
 /** The lesson a link asks for, or the newest. Links made before lessons were combined end in the recording's number: 2026-12-12_141. */
 export const dayOf = (id: string | null) => days.find((day) => day === id?.slice(0, day.length)) ?? days[0]
 
@@ -62,8 +89,8 @@ const loaded = new Map<string, Lesson>()
 const loading = new Map<string, Promise<Lesson>>()
 
 const fetchLesson = async (day: string): Promise<Lesson> => {
-  const parts = await Promise.all((recordings.get(day) ?? []).map((path) => files[path]()))
-  const lesson = parts.map((part) => ({ ...part, id: day, groups: confirmed(part.groups) })).reduce(combine)
+  const parts = await Promise.all((recordings.get(day) ?? []).map(download))
+  const lesson = parts.map((part) => withoutUnconfirmed(part, day)).reduce(combine)
   loaded.set(day, lesson)
   return lesson
 }

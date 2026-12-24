@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { dayOf, days, topicsOf, type Card, type Topic } from '../data/lessons'
 import { useLanguage } from '../lib/language'
 import { useProgress } from '../lib/progress'
+import { reloadForUpdate } from '../lib/reload'
 import { useAudio } from '../lib/useAudio'
 import { useLesson } from '../lib/useLesson'
 import { AudioError } from './AudioError'
@@ -18,38 +19,47 @@ const burmese = (number: number) => String(number).replace(/\d/g, (digit) => 'á
 
 const arrow = 'tile grid size-12 shrink-0 place-items-center bg-purple pb-1 text-2xl font-extrabold text-white'
 
-/** A new version of the site can rename a lesson's file, and then only a reload finds it. */
-const LessonStatus = ({ failed }: { failed: boolean }) => {
+const LessonStatus = ({ failed, isGone, retry }: { failed: boolean; isGone: boolean; retry: () => void }) => {
   const { t } = useLanguage()
-  return failed ? (
-    <div role="alert" className="flex flex-col items-start gap-3 py-8">
-      <p>{t('lessonFailed')}</p>
-      <button type="button" onClick={() => window.location.reload()} className="tile bg-yellow px-5 pt-2.5 pb-3.5 font-extrabold">
+  if (!failed) {
+    return (
+      <p role="status" className="animate-late py-8 text-quiet">
+        {t('loading')}
+      </p>
+    )
+  }
+  return (
+    // A missing file first makes the page reload, so its message waits a moment.
+    <div role="alert" className={`flex flex-col items-start gap-3 py-8 ${isGone ? 'animate-late' : ''}`}>
+      <p>{t(isGone ? 'lessonGone' : 'lessonFailed')}</p>
+      <button type="button" onClick={isGone ? () => window.location.reload() : retry} className="tile bg-yellow px-5 pt-2.5 pb-3.5 font-extrabold">
         {t('tryAgain')}
       </button>
     </div>
-  ) : (
-    <p role="status" className="animate-late py-8 text-quiet">
-      {t('loading')}
-    </p>
   )
 }
 
 export const LessonsPage = () => {
   const { language, t } = useLanguage()
   const { play, playing, failed } = useAudio()
-  const { learn, due } = useProgress()
+  const { learn, due, isOutdated } = useProgress()
   const [params, setParams] = useSearchParams()
   // Answering changes what is due, so a review keeps the cards it started with.
   const [review, setReview] = useState<Card[]>([])
 
   const day = dayOf(params.get('lesson'))
   const position = days.indexOf(day)
-  const { lesson, failed: lessonFailed } = useLesson(day)
+  const { lesson, ...status } = useLesson(day)
   const topics = lesson ? topicsOf(lesson) : []
   const topicIndex = topics.findIndex(({ id }) => id === params.get('topic'))
   const topic = topics.at(topicIndex)
   const reviewing = params.has('review') && review.length > 0
+
+  // The site was published again while this page was open. A round in progress is never interrupted.
+  const needsReload = status.isGone || (isOutdated && !reviewing && !params.has('topic'))
+  useEffect(() => {
+    if (needsReload) reloadForUpdate()
+  }, [needsReload])
 
   const sound = { play, playing }
   const to = (more: Record<string, string> = {}, target = day) => ({ search: `?${new URLSearchParams({ lesson: target, ...more })}` })
@@ -109,7 +119,7 @@ export const LessonsPage = () => {
   }
 
   // A link straight to a round waits for its words, instead of showing the lesson first.
-  if (!lesson && params.has('topic')) return <LessonStatus failed={lessonFailed} />
+  if (!lesson && params.has('topic')) return <LessonStatus {...status} />
 
   const step = (target: string | undefined, label: string, sign: string) =>
     target ? (
@@ -194,7 +204,7 @@ export const LessonsPage = () => {
           </ul>
         </>
       ) : (
-        <LessonStatus failed={lessonFailed} />
+        <LessonStatus {...status} />
       )}
     </div>
   )

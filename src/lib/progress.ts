@@ -1,12 +1,23 @@
 import { useEffect, useState } from 'react'
-import { days, loadLesson, topicsOf } from '../data/lessons'
+import { LessonGone, days, listVersion, loadLesson, topicsOf, type Card, type Lesson } from '../data/lessons'
 
-/** Which Thai words have been learned. The step is how many times a word has come back since. The day is the word's lesson, or empty if no lesson has it. */
-type Progress = Record<string, { step: number; due: number; day?: string }>
+type Entry = {
+  /** How many times the word has come back since it was learned. */
+  step: number
+  due: number
+  /** The lesson the word is in. */
+  day?: string
+  /** No lesson had the word when the list of lessons had this version. */
+  missing?: number
+}
+/** Which Thai words have been learned. */
+type Progress = Record<string, Entry>
 
 const storageKey = 'mythai-progress'
 /** Days until a word comes back, by step. */
 const waits = [0, 1, 3, 7, 14, 30]
+/** Milliseconds until lessons that did not arrive are asked for again. */
+const retryAfter = 20_000
 
 const today = () => {
   const now = new Date()
@@ -22,15 +33,42 @@ const readSaved = (): Progress => {
   }
 }
 
-/** Where each word can be found: its card, and the lesson it belongs to. */
-const findCards = async (wanted: string[]) => {
-  const lessons = await Promise.all(wanted.map(loadLesson))
-  return new Map(lessons.flatMap((lesson) => topicsOf(lesson).flatMap(({ cards }) => cards.map((card) => [card.thai, { card, day: lesson.id }] as const))))
+/** The words of the lessons that have arrived, by lesson. A word that is hidden for now has no card. */
+type Arrived = Map<string, Map<string, Card | null>>
+
+const wordsOf = (lesson: Lesson) =>
+  new Map<string, Card | null>([...lesson.hidden.map((word) => [word, null] as const), ...topicsOf(lesson).flatMap(({ cards }) => cards.map((card) => [card.thai, card] as const))])
+
+const isPlaced = ({ day }: Entry) => day !== undefined && days.includes(day)
+
+/** Notes which lesson each word is in, as far as the lessons that arrived can tell. */
+const place = (progress: Progress, arrived: Arrived): Progress => {
+  const homes = new Map<string, string>()
+  for (const [day, words] of arrived) {
+    for (const [word, card] of words) if (card || !homes.has(word)) homes.set(word, day)
+  }
+  const isComplete = arrived.size === days.length
+
+  const placeOne = (word: string, entry: Entry): Entry => {
+    const { step, due, day, missing } = entry
+    if (day !== undefined && arrived.get(day)?.get(word)) return entry
+    const home = homes.get(word)
+    if (home) return home === day ? entry : { step, due, day: home }
+    if (isPlaced(entry) && !arrived.has(day!)) return entry
+    if (isComplete) return missing === listVersion ? entry : { step, due, missing: listVersion }
+    // Its lesson no longer has it, so it is looked for in all of them next.
+    return day === undefined ? entry : { step, due }
+  }
+
+  const placed = Object.entries(progress).map(([word, entry]) => [word, placeOne(word, entry)] as const)
+  return placed.some(([word, entry]) => entry !== progress[word]) ? Object.fromEntries(placed) : progress
 }
 
 export const useProgress = () => {
   const [progress, setProgress] = useState(readSaved)
-  const [found, setFound] = useState<Awaited<ReturnType<typeof findCards>>>(new Map())
+  const [arrived, setArrived] = useState<Arrived>(new Map())
+  const [isOutdated, setIsOutdated] = useState(false)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     try {
@@ -41,29 +79,39 @@ export const useProgress = () => {
   }, [progress])
 
   const dueWords = Object.keys(progress).filter((word) => progress[word].due <= today())
-  // Only the lessons with a word to review are downloaded. Words saved before their lesson was noted are looked up in all of them, once.
-  const isUnplaced = dueWords.some((word) => progress[word].day === undefined)
-  const wanted = (isUnplaced ? days : days.filter((day) => dueWords.some((word) => progress[word].day === day))).join()
+  // Only the lessons with a word to review are downloaded, or all of them to find a word whose lesson is not known.
+  const isSearching = dueWords.some((word) => !isPlaced(progress[word]) && progress[word].missing !== listVersion)
+  const wanted = (isSearching ? days : days.filter((day) => dueWords.some((word) => progress[word].day === day))).join()
 
   useEffect(() => {
     if (!wanted) return
     let isCurrent = true
-    findCards(wanted.split(',')).then(
-      (cards) => {
-        if (!isCurrent) return
-        setFound(cards)
-        if (isUnplaced) {
-          setProgress((before) => Object.fromEntries(Object.entries(before).map(([word, entry]) => [word, { ...entry, day: entry.day ?? cards.get(word)?.day ?? '' }])))
-        }
-      },
-      () => {
-        // Offline: the review shows up on the next visit.
-      },
-    )
+    let timer: number | undefined
+    const retry = () => setAttempt((count) => count + 1)
+
+    const look = async () => {
+      const asked = wanted.split(',')
+      const results = await Promise.allSettled(asked.map(loadLesson))
+      if (!isCurrent) return
+      const words: Arrived = new Map(results.flatMap((result) => (result.status === 'fulfilled' ? [[result.value.id, wordsOf(result.value)] as const] : [])))
+      const failures = results.flatMap((result) => (result.status === 'rejected' ? [result.reason as unknown] : []))
+      // Whatever did arrive can be reviewed already.
+      setArrived(words)
+      setProgress((before) => place(before, words))
+      setIsOutdated(failures.some((reason) => reason instanceof LessonGone))
+      if (failures.some((reason) => !(reason instanceof LessonGone))) {
+        timer = window.setTimeout(retry, retryAfter)
+        window.addEventListener('online', retry)
+      }
+    }
+    void look()
+
     return () => {
       isCurrent = false
+      window.clearTimeout(timer)
+      window.removeEventListener('online', retry)
     }
-  }, [wanted, isUnplaced])
+  }, [wanted, attempt])
 
   /** The day is the lesson the word was learned in. Leave it out in a review, where the word already has one. */
   const learn = (word: string, day?: string) =>
@@ -74,5 +122,6 @@ export const useProgress = () => {
       return { ...all, [word]: { step, due: today() + waits[step], day: day ?? before?.day } }
     })
 
-  return { learn, due: dueWords.flatMap((word) => found.get(word)?.card ?? []) }
+  const due = dueWords.flatMap((word) => arrived.get(progress[word].day ?? '')?.get(word) ?? [])
+  return { learn, due, isOutdated }
 }

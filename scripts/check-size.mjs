@@ -16,4 +16,5 @@ if (size >= stopAt) {
   console.error(`STOPPED: over ${stopAt} MB, and GitHub Pages allows ${limit} MB. Move the sounds to other storage before publishing more; see README.`)
   process.exit(1)
 }
-if (size >= warnAt) console.warn(`WARNING: over ${warnAt} MB. Plan to move the sounds to other storage; see README.`)
+// On standard output, where the nightly publish script reads it.
+if (size >= warnAt) console.log(`WARNING: over ${warnAt} MB. Tell the site's owner it is time to plan moving the sounds to other storage; see README.`)
