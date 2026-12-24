@@ -439,11 +439,7 @@
           "en": "week",
           "my": "အပတ်",
           "audio": "audio/lessons/73a1484b7301.mp3",
-          "sure": false,
-          "note": {
-            "en": "The Thai word still needs checking.",
-            "my": "ထိုင်းစကားလုံးကို ထပ်စစ်ဖို့ လိုပါသေးတယ်။"
-          }
+          "sure": true
         },
         {
           "thai": "เดือน",

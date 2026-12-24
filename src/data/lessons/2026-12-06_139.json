@@ -422,6 +422,7 @@
           "reading": "yang mây khâw jay",
           "en": "do not understand yet",
           "my": "နားမလည်သေးဘူး",
+          "audio": "audio/lessons/54cfe677f4f4.mp3",
           "sure": true,
           "note": {
             "en": "เข้าใจ (khâw jay) = to understand. Do not add ได้ here.",
@@ -433,6 +434,7 @@
           "reading": "yang mây rúu",
           "en": "do not know yet",
           "my": "မသိသေးဘူး",
+          "audio": "audio/lessons/486d529e5401.mp3",
           "sure": true,
           "note": {
             "en": "รู้ (rúu) = to know.",
@@ -466,6 +468,7 @@
           "reading": "mây pay lɛ́ɛw",
           "en": "not going any more",
           "my": "မသွားတော့ဘူး",
+          "audio": "audio/lessons/cde8a2492bf0.mp3",
           "sure": true,
           "note": {
             "en": "ไม่ + verb + แล้ว = not any more: ไม่กินแล้ว, ไม่ทำแล้ว.",
@@ -504,6 +507,7 @@
           "reading": "mây wǎy lɛ́ɛw",
           "en": "cannot take it any more",
           "my": "မခံနိုင်တော့ဘူး၊ မရတော့ဘူး",
+          "audio": "audio/lessons/072ea1889a3e.mp3",
           "sure": true
         },
         {
@@ -526,6 +530,7 @@
           "reading": "khəəy",
           "en": "have ever, used to",
           "my": "...ဖူးတယ်",
+          "audio": "audio/lessons/2c2032098443.mp3",
           "sure": true,
           "note": {
             "en": "It goes before the verb: เคยดู = have watched it.",
@@ -537,6 +542,7 @@
           "reading": "mây khəəy",
           "en": "have never",
           "my": "မ...ဖူးဘူး",
+          "audio": "audio/lessons/0ea7d7816154.mp3",
           "sure": true,
           "note": {
             "en": "ไม่เคยดู = have never watched it.",
@@ -548,6 +554,7 @@
           "reading": "kàp",
           "en": "with",
           "my": "နဲ့",
+          "audio": "audio/lessons/9a18880dbd2f.mp3",
           "sure": true
         },
         {
@@ -562,6 +569,7 @@
           "reading": "krung thêep",
           "en": "Bangkok",
           "my": "ဘန်ကောက်",
+          "audio": "audio/lessons/d97377b04719.mp3",
           "sure": true,
           "note": {
             "en": "This is the short name Thai people use.",
@@ -573,6 +581,7 @@
           "reading": "jam dây",
           "en": "to remember",
           "my": "မှတ်မိတယ်",
+          "audio": "audio/lessons/2ceb8e2d27e4.mp3",
           "sure": true
         },
         {
@@ -580,6 +589,7 @@
           "reading": "jam mây dây",
           "en": "cannot remember",
           "my": "မမှတ်မိဘူး",
+          "audio": "audio/lessons/c1ae3431bc43.mp3",
           "sure": true,
           "note": {
             "en": "Add แล้ว for not any more: จำไม่ได้แล้ว.",
@@ -610,6 +620,7 @@
           "reading": "khɛ̌ɛn",
           "en": "arm, sleeve",
           "my": "လက်မောင်း (လက်တစ်ချောင်းလုံး)၊ အင်္ကျီလက်",
+          "audio": "audio/lessons/b6867c2fa6a6.mp3",
           "sure": true,
           "note": {
             "en": "แขน is the arm. มือ is only the hand.",
