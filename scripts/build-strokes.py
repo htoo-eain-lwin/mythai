@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont
+from scipy.interpolate import splev, splprep
 from scipy.ndimage import gaussian_filter1d
 from skimage.morphology import skeletonize
 
@@ -18,33 +19,34 @@ FONT = ROOT / "node_modules/@fontsource/noto-sans-thai-looped/files/noto-sans-th
 SIZE, BOX, FIT = 600, 1000, 720
 
 # The letter, the point to start from, then the pieces in writing order. A piece written twice is gone over again,
-# as in the first leg of ค. "|" lifts the pen, and "r" turns a loop the other way round.
+# as in the first leg of ค. "|" lifts the pen, "r" turns a loop the other way round, and "s"
+# goes a short way along a piece and back.
 ORDER = """\
 ก 1 0 2
 ข 0 0 1 2
 ฃ 1 4r 3 2 0
 ค 1 3 2 0 0 1
 ฅ 1 3 2 0 0 1
-ฆ 1 3r 1 0 6 9 8
+ฆ 1 3r 1 0 7 6 7 9 8
 ง 0 0 1
 จ 0 0 1
-ฉ 2 5 6 2 0 4
+ฉ 2 5 6 2 3 0 3 4
 ช 0 0 1 2 4
 ซ 1 4r 3 2 0 7
-ฌ 2 6 4 3 1 0
+ฌ 2 6 4 3 2 1 2 0
 ญ 2 6 5 2 3 | 0 0 1
-ฎ 2 6 7 4 5 2 1
-ฏ 3 6 4 2 1 5
-ฐ 0 0 1 | 1 2 3 6 4
+ฎ 2 6 7 4 5 0 2 0 1
+ฏ 3 6 4 2 0 1 0 5
+ฐ 0 0 1 | 1 2 3 5 6 5 4
 ฑ 2 5r 3 0 1 1 2
-ฒ 2 4 1 2 3 6
-ณ 4 8 0 2 5 4 7
+ฒ 2 4 1 0 2 0 3 6
+ณ 4 8 0 2 5 3 4 3 7
 ด 0 0 1
 ต 0 0 1
 ถ 0 2 0 4
 ท 1 3 0 1 1 2
 ธ 1 0 1
-น 0 0 1 2 3 6
+น 0 0 1 2 4 3 4 6
 บ 1 3 0 2
 ป 1 3 0 2
 ผ 0 0 1
@@ -52,18 +54,18 @@ ORDER = """\
 พ 1 3 0 2
 ฟ 1 3 0 2
 ภ 0 0 1 2
-ม 1 3 0 2 4
-ย 1 3 2 1 1 0
+ม 1 3 0 1 2 1 4
+ย 1 3 2 1s 0
 ร 1 0 2 4
 ล 0 0 1 2 2 3
 ว 0 0 1
 ศ 1 3 2 0 0 1 4 | 2 5
 ษ 1 4 3 0 1 5 | 3 7 2 1 6
 ส 1 3 4 5 5 0 2 | 0 1
-ห 0 0 1 2 2 3 5 6
-ฬ 2 4 3 1 2
+ห 0 0 1 2 2 3 4 5 4 6
+ฬ 2 4 3 0 1 0 2
 อ 0 1 0
-ฮ 0 0 1 2 4
+ฮ 0 0 1 3 2 3 4
 """
 
 with tempfile.NamedTemporaryFile(suffix=".ttf") as file:
@@ -124,8 +126,12 @@ def stroke(edges, start, ids):
     """Joins the pieces. A loop is turned the way that flows best into its neighbours."""
     at, choices = start, []
     for i in ids:
-        a, b, p = edges[int(i.rstrip("r"))]
-        if a == b:
+        a, b, p = edges[int(i.rstrip("rs"))]
+        if i.endswith("s"):
+            assert at in (a, b), f"piece {i} does not start at point {at}"
+            out = (p if a == at else p[::-1])[: len(p) // 3]
+            choices.append([out + out[::-1]])
+        elif a == b:
             choices.append([p, p[::-1]])
         elif a == at:
             choices.append([p])
@@ -137,9 +143,38 @@ def stroke(edges, start, ids):
     best = list(max(itertools.product(*choices), key=lambda c: sum(float(heading(x, True) @ heading(y, False)) for x, y in zip(c, c[1:]))))
     best = [p[::-1] if i.endswith("r") else p for i, p in zip(ids, best)]
     p = np.array([q for n, part in enumerate(best) for q in (part if n == 0 else part[1:])], float)
+    return p
+
+
+def smooth(p):
     d = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]
+    d, first = np.unique(d, return_index=True)
+    p = p[first]
     t = np.arange(0, d[-1], 2.0)
     return np.stack([gaussian_filter1d(np.interp(t, d, p[:, k]), 2.6, mode="nearest") for k in (0, 1)], axis=1)
+
+
+# The font draws the heads of these letters as a loop with a spike. By hand the line curls out of the loop and over it, like a
+# question mark. The points go from the start of the loop to the top of the stem, measured from the stem and the top line.
+CURL = [(-8, 69), (-23, 64), (-30, 50), (-25, 36), (-11, 30), (3, 36), (8, 50), (2, 63), (-14, 71), (-38, 70), (-55, 55), (-60, 36), (-52, 16), (-34, 4), (-10, 0), (14, 5), (31, 20), (37, 42), (31, 63), (17, 82), (5, 100), (0, 122)]
+NOTCHED = [(-9, 78), (-22, 73), (-28, 60), (-23, 48), (-11, 43), (1, 48), (6, 60), (1, 72), (-14, 80), (-38, 77), (-56, 60), (-60, 38), (-54, 16), (-40, 2), (-27, 2), (-16, 12), (-9, 21), (-1, 12), (10, 2), (24, 6), (34, 22), (37, 42), (31, 64), (17, 84), (5, 102), (0, 124)]
+HEADS = {"ข": CURL, "ช": CURL, "ฃ": NOTCHED, "ซ": NOTCHED, "ฆ": NOTCHED, "ฑ": NOTCHED}
+
+
+def with_head(letter, p):
+    high, low = p[:, 1].min(), p[:, 1].max()
+    middle = int(np.argmax(p[:, 1] > high + (low - high) * 0.6))
+    stem = p[middle, 0]
+    # A little larger than in print, to leave room for a finger.
+    head = np.array(HEADS[letter], float) * 1.22 + (stem, high)
+    curve = np.stack(splev(np.linspace(0, 1, 400), splprep(head.T, s=0)[0]), axis=1)
+    rest = p[middle:]
+    if letter == "ฑ":
+        # The curl leaves no room to go back up the stem, so the line goes from its foot straight to the arch.
+        foot = int(np.argmax(rest[:, 1]))
+        arch = foot + int(np.argmax(rest[foot:, 0] > stem + 105))
+        rest = np.vstack([rest[: foot + 1], rest[arch:]])
+    return np.vstack([curve, rest])
 
 
 def thin_out(p, slack):
@@ -156,8 +191,11 @@ def thin_out(p, slack):
 letters = {}
 for line in ORDER.split("\n"):
     if line:
-        edges = graph(line[0])[1]
-        letters[line[0]] = [stroke(edges, int(s.split()[0]), s.split()[1:]) for s in line[1:].split("|")]
+        letter, edges = line[0], graph(line[0])[1]
+        strokes = [stroke(edges, int(s.split()[0]), s.split()[1:]) for s in line[1:].split("|")]
+        if letter in HEADS:
+            strokes[0] = with_head(letter, strokes[0])
+        letters[letter] = [smooth(s) for s in strokes]
 
 # The two lines that a letter without a tail fills, as บ does.
 top, base = (f(letters["บ"][0][:, 1]) for f in (np.min, np.max))

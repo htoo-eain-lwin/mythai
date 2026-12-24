@@ -29,7 +29,9 @@ Words with `"sure": false` stay off the site. Learned words are saved in the bro
 
 `src/data/strokes.json` holds the pen path of every consonant: where it starts, which way it goes and whether it takes a second line. `uv run scripts/build-strokes.py` makes it from the looped font and the `ORDER` list in that script. To correct a letter, change its line in `ORDER` and run it again; add a file name, such as `sheet.png`, to also draw all the letters with arrows.
 
-The order follows the usual rule: start at the loop and keep the pen down. It was compared with ThaiPod101's "Thai Alphabet Made Easy" lessons, which describe the start or the loop of most letters in words, but no Thai teacher has checked it. The second lines (ญ ฐ ศ ษ ส) are the least certain.
+The order follows the usual rule: start at the loop and keep the pen down. Start points, loop directions and second lines were compared with [Thai Stroke Engine](https://github.com/KamaruSama/thai-stroke-engine), an open project on Thai school handwriting, and with ThaiPod101's "Thai Alphabet Made Easy" lessons. No Thai teacher has checked them. One letter differs: Thai Stroke Engine turns the loop of ฅ clockwise, while here it turns like that of ค. Its ณ was not usable, so ณ follows ก and น.
+
+The heads of ข ฃ ช ซ ฆ ฑ are drawn as they are written by hand, curling out of the loop like a question mark. The font simplifies them (`HEADS` in the script).
 
 `judge` in `src/lib/writing.ts` compares a drawing with the letter. It catches lines drawn backwards, loops that turn the wrong way and other letters. Letters that differ in one small notch, such as ด and ต or ข and ช, can pass for each other.
 

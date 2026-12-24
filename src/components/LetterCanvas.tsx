@@ -10,9 +10,12 @@ type LineProps = { line: Stroke; className?: string; width?: number }
 export const Line = ({ line, className = '', width = penWidth }: LineProps) =>
   line.length > 0 && <path d={line.length === 1 ? `${pathOf(line)}h0.1` : pathOf(line)} className={className} fill="none" stroke="currentColor" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" />
 
+/** Small enough to leave the smallest loops visible. */
+const markerScale = 0.78
+
 /** Where to put the pen. The number shows only when a letter has two lines. */
 export const Dot = ({ at: [x, y], number }: { at: Point; number?: number }) => (
-  <g transform={`translate(${x} ${y})`} className="text-ink">
+  <g transform={`translate(${x} ${y}) scale(${markerScale})`} className="text-ink">
     <circle r="36" className="fill-yellow" stroke="currentColor" strokeWidth="9" />
     {number && (
       <text y="17" textAnchor="middle" className="fill-ink text-[48px] font-extrabold">
@@ -24,10 +27,10 @@ export const Dot = ({ at: [x, y], number }: { at: Point; number?: number }) => (
 
 /** Points the way the line goes, a little ahead of a place on it. */
 export const Arrow = ({ line, from }: { line: Stroke; from: number }) => {
-  const tip = Math.min(from + 13, line.length - 1)
+  const tip = Math.min(from + 11, line.length - 1)
   const [x, y] = line[tip]
   const [backX, backY] = line[Math.max(0, tip - 4)]
-  return <path d="M-20 -24L22 0L-20 24Z" transform={`translate(${x} ${y}) rotate(${(Math.atan2(y - backY, x - backX) * 180) / Math.PI})`} className="fill-ink stroke-ink" strokeWidth="8" strokeLinejoin="round" />
+  return <path d="M-20 -24L22 0L-20 24Z" transform={`translate(${x} ${y}) rotate(${(Math.atan2(y - backY, x - backX) * 180) / Math.PI}) scale(${markerScale})`} className="fill-ink stroke-ink" strokeWidth="8" strokeLinejoin="round" />
 }
 
 type Props = {
