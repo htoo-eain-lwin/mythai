@@ -10,7 +10,7 @@ const classes: ConsonantClass[] = ['middle', 'high', 'low']
 const inClass = (id: ConsonantClass) => consonants.filter((consonant) => consonant.class === id)
 /** The order on the page, which is also the order of the previous and next buttons. */
 const ordered = classes.flatMap(inClass)
-const audioFor = ({ slug }: Consonant) => `/audio/consonants/${slug}.mp3`
+const audioFor = ({ slug }: Consonant) => `audio/consonants/${slug}.mp3`
 
 export const ConsonantsPage = () => {
   const { language, t } = useLanguage()

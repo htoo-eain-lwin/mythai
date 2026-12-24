@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-/** Plays one clip at a time: starting another, or leaving the page, stops the current one. */
+/** Plays files from public/, wherever the site is hosted. Plays one clip at a time: starting another, or leaving the page, stops the current one. */
 export const useAudio = () => {
   const current = useRef<HTMLAudioElement | null>(null)
   const [playing, setPlaying] = useState<string | null>(null)
@@ -16,7 +16,7 @@ export const useAudio = () => {
   const play = useCallback(
     async (src: string) => {
       stop()
-      const audio = new Audio(src)
+      const audio = new Audio(import.meta.env.BASE_URL + src)
       const finish = () => {
         if (current.current === audio) setPlaying(null)
       }

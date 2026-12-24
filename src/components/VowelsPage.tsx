@@ -13,8 +13,8 @@ const examples = [
   { letter: 'ค', class: 'low', sound: 'kh' },
 ] as const
 const inGroup = (id: VowelGroup) => vowels.filter((vowel) => vowel.group === id)
-const audioFor = ({ slug }: Vowel) => `/audio/vowels/${slug}.mp3`
-const syllableAudioFor = ({ slug }: Vowel, consonantClass: string) => `/audio/vowels/${consonantClass}/${slug}.mp3`
+const audioFor = ({ slug }: Vowel) => `audio/vowels/${slug}.mp3`
+const syllableAudioFor = ({ slug }: Vowel, consonantClass: string) => `audio/vowels/${consonantClass}/${slug}.mp3`
 
 export const VowelsPage = () => {
   const { language, t } = useLanguage()

@@ -13,7 +13,11 @@ npm install
 npm run dev
 ```
 
-`npm run build` writes the site to `dist/`. It is a single-page app, so the host must serve `index.html` for unknown paths.
+## Publish it
+
+`npm run deploy` builds the site and pushes it to the `gh-pages` branch, which GitHub Pages serves at <https://htoo-eain-lwin.github.io/mythai/>. Pushing to `main` does not update the site.
+
+`npm run build` writes the site to `dist/` for that address. It copies `index.html` to one file per page, because GitHub Pages only serves files that exist; a new page needs adding to that list in `package.json`.
 
 ## Audio
 

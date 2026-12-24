@@ -8,7 +8,7 @@ import { ToneDrill } from './ToneDrill'
 import { ToneRules } from './ToneRules'
 
 /** The part after # keeps apart the places that play one clip, so the drill does not light up its answer elsewhere. */
-const audioFor = (clip: ToneClip, place: string) => `/audio/tones/${clip.slug}.mp3#${place}`
+const audioFor = (clip: ToneClip, place: string) => `audio/tones/${clip.slug}.mp3#${place}`
 
 export const TonesPage = () => {
   const { language, t } = useLanguage()
