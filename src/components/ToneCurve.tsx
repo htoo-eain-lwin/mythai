@@ -26,14 +26,14 @@ const pathOf = ({ duration, pitch }: ToneClip) => {
 export const ToneCurve = ({ clip, active, className }: { clip: ToneClip; active: boolean; className?: string }) => {
   const d = pathOf(clip)
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} className={className} fill="none" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={`M0 ${yOf(0)}H${width}`} className="stroke-neutral-300" strokeWidth="1" strokeDasharray="3 4" />
-      <path d={d} className={active ? 'stroke-neutral-300 motion-reduce:stroke-neutral-900' : 'stroke-neutral-900'} />
+    <svg viewBox={`0 0 ${width} ${height}`} className={className} fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={`M0 ${yOf(0)}H${width}`} className="stroke-current opacity-25" strokeWidth="0.75" />
+      <path d={d} className={active ? 'stroke-current opacity-20 motion-reduce:stroke-accent motion-reduce:opacity-100' : 'stroke-current'} />
       {active && (
         <path
           d={d}
           pathLength="1"
-          className="stroke-neutral-900 motion-reduce:hidden"
+          className="stroke-accent motion-reduce:hidden"
           strokeDasharray="1 2"
           style={{ animation: `draw-tone ${clip.duration}s linear ${clip.start}s both` }}
         />

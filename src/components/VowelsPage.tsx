@@ -27,16 +27,28 @@ export const VowelsPage = () => {
 
   const soundOf = (vowel: Vowel) => (language === 'my' && vowel.soundMy ? `${vowel.soundMy} · ${vowel.sound}` : vowel.sound)
 
+  const listen = (src: string) => ({
+    type: 'button' as const,
+    onClick: () => play(src),
+    className: `group flex size-full flex-col items-center justify-center px-1 pt-2 pb-3 transition-colors focus-visible:relative ${playing === src ? 'bg-accent text-white' : 'hover:bg-neutral-100'}`,
+  })
+  /** The reading under a syllable, with the speaker that says it can be heard. */
+  const reading = (src: string, sound: string) => (
+    <span className={`flex items-center gap-1.5 text-sm ${playing === src ? '' : 'text-quiet'}`}>
+      <SpeakerIcon className="size-3.5" />
+      {sound}
+    </span>
+  )
+
   return (
-    <>
-      <h1 className="sr-only">{t('vowels')}</h1>
+    <div className="pt-8 sm:pt-12">
+      <h1 className="mb-6 text-3xl font-semibold">
+        {t('vowels')} <span className="font-normal text-quiet tabular-nums">{vowels.length}</span>
+      </h1>
       <Tabs
         label={t('vowels')}
         selected={selected}
-        onSelect={(id) => {
-          setParams({ group: id }, { replace: true })
-          window.scrollTo({ top: 0 })
-        }}
+        onSelect={(id) => setParams({ group: id }, { replace: true })}
         tabs={[
           ...groups.map((id) => ({ id, label: t(id), count: inGroup(id).length })),
           { id: 'all' as const, label: t('all'), count: vowels.length },
@@ -45,88 +57,67 @@ export const VowelsPage = () => {
       {shown.map((id) => {
         const tones = groupTones[id]
         return (
-          <section key={id} aria-labelledby={`group-${id}`} className="pt-4 pb-6">
-            <h2 id={`group-${id}`} className="mb-4 text-xl font-semibold">
+          <section key={id} aria-labelledby={`group-${id}`} className="mb-10">
+            <h2 id={`group-${id}`} className={selected === 'all' ? 'border-b border-ink pt-8 pb-2 font-semibold' : 'sr-only'}>
               {t(`${id}Vowels`)}
             </h2>
             {tones ? (
-              <div className="overflow-x-auto rounded-2xl border border-neutral-200">
-                <table className="w-full text-center">
-                  <thead className="border-b border-neutral-200 text-sm">
-                    <tr>
-                      <th scope="col" className="hidden w-16 px-2 font-medium text-neutral-500 sm:table-cell">
-                        {t('number')}
+              <table className="w-full table-fixed text-center">
+                <thead>
+                  <tr className="border-b border-rule">
+                    <th scope="col" className="w-[24%] py-3 text-left text-sm font-normal text-quiet sm:w-[31%]">
+                      {t('vowel')}
+                    </th>
+                    {examples.map((example, index) => (
+                      <th key={example.letter} scope="col" className="px-1 py-3 text-sm font-semibold">
+                        <span lang="th" className="block font-thai text-2xl font-normal">
+                          {example.letter}
+                        </span>
+                        {t(example.class)}
+                        <span className="block font-normal text-quiet">
+                          {t('tone')}: {t(`${tones[index]}Tone`)}
+                        </span>
                       </th>
-                      <th scope="col" className="px-3 text-left font-semibold">
-                        {t('vowel')}
-                      </th>
-                      {examples.map((example, index) => (
-                        <th key={example.letter} scope="col" className="px-2 py-3 font-semibold">
-                          {t(example.class)}{' '}
-                          <span lang="th" className="font-thai">
-                            {example.letter}
-                          </span>
-                          <span className="block text-xs font-normal text-neutral-500">
-                            {t('tone')}: {t(`${tones[index]}Tone`)}
-                          </span>
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {inGroup(id).map((vowel, index) => (
-                      <tr key={vowel.slug} className="border-b border-neutral-100 last:border-0">
-                        <td className="hidden px-2 text-sm text-neutral-500 tabular-nums sm:table-cell">{index + 1}</td>
-                        <th scope="row" className="px-3 text-left font-normal whitespace-nowrap">
-                          <span lang="th" className="mr-3 inline-block font-thai text-3xl leading-loose">
-                            {withConsonant(vowel.pattern, '◌')}
-                          </span>
-                          <span className="block text-sm text-neutral-500 sm:inline">{soundOf(vowel)}</span>
-                        </th>
-                        {examples.map((example) => {
-                          const src = syllableAudioFor(vowel, example.class)
-                          return (
-                            <td key={example.letter} className="p-1">
-                              <button
-                                type="button"
-                                onClick={() => play(src)}
-                                className="group flex w-full cursor-pointer flex-col items-center justify-center gap-x-4 gap-y-1 rounded-xl px-1 py-2 transition-colors hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-neutral-900 sm:flex-row"
-                              >
-                                <span className="sr-only">{t('play')} </span>
-                                <span className="sm:min-w-14">
-                                  <span lang="th" className="block font-thai text-2xl leading-relaxed">
-                                    {withConsonant(vowel.pattern, example.letter)}
-                                  </span>
-                                  <span className="text-sm text-neutral-500">
-                                    {example.sound}
-                                    {vowel.sound}
-                                  </span>
-                                </span>
-                                <SpeakerIcon active={playing === src} />
-                              </button>
-                            </td>
-                          )
-                        })}
-                      </tr>
                     ))}
-                  </tbody>
-                </table>
-              </div>
+                  </tr>
+                </thead>
+                <tbody>
+                  {inGroup(id).map((vowel) => (
+                    <tr key={vowel.slug} className="border-b border-rule">
+                      <th scope="row" className="py-2 text-left font-normal">
+                        <span lang="th" className="block font-sign text-3xl leading-[1.7] text-quiet sm:inline-block sm:w-24">
+                          {withConsonant(vowel.pattern, '◌')}
+                        </span>
+                        <span className="text-sm">{soundOf(vowel)}</span>
+                      </th>
+                      {examples.map((example) => {
+                        const src = syllableAudioFor(vowel, example.class)
+                        return (
+                          <td key={example.letter} className="h-px border-l border-rule p-0">
+                            <button {...listen(src)}>
+                              <span className="sr-only">{t('play')} </span>
+                              <span lang="th" className="font-thai text-3xl leading-[1.7]">
+                                {withConsonant(vowel.pattern, example.letter)}
+                              </span>
+                              {reading(src, example.sound + vowel.sound)}
+                            </button>
+                          </td>
+                        )
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             ) : (
-              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+              <ul className="grid grid-cols-2 border-l border-rule sm:grid-cols-4">
                 {inGroup(id).map((vowel) => (
-                  <li key={vowel.slug}>
-                    <button
-                      type="button"
-                      onClick={() => play(audioFor(vowel))}
-                      className="group flex size-full cursor-pointer flex-col items-center rounded-2xl border border-neutral-200 px-3 py-5 transition-colors hover:border-neutral-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-                    >
+                  <li key={vowel.slug} className="border-r border-b border-rule">
+                    <button {...listen(audioFor(vowel))}>
                       <span className="sr-only">{t('play')} </span>
-                      <span lang="th" className="font-thai text-5xl leading-relaxed">
+                      <span lang="th" className="py-4 font-thai text-7xl leading-[1.5] font-light">
                         {vowel.pattern}
                       </span>
-                      <span className="mb-4 text-neutral-500">{soundOf(vowel)}</span>
-                      <SpeakerIcon active={playing === audioFor(vowel)} />
+                      {reading(audioFor(vowel), soundOf(vowel))}
                     </button>
                   </li>
                 ))}
@@ -135,8 +126,8 @@ export const VowelsPage = () => {
           </section>
         )
       })}
-      <p className="text-sm text-neutral-600">{t('vowelHint')}</p>
+      <p className="max-w-prose text-sm text-quiet">{t('vowelHint')}</p>
       <AudioError show={failed} />
-    </>
+    </div>
   )
 }

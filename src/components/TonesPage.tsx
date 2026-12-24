@@ -20,51 +20,45 @@ export const TonesPage = () => {
   })
   const { play: playTone, isPlaying } = audioIn('tones')
 
+  const syllable = (clip: ToneClip, meaning?: string) => (
+    <button
+      type="button"
+      onClick={() => playTone(clip)}
+      className={`flex w-full flex-col items-center border-t border-rule px-1 pt-2 pb-3 transition-colors ${meaning ? 'grow' : ''} ${isPlaying(clip) ? 'text-accent' : 'hover:bg-neutral-100'}`}
+    >
+      <span className="sr-only">{t('play')} </span>
+      <span lang="th" className="font-thai text-3xl leading-[1.7] sm:text-5xl sm:leading-[1.7]">
+        {clip.thai}
+      </span>
+      <SpeakerIcon className="size-3.5 opacity-60" />
+      {meaning && <span className="mt-1 text-xs sm:text-sm">{meaning}</span>}
+    </button>
+  )
+
   return (
-    <>
+    <div className="pt-8 sm:pt-12">
       <h1 className="sr-only">{t('tones')}</h1>
-      <section aria-labelledby="five-tones" className="pt-8 pb-6">
-        <h2 id="five-tones" className="text-xl font-semibold">
+      <section aria-labelledby="five-tones" className="pb-14">
+        <h2 id="five-tones" className="text-3xl font-semibold">
           {t('fiveTones')}
         </h2>
-        <p className="mt-2 mb-5 max-w-2xl text-neutral-600">{t('fiveTonesIntro')}</p>
-        <ul className="grid grid-cols-5 divide-x divide-neutral-100 rounded-2xl border border-neutral-200 py-4">
+        <p className="mt-3 mb-8 max-w-prose text-quiet">{t('fiveTonesIntro')}</p>
+        <ul className="grid grid-cols-5 border-t border-b border-t-ink border-b-rule">
           {tones.map(({ tone, practice, word }) => (
-            <li key={tone} className="flex flex-col items-center gap-3 px-1 text-center sm:px-4">
-              <h3 className="text-sm font-semibold sm:text-base">{t(`${tone}Tone`)}</h3>
+            <li key={tone} className="flex flex-col items-center border-l border-rule text-center first:border-l-transparent">
+              <h3 className="py-3 text-sm font-semibold sm:text-base">{t(`${tone}Tone`)}</h3>
               <ToneCurve
                 key={playing}
                 clip={isPlaying(word) ? word : practice}
                 active={isPlaying(practice) || isPlaying(word)}
-                className="w-full max-w-32"
+                className="mb-4 w-full px-1.5 sm:px-4"
               />
-              <button
-                type="button"
-                onClick={() => playTone(practice)}
-                className="group flex w-full cursor-pointer flex-col items-center gap-1 rounded-xl py-2 transition-colors hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-neutral-900"
-              >
-                <span className="sr-only">{t('play')} </span>
-                <span lang="th" className="font-thai text-3xl leading-relaxed sm:text-4xl sm:leading-relaxed">
-                  {practice.thai}
-                </span>
-                <SpeakerIcon active={isPlaying(practice)} />
-              </button>
-              <button
-                type="button"
-                onClick={() => playTone(word)}
-                className="group flex w-full grow cursor-pointer flex-col items-center gap-1 rounded-xl py-2 transition-colors hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-neutral-900"
-              >
-                <span className="sr-only">{t('play')} </span>
-                <span lang="th" className="font-thai text-3xl leading-relaxed sm:text-4xl sm:leading-relaxed">
-                  {word.thai}
-                </span>
-                <SpeakerIcon active={isPlaying(word)} />
-                <span className="mt-1 text-xs text-neutral-600 sm:text-sm">{word.meaning?.[language]}</span>
-              </button>
+              {syllable(practice)}
+              {syllable(word, word.meaning?.[language])}
             </li>
           ))}
         </ul>
-        <ul className="mt-4 grid gap-x-8 gap-y-2 text-sm text-neutral-600 sm:grid-cols-2">
+        <ul className="mt-5 grid gap-x-10 gap-y-3 text-sm text-quiet sm:grid-cols-2">
           <li>{t('midOrLow')}</li>
           <li>{t('highOrRising')}</li>
         </ul>
@@ -72,6 +66,6 @@ export const TonesPage = () => {
       <ToneRules {...audioIn('rules')} />
       <ToneDrill {...audioIn('drill')} />
       <AudioError show={failed} />
-    </>
+    </div>
   )
 }

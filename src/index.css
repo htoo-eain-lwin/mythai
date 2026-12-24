@@ -1,18 +1,45 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: ui-sans-serif, system-ui, 'Noto Sans Myanmar', sans-serif;
-  /* The looped style is how Thai letters are taught. It also has the ◌ that vowel signs sit on. */
-  --font-thai: 'Noto Sans Thai Looped', 'Thonburi', sans-serif;
+  --font-sans: 'IBM Plex Sans', 'Noto Sans Myanmar', system-ui, sans-serif;
+  /* Trirong is a book face that keeps the loops Thai letters are taught with. Noto fills in the ◌ that vowel signs sit on. */
+  --font-thai: 'Trirong', 'Noto Sans Thai Looped', 'Thonburi', serif;
+  --font-sign: 'Noto Sans Thai Looped', 'Thonburi', sans-serif;
+
+  --color-ink: #141414;
+  --color-quiet: #666;
+  --color-rule: #dedede;
+  /* Only for what is selected, playing or in focus. */
+  --color-accent: #d3290f;
 }
 
 @layer base {
   html {
     scrollbar-gutter: stable;
+    scroll-padding-top: 5rem;
+  }
+
+  /* Burmese stacks marks above and below the line, so Latin line heights make its rows collide. */
+  html[lang='my'] {
+    --text-xs--line-height: 1.9;
+    --text-sm--line-height: 1.9;
+    --text-base--line-height: 1.9;
+    --text-lg--line-height: 1.8;
+    --text-2xl--line-height: 1.7;
+    --text-3xl--line-height: 1.6;
   }
 
   body {
-    @apply bg-white text-neutral-900 antialiased;
+    @apply bg-white text-base text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
   }
 }
 

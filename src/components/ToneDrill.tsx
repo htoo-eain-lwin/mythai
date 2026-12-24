@@ -66,31 +66,31 @@ export const ToneDrill = ({ play, isPlaying }: Props) => {
   }
 
   return (
-    <section aria-labelledby="tone-drill" className="border-t border-neutral-200 pt-8 pb-6">
-      <h2 id="tone-drill" className="text-xl font-semibold">
+    <section aria-labelledby="tone-drill" className="border-t border-ink pt-8">
+      <h2 id="tone-drill" className="text-2xl font-semibold">
         {t('drill')}
       </h2>
-      <p className="mt-2 mb-5 max-w-2xl text-neutral-600">{t('drillIntro')}</p>
-      <div className="rounded-2xl border border-neutral-200 px-2 py-5 sm:px-6">
-        <p className="mb-4 text-center text-sm text-neutral-600 tabular-nums">
+      <p className="mt-3 mb-8 max-w-prose text-quiet">{t('drillIntro')}</p>
+      <div>
+        <p className="mb-4 text-sm text-quiet tabular-nums">
           {t('question')} {position + 1} / {questions.length} · {t('rightAnswers')} {right}
         </p>
         {/* One button for the whole drill, so the keyboard never loses its place. */}
         <button
           type="button"
           onClick={answer ? next : listen}
-          className="group mx-auto flex min-h-14 cursor-pointer items-center gap-3 rounded-full border border-neutral-200 py-1.5 pr-6 pl-2 font-semibold transition-colors hover:border-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+          className="flex h-14 min-w-52 items-center justify-center gap-3 bg-ink px-6 font-semibold text-white transition-colors hover:bg-accent"
         >
           {answer ? (
-            <span className="pl-4">{t(finished ? 'startAgain' : 'nextQuestion')}</span>
+            <span>{t(finished ? 'startAgain' : 'nextQuestion')}</span>
           ) : (
             <>
-              <SpeakerIcon active={isPlaying(clip)} />
+              <SpeakerIcon className="size-5" />
               {t('listen')}
             </>
           )}
         </button>
-        <div role="status" className="flex min-h-24 flex-col items-center justify-center py-3 text-center">
+        <div role="status" className="flex min-h-24 flex-col justify-center py-3">
           {answer && (
             <>
               <p className="font-semibold">
@@ -101,27 +101,27 @@ export const ToneDrill = ({ play, isPlaying }: Props) => {
                 </span>{' '}
                 = {t(`${question.tone}Tone`)}
               </p>
-              <p className="mt-1 text-sm text-neutral-600">
+              <p className="text-sm text-quiet">
                 {finished ? `${t('finalScore')} ${right} / ${questions.length}. ` : ''}
                 {t('compare')}
               </p>
             </>
           )}
         </div>
-        <div role="group" aria-label={t('whichTone')} className="grid grid-cols-5 gap-1 sm:gap-3">
+        <div role="group" aria-label={t('whichTone')} className="grid grid-cols-5 border-t border-l border-rule">
           {tones.map(({ tone }) => {
             const option = clipFor({ ...question, tone })
             const active = !!answer && isPlaying(option)
-            const mark = answer && (tone === question.tone ? 'border-neutral-900 border-2' : tone === answer ? 'border-neutral-900 border-2 border-dashed' : '')
+            const mark = answer && (tone === question.tone ? 'bg-ink text-white' : tone === answer ? 'text-accent' : '')
             return (
               <button
                 key={tone}
                 type="button"
                 disabled={!heard}
                 onClick={() => choose(tone)}
-                className={`flex cursor-pointer flex-col items-center rounded-xl border px-1 py-3 transition-colors hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 disabled:cursor-not-allowed disabled:opacity-50 ${mark || 'border-neutral-200'}`}
+                className={`flex flex-col items-center border-r border-b border-rule px-1 pt-4 pb-3 transition-colors focus-visible:relative disabled:text-quiet ${mark || 'enabled:hover:bg-neutral-100'}`}
               >
-                <ToneCurve key={String(active)} clip={option} active={active} className="mb-2 w-full max-w-24" />
+                <ToneCurve key={String(active)} clip={option} active={active} className="mb-2 w-full sm:px-3" />
                 <span className="text-sm font-medium">{t(`${tone}Tone`)}</span>
                 {answer && (
                   <span lang="th" className="font-thai text-xl leading-relaxed">

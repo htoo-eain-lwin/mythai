@@ -1,6 +1,6 @@
 # My Thai
 
-Learn the 44 Thai consonants and 32 vowels with pictures, sound, and English or Burmese meanings, plus the five tones.
+Learn the 44 Thai consonants and 32 vowels with sound and English or Burmese meanings, plus the five tones.
 
 Built with React, Vite and Tailwind CSS.
 
@@ -31,7 +31,3 @@ Some clips were edited, because the voice got them wrong or would not say them:
 - About a third of the vowel syllables had their tone or length corrected, or were made from a syllable with the same sounds and another tone (ขู from คู).
 
 They were checked with a Thai speech recogniser and pitch measurements, not by a native speaker. The เ-อะ and เ-อ rows and ขู are the least certain: the recogniser confuses them with nearby vowels. To replace a clip, save a recording under the same file name.
-
-## Pictures
-
-`npm run images` rebuilds `public/images`. Most are [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT); the rest are drawn in `scripts/build-images.mjs`.
