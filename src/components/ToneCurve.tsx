@@ -23,17 +23,17 @@ const pathOf = ({ duration, pitch }: ToneClip) => {
 }
 
 /** The clip's own pitch, on one scale for every clip. It is drawn in time with the voice while the clip plays. */
-export const ToneCurve = ({ clip, active, className }: { clip: ToneClip; active: boolean; className?: string }) => {
+export const ToneCurve = ({ clip, active, className }: { clip: ToneClip; active: boolean; className: string }) => {
   const d = pathOf(clip)
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} className={className} fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={`M0 ${yOf(0)}H${width}`} className="stroke-current opacity-25" strokeWidth="0.75" />
-      <path d={d} className={active ? 'stroke-current opacity-20 motion-reduce:stroke-accent motion-reduce:opacity-100' : 'stroke-current'} />
+    <svg viewBox={`0 0 ${width} ${height}`} className={`overflow-visible ${className}`} fill="none" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={`M0 ${yOf(0)}H${width}`} className="stroke-current opacity-40" strokeWidth="1" />
+      <path d={d} className={active ? 'stroke-current opacity-30 motion-reduce:opacity-100' : 'stroke-current'} />
       {active && (
         <path
           d={d}
           pathLength="1"
-          className="stroke-accent motion-reduce:hidden"
+          className="stroke-current motion-reduce:hidden"
           strokeDasharray="1 2"
           style={{ animation: `draw-tone ${clip.duration}s linear ${clip.start}s both` }}
         />

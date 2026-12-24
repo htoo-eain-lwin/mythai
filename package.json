@@ -11,10 +11,9 @@
     "deploy": "npm run build && gh-pages --dist dist --nojekyll --message \"Publish site\""
   },
   "dependencies": {
-    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
     "@fontsource/noto-sans-myanmar": "^5.3.1",
     "@fontsource/noto-sans-thai-looped": "^5.3.1",
-    "@fontsource/trirong": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.8"

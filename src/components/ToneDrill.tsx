@@ -67,7 +67,7 @@ export const ToneDrill = ({ play, isPlaying }: Props) => {
 
   return (
     <section aria-labelledby="tone-drill" className="border-t border-ink pt-8">
-      <h2 id="tone-drill" className="text-2xl font-semibold">
+      <h2 id="tone-drill" className="text-2xl font-extrabold">
         {t('drill')}
       </h2>
       <p className="mt-3 mb-8 max-w-prose text-quiet">{t('drillIntro')}</p>
@@ -79,7 +79,7 @@ export const ToneDrill = ({ play, isPlaying }: Props) => {
         <button
           type="button"
           onClick={answer ? next : listen}
-          className="flex h-14 min-w-52 items-center justify-center gap-3 bg-ink px-6 font-semibold text-white transition-colors hover:bg-accent"
+          className="flex h-14 min-w-52 items-center justify-center gap-3 bg-ink px-6 font-extrabold text-white transition-colors hover:bg-purple"
         >
           {answer ? (
             <span>{t(finished ? 'startAgain' : 'nextQuestion')}</span>
@@ -93,7 +93,7 @@ export const ToneDrill = ({ play, isPlaying }: Props) => {
         <div role="status" className="flex min-h-24 flex-col justify-center py-3">
           {answer && (
             <>
-              <p className="font-semibold">
+              <p className="font-extrabold">
                 {answer === question.tone ? `✓ ${t('correct')}` : `✗ ${t('youChose')} ${t(`${answer}Tone`)}`}
                 {' · '}
                 <span lang="th" className="font-thai text-2xl font-normal">
@@ -112,7 +112,7 @@ export const ToneDrill = ({ play, isPlaying }: Props) => {
           {tones.map(({ tone }) => {
             const option = clipFor({ ...question, tone })
             const active = !!answer && isPlaying(option)
-            const mark = answer && (tone === question.tone ? 'bg-ink text-white' : tone === answer ? 'text-accent' : '')
+            const mark = answer && (tone === question.tone ? 'bg-ink text-white' : tone === answer ? 'text-red' : '')
             return (
               <button
                 key={tone}
