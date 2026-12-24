@@ -500,6 +500,7 @@
           "reading": "tham mây wǎy",
           "en": "cannot manage to do it",
           "my": "လုပ်လို့ မနိုင်ဘူး",
+          "audio": "audio/lessons/9d823e7a8ca2.mp3",
           "sure": true
         },
         {
@@ -515,6 +516,7 @@
           "reading": "yùu mây wǎy lɛ́ɛw",
           "en": "cannot stay any longer",
           "my": "နေလို့ မရတော့ဘူး",
+          "audio": "audio/lessons/42a4d3d02eda.mp3",
           "sure": true
         }
       ]
@@ -655,6 +657,7 @@
           "reading": "kaang keeng khǎa yaaw",
           "en": "long trousers",
           "my": "ဘောင်းဘီရှည်",
+          "audio": "audio/lessons/0ae219e1fe18.mp3",
           "sure": true
         },
         {
@@ -662,6 +665,7 @@
           "reading": "kaang keeng khǎa sân",
           "en": "shorts",
           "my": "ဘောင်းဘီတို",
+          "audio": "audio/lessons/17c50d3579d7.mp3",
           "sure": true
         },
         {
@@ -669,6 +673,7 @@
           "reading": "krà proong",
           "en": "skirt",
           "my": "စကတ်",
+          "audio": "audio/lessons/584ddf8961c7.mp3",
           "sure": true,
           "note": {
             "en": "In fast speech the r drops: kà poong.",
