@@ -16,7 +16,7 @@ const months = {
 const burmese = (number: number) => String(number).replace(/\d/g, (digit) => '၀၁၂၃၄၅၆၇၈၉'[Number(digit)])
 
 const allCards = [...new Map(lessons.flatMap(topicsOf).flatMap(({ cards }) => cards.map((card) => [card.thai, card]))).values()]
-const arrow = 'tile grid size-12 shrink-0 place-items-center bg-purple pb-1 text-2xl font-extrabold text-white aria-disabled:pointer-events-none aria-disabled:opacity-25'
+const arrow = 'tile grid size-12 shrink-0 place-items-center bg-purple pb-1 text-2xl font-extrabold text-white'
 const textLink = 'font-extrabold underline decoration-2 underline-offset-4'
 
 export const LessonsPage = () => {
@@ -109,9 +109,8 @@ export const LessonsPage = () => {
         {sign}
       </Link>
     ) : (
-      <span aria-disabled="true" className={arrow}>
-        {sign}
-      </span>
+      // Keeps the date in place at the first and last lesson.
+      <span className="size-12 shrink-0" />
     )
 
   const tile = ({ id, title, cards }: Topic, color: string) => {
@@ -132,22 +131,31 @@ export const LessonsPage = () => {
   return (
     <div className="-mb-12 pt-4 sm:pt-8">
       <h1 className="sr-only">{t('lessons')}</h1>
-      <div className="flex items-center gap-2 sm:max-w-md">
-        {step(lessons[position + 1], t('earlierLesson'), '‹')}
-        <select
-          aria-label={t('lessonDate')}
-          value={lesson.id}
-          onChange={(event) => setParams({ lesson: event.target.value }, { replace: true })}
-          className="h-12 min-w-0 grow rounded-md bg-white px-3 text-center font-extrabold ring-2 ring-rule ring-inset"
-        >
-          {lessons.map((item) => (
-            <option key={item.id} value={item.id}>
-              {dateOf(item)}
-            </option>
-          ))}
-        </select>
-        {step(lessons[position - 1], t('laterLesson'), '›')}
-      </div>
+      {lessons.length > 1 ? (
+        <div className="flex items-center gap-2 sm:max-w-md">
+          {step(lessons[position + 1], t('earlierLesson'), '‹')}
+          <div className="relative min-w-0 grow">
+            <select
+              aria-label={t('lessonDate')}
+              value={lesson.id}
+              onChange={(event) => setParams({ lesson: event.target.value }, { replace: true })}
+              className="h-12 w-full appearance-none rounded-md bg-white px-10 text-center font-extrabold [text-align-last:center] ring-2 ring-rule ring-inset"
+            >
+              {lessons.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {dateOf(item)}
+                </option>
+              ))}
+            </select>
+            <svg viewBox="0 0 24 24" className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </div>
+          {step(lessons[position - 1], t('laterLesson'), '›')}
+        </div>
+      ) : (
+        <p className="text-quiet">{dateOf(lesson)}</p>
+      )}
       {due.length > 0 && (
         <Link
           to={to({ review: '1' })}
@@ -161,7 +169,7 @@ export const LessonsPage = () => {
           <span className="shrink-0 text-2xl font-extrabold tabular-nums">{due.length}</span>
         </Link>
       )}
-      <h2 className="mt-4 mb-2 text-xl font-extrabold">{lesson.title[language]}</h2>
+      <h2 className={`mb-2 text-xl font-extrabold ${lessons.length > 1 || due.length > 0 ? 'mt-4' : ''}`}>{lesson.title[language]}</h2>
       {lesson.clock && (
         <nav className="mb-2 grid grid-cols-2 gap-2 sm:max-w-md">
           {(['words', 'clock'] as const).map((item) => (
