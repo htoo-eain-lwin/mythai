@@ -5,11 +5,10 @@ import { classColors } from '../lib/colors'
 import { useLanguage } from '../lib/language'
 import { useAudio } from '../lib/useAudio'
 import { AudioError } from './AudioError'
-import { PencilIcon } from './PencilIcon'
-import { SpeakerIcon } from './SpeakerIcon'
+import { ArrowIcon, PencilIcon, SpeakerIcon } from './Icons'
 
 export const ConsonantsPage = () => {
-  const { language, t } = useLanguage()
+  const { language, t, digits } = useLanguage()
   const { play, playing, failed } = useAudio()
   const [params] = useSearchParams()
   const requested = classes.find((id) => id === params.get('class'))
@@ -29,24 +28,24 @@ export const ConsonantsPage = () => {
 
   const stepButton = (by: number, label: 'previousLetter' | 'nextLetter') => (
     <button type="button" aria-label={t(label)} onClick={() => step(by)} className="tile grid h-14 w-12 shrink-0 place-items-center bg-black/30 pb-1 focus-visible:outline-white">
-      <svg viewBox="0 0 24 24" className={`size-6 ${by < 0 ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
-        <path d="M4 12h15M13 6l6 6-6 6" />
-      </svg>
+      <ArrowIcon className={`size-6 ${by < 0 ? 'rotate-180' : ''}`} />
     </button>
   )
 
   return (
-    <div className="gap-6 pt-8 sm:grid sm:grid-cols-[minmax(0,1fr)_15rem] sm:pt-10 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-10">
+    <div className="gap-6 sm:grid sm:grid-cols-[minmax(0,1fr)_15rem] lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-10">
       <div>
-        <h1 className="mb-6 text-3xl font-extrabold sm:text-4xl sm:leading-[1.6]">
-          {t('consonants')} <span className="text-quiet tabular-nums">{consonants.length}</span>
+        <h1 className="page-title mb-4">
+          {t('consonants')} <span className="text-quiet tabular-nums">{digits(consonants.length)}</span>
         </h1>
         {classes.map((id) => (
           <section key={id} id={`class-${id}`} aria-labelledby={`class-${id}-name`} className="mb-10">
-            <h2 id={`class-${id}-name`} className={`mb-3 flex items-center justify-between gap-4 text-2xl font-extrabold ${classColors[id].text}`}>
-              {t(id)} <span className="tabular-nums">{inClass(id).length}</span>
+            <h2 id={`class-${id}-name`} className={`section-title ${classColors[id].text}`}>
+              {t(id)} <span className="text-base font-medium text-quiet">
+                {digits(inClass(id).length)} {t('letterCount')}
+              </span>
             </h2>
-            <p className="-mt-2 mb-3 text-sm text-quiet">{t(`${id}Book`)}</p>
+            <p className="mt-1 mb-3 text-sm text-quiet">{t(`${id}Book`)}</p>
             <ul className="grid grid-cols-4 gap-2 min-[26rem]:grid-cols-5 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6">
               {inClass(id).map((consonant, index) => (
                 <li key={consonant.letter} className="animate-pop" style={{ animationDelay: `${index * 15}ms` }}>
@@ -70,7 +69,6 @@ export const ConsonantsPage = () => {
 
       {/* Beside the chart on a wide screen; on a phone, a bar that stays at the bottom while the chart scrolls. */}
       <aside
-        aria-live="polite"
         className={`tile sticky bottom-0 z-10 -mx-4 mt-6 flex items-center gap-3 px-4 pt-2 pb-4 max-sm:-mb-20 max-sm:rounded-none max-sm:border-t-4 max-sm:border-white sm:top-22 sm:bottom-auto sm:mx-0 sm:mt-0 sm:block sm:self-start sm:p-4 sm:pb-6 lg:p-6 lg:pb-8 ${classColors[selected.class].block}`}
       >
         {/* The margins make room for the tails of ฎ ฏ ฐ, which hang below the line. */}
@@ -80,15 +78,15 @@ export const ConsonantsPage = () => {
               <span className="size-9 rounded-full bg-white/25 motion-safe:animate-ping sm:size-28 lg:size-40" />
             </span>
           )}
-          <p key={selected.letter} lang="th" className={`relative text-center font-thai text-6xl leading-[1.4] font-bold sm:text-[9rem] lg:text-[17rem] ${isPlaying ? 'animate-pop' : ''}`}>
+          <p key={selected.letter} lang="th" className={`relative text-center font-thai text-6xl leading-[1.4] font-bold sm:text-[9rem] lg:text-[min(17rem,27svh)] ${isPlaying ? 'animate-pop' : ''}`}>
             {selected.letter}
           </p>
         </div>
-        <div className="min-w-0 grow sm:pb-5 sm:text-center">
+        <div aria-live="polite" className="min-w-0 grow sm:pb-5 sm:text-center">
           <p lang="th" className="font-thai text-xl leading-relaxed font-bold sm:text-4xl sm:leading-relaxed">
             {selected.spoken}
           </p>
-          <p className="truncate font-extrabold sm:mt-1 sm:text-xl sm:leading-[1.8] sm:whitespace-normal">{selected.meaning[language]}</p>
+          <p className="leading-snug font-extrabold in-lang-my:leading-[1.7] sm:mt-1 sm:text-xl sm:leading-[1.8]">{selected.meaning[language]}</p>
           <p className="text-sm font-medium">{selected.pronunciation[language]}</p>
         </div>
         <div className="flex shrink-0 gap-2 sm:flex-wrap">

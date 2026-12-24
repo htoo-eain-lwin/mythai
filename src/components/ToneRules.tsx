@@ -5,7 +5,7 @@ import { marked, marks, toneRules, unmarked, type Spelling } from '../data/tones
 import { toneColors } from '../lib/colors'
 import { useLanguage } from '../lib/language'
 import { Phrases } from './Phrases'
-import { SpeakerIcon } from './SpeakerIcon'
+import { SpeakerIcon } from './Icons'
 import { ThaiText } from './ThaiText'
 import { ToneCurve } from './ToneCurve'
 
@@ -58,7 +58,10 @@ const AllRules = ({ play, isPlaying }: Props) => {
                         <span lang="th" className="block font-thai text-xl leading-relaxed font-bold">
                           {clip.thai}
                         </span>
-                        <span className="block text-sm font-extrabold">{t(`${clip.tone}Tone`)}</span>
+                        <span className="flex items-center justify-center gap-1 text-xs font-extrabold xs:text-sm">
+                          <SpeakerIcon />
+                          {t(`${clip.tone}Tone`)}
+                        </span>
                       </button>
                     ) : (
                       <span className="text-xs text-quiet">{t('notUsed')}</span>
@@ -105,10 +108,10 @@ export const ToneRules = ({ play, isPlaying }: Props) => {
 
   return (
     <section aria-labelledby="tone-rules" className="pb-14">
-      <h2 id="tone-rules" className="text-3xl font-extrabold sm:text-4xl sm:leading-[1.5]">
+      <h2 id="tone-rules" className="section-title">
         <Phrases text={t('toneRules')} />
       </h2>
-      <p className="mt-3 mb-8 max-w-prose text-quiet">{t('toneRulesIntro')}</p>
+      <p className="mt-2 mb-6 max-w-prose text-quiet">{t('toneRulesIntro')}</p>
       <div className="grid gap-8 sm:grid-cols-[minmax(0,1fr)_12rem] sm:gap-6 md:grid-cols-[minmax(0,1fr)_14rem] lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
         <div className="space-y-8">
           <div role="group" aria-labelledby="choose-class">
@@ -127,7 +130,7 @@ export const ToneRules = ({ play, isPlaying }: Props) => {
             </div>
             <p className="mt-2 text-sm text-quiet">
               {t(`${selectedClass}Book`)}{' '}
-              <Link to={`/consonants?class=${selectedClass}`} className="font-medium text-ink underline decoration-2 underline-offset-4">
+              <Link to={`/consonants?class=${selectedClass}`} className="inline-flex min-h-11 items-center font-medium text-ink underline decoration-2 underline-offset-4">
                 {t('seeLetters')}
               </Link>
             </p>
@@ -174,8 +177,8 @@ export const ToneRules = ({ play, isPlaying }: Props) => {
         </button>
       </div>
 
-      <h3 className="mt-12 mb-3 text-xl font-extrabold">{t('shortcuts')}</h3>
-      <ol className="max-w-prose list-decimal space-y-2 pl-6 marker:font-extrabold">
+      <h3 className="mt-10 mb-3 text-lg font-extrabold">{t('shortcuts')}</h3>
+      <ol className="max-w-prose list-decimal in-lang-my:list-[myanmar] space-y-2 pl-6 marker:font-extrabold">
         {shortcuts.map((key) => (
           <li key={key}>
             <ThaiText text={t(key)} />

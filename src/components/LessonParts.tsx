@@ -1,26 +1,29 @@
+import type { ReactNode } from 'react'
 import type { Card } from '../data/lessons'
 import { toneOf, tones } from '../data/tones'
 import { toneColors } from '../lib/colors'
 import { useLanguage } from '../lib/language'
 import type { useAudio } from '../lib/useAudio'
-import { SpeakerIcon } from './SpeakerIcon'
+import { SpeakerIcon } from './Icons'
+import { ThaiText } from './ThaiText'
 
 export type Sound = Pick<ReturnType<typeof useAudio>, 'play' | 'playing'>
 
-/** The look of the buttons that go back, or to another lesson. */
-export const arrowButton = 'tile grid size-12 shrink-0 place-items-center bg-purple pb-1 text-2xl font-extrabold text-white'
+/** What to do next. On a phone it is always at the bottom of the screen, within reach of the thumb. */
+export const NextBar = ({ children }: { children: ReactNode }) => (
+  <div className="sticky bottom-0 z-10 -mx-4 mt-auto grid gap-2 bg-white px-4 pt-2 pb-4 shadow-[0_-0.5rem_0.5rem_white,0_2px_white] sm:mx-0 sm:mt-0 sm:px-0">{children}</div>
+)
 
 export const ToneKey = () => {
   const { t } = useLanguage()
   return (
-    <p className="flex flex-wrap items-center gap-1 text-xs">
-      <span className="mr-1">{t('toneColors')}</span>
+    <ul aria-label={t('toneColors')} className="grid grid-cols-5 gap-1 text-center text-xs">
       {tones.map(({ tone }) => (
-        <span key={tone} className={`rounded-md px-1.5 py-0.5 ${toneColors[tone]}`}>
+        <li key={tone} className={`rounded-md py-0.5 ${toneColors[tone]}`}>
           {t(`${tone}Tone`)}
-        </span>
+        </li>
       ))}
-    </p>
+    </ul>
   )
 }
 
@@ -47,7 +50,7 @@ export const Speaker = ({ card, sound }: { card: Card; sound: Sound }) => {
       type="button"
       aria-label={`${t('play')} ${card.thai}`}
       onClick={() => sound.play(audio)}
-      className={`tile grid size-11 shrink-0 place-items-center pb-1 ${sound.playing === audio ? 'animate-pop bg-yellow text-ink' : 'bg-purple text-white'}`}
+      className={`tile grid size-11 shrink-0 place-items-center pb-1 ${sound.playing === audio ? 'animate-pop bg-yellow text-ink' : 'bg-rule text-ink'}`}
     >
       <SpeakerIcon className="size-5" />
     </button>
@@ -58,8 +61,14 @@ export const Meaning = ({ card, large = false }: { card: Card; large?: boolean }
   const { language } = useLanguage()
   return (
     <div>
-      <p className={large ? 'text-2xl font-extrabold text-balance' : 'text-lg'}>{card.meaning[language]}</p>
-      {card.note && <p className="mt-1 text-sm text-quiet">{card.note[language]}</p>}
+      <p className={large ? 'text-2xl font-extrabold text-balance' : 'text-lg'}>
+        <ThaiText text={card.meaning[language]} />
+      </p>
+      {card.note && (
+        <p className="mt-1 text-sm text-quiet">
+          <ThaiText text={card.note[language]} />
+        </p>
+      )}
     </div>
   )
 }

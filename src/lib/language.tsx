@@ -14,7 +14,15 @@ const readSaved = (): Language => {
   }
 }
 
-type LanguageContext = { language: Language; setLanguage: (language: Language) => void; t: (key: TextKey) => string }
+type LanguageContext = {
+  language: Language
+  setLanguage: (language: Language) => void
+  t: (key: TextKey) => string
+  /** A number in the digits of the language. */
+  digits: (number: number) => string
+}
+
+const burmese = (number: number) => String(number).replace(/\d/g, (digit) => '၀၁၂၃၄၅၆၇၈၉'[Number(digit)])
 
 const Context = createContext<LanguageContext | null>(null)
 
@@ -34,7 +42,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     }
   }
 
-  return <Context value={{ language, setLanguage, t: (key) => text[language][key] }}>{children}</Context>
+  return <Context value={{ language, setLanguage, t: (key) => text[language][key], digits: language === 'my' ? burmese : String }}>{children}</Context>
 }
 
 // oxlint-disable-next-line react/only-export-components -- the provider and its hook belong together

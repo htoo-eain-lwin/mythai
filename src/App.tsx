@@ -12,9 +12,9 @@ import { preloadSounds } from './lib/sounds'
 const PageFailed = () => {
   const { t } = useLanguage()
   return (
-    <div role="alert" className="flex flex-col items-start gap-4 pt-10">
+    <div role="alert" className="flex flex-col items-start gap-4">
       <p>{t('pageFailed')}</p>
-      <button type="button" onClick={() => window.location.reload()} className="tile bg-yellow px-5 pt-3 pb-4 font-extrabold">
+      <button type="button" onClick={() => window.location.reload()} className="tile action bg-yellow">
         {t('tryAgain')}
       </button>
     </div>
@@ -64,16 +64,36 @@ const App = () => {
   useEffect(() => void loadWritePage().catch(() => {}), [])
   useEffect(() => void preloadSounds(pathname, lessonId), [pathname, lessonId])
 
+  const page = pages.find(({ path }) => path === pathname)
+  const title = page ? `${t(page.label)} · My Thai` : 'My Thai'
+  useEffect(() => {
+    document.title = title
+  }, [title])
+
   return (
     <>
       {/* On a phone the first row scrolls away and only the tabs stay. The shadow covers the sliver above the bar that shows at a fractional scroll position. */}
       <header className="sticky -top-12 z-20 bg-purple text-white shadow-[0_-2px_var(--color-purple)] sm:top-0 [&_:focus-visible]:-outline-offset-2 [&_:focus-visible]:outline-current">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center px-2 sm:h-16 sm:flex-nowrap sm:gap-4 sm:px-6 lg:gap-6">
-          <Link to="/" aria-label="My Thai" className="flex h-12 items-center px-2 text-3xl leading-none sm:px-0">
+          <Link to="/" aria-label="My Thai" className="flex h-12 items-center px-2 text-3xl leading-none">
             🇹🇭
           </Link>
+          <div role="group" aria-label={t('language')} className="mr-2 ml-auto flex rounded-md bg-black/25 p-0.5 text-xs sm:order-last sm:mr-0">
+            {languages.map(({ id, label }) => (
+              <button
+                key={id}
+                type="button"
+                lang={id}
+                aria-pressed={id === language}
+                onClick={() => setLanguage(id)}
+                className="flex h-10 items-center rounded px-3 transition-colors hover:bg-white/10 aria-pressed:bg-white aria-pressed:font-extrabold aria-pressed:text-purple"
+              >
+                {label}
+              </button>
+            ))}
+          </div>
           {/* The open tab is white and touches the page, so it reads as part of it. */}
-          <nav className="order-last flex h-12 w-full items-end sm:order-none sm:h-full sm:w-auto sm:gap-1">
+          <nav className="flex h-12 w-full items-end sm:h-full sm:w-auto sm:gap-1">
             {pages.map(({ path, label }) => (
               <NavLink
                 key={path}
@@ -86,23 +106,9 @@ const App = () => {
               </NavLink>
             ))}
           </nav>
-          <div role="group" aria-label={t('language')} className="mr-2 ml-auto flex rounded-md bg-black/25 p-0.5 text-xs sm:mr-0">
-            {languages.map(({ id, label }) => (
-              <button
-                key={id}
-                type="button"
-                lang={id}
-                aria-pressed={id === language}
-                onClick={() => setLanguage(id)}
-                className="flex h-8 items-center rounded px-3 transition-colors hover:bg-white/10 aria-pressed:bg-white/25 aria-pressed:font-extrabold"
-              >
-                {label}
-              </button>
-            ))}
-          </div>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+      <main className="mx-auto max-w-6xl px-4 pt-4 pb-20 sm:px-6 sm:pt-8">
         {/* Before the pages, so that a page can still choose its own starting place. */}
         <ScrollToTop />
         <Routes>
@@ -111,7 +117,7 @@ const App = () => {
           <Route
             path="/write"
             element={
-              <Suspense fallback={<p className="animate-late pt-10 text-quiet">{t('loading')}</p>}>
+              <Suspense fallback={<p className="animate-late text-quiet">{t('loading')}</p>}>
                 <WritePage />
               </Suspense>
             }

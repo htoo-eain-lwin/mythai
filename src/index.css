@@ -57,6 +57,20 @@
   }
 }
 
+/* The three kinds of text and button that every page shares. */
+@utility page-title {
+  @apply text-3xl font-extrabold sm:text-4xl sm:leading-[1.6];
+}
+
+@utility section-title {
+  @apply text-2xl font-extrabold;
+}
+
+/* Goes with `tile`: a button that does the next thing. */
+@utility action {
+  @apply flex items-center justify-center gap-2 px-4 pt-3 pb-4 text-center font-extrabold;
+}
+
 @layer base {
   html {
     /* The height of the header that stays in view, for what sticks below it. */

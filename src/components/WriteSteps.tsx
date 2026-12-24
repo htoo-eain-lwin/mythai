@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useLanguage } from '../lib/language'
 import { follow, isLineDone, judge, lengthOf, shapes, spacing, spread, traceStart, type Point, type Stroke, type Trace, type Verdict } from '../lib/writing'
+import { ArrowIcon, CheckIcon } from './Icons'
 import { Arrow, Dot, LetterCanvas, Line } from './LetterCanvas'
 
 type Props = { letter: string; onNext: () => void }
 
-const button = 'tile min-w-0 px-2 pt-3 pb-4 text-center text-sm font-extrabold disabled:opacity-40 xs:text-base'
+const button = 'tile action min-w-0 px-2 text-sm disabled:bg-neutral-100 disabled:text-quiet disabled:shadow-none xs:text-base'
 
 const Buttons = ({ children }: { children: ReactNode }) => <div className="grid grid-cols-2 gap-2">{children}</div>
 
@@ -74,6 +75,7 @@ export const WatchStep = ({ letter, onNext }: Props) => {
         </button>
         <button type="button" onClick={onNext} className={`${button} bg-yellow text-ink`}>
           {t('stepTrace')}
+          <ArrowIcon />
         </button>
       </Buttons>
     </>
@@ -147,6 +149,7 @@ export const TraceStep = ({ letter, onNext, onDone }: Props & { onDone: () => vo
         </button>
         <button type="button" onClick={onNext} className={`${button} ${isDone ? 'bg-yellow' : 'bg-rule'} text-ink`}>
           {t('stepWrite')}
+          <ArrowIcon />
         </button>
       </Buttons>
     </>
@@ -179,6 +182,7 @@ export const MemoryStep = ({ letter, onNext, onVerdict, onRetry }: Props & { onV
     onRetry()
   }
 
+  // After a mistake the yellow button stays on the right, where Check was, so that a second tap does not skip the letter.
   const isRight = verdict?.result === 'right'
   const hint = !verdict
     ? t('writeHint')
@@ -222,16 +226,20 @@ export const MemoryStep = ({ letter, onNext, onVerdict, onRetry }: Props & { onV
             </span>
           </span>
         ) : (
-          hint
+          <span>
+            {isRight && <CheckIcon className="mr-1 inline size-5" />}
+            {hint}
+          </span>
         )}
       </Hint>
       <Buttons>
-        <button type="button" onClick={clear} disabled={drawn.length === 0} className={`${button} ${verdict && !isRight ? 'bg-yellow' : 'bg-rule'} text-ink`}>
+        <button type="button" onClick={clear} disabled={drawn.length === 0} className={`${button} ${verdict && !isRight ? 'order-last bg-yellow' : 'bg-rule'} text-ink`}>
           {t(verdict ? 'oneMoreTime' : 'clear')}
         </button>
         {verdict ? (
           <button type="button" onClick={onNext} className={`${button} ${isRight ? 'bg-yellow' : 'bg-rule'} text-ink`}>
             {t('nextLetter')}
+            <ArrowIcon />
           </button>
         ) : (
           <button type="button" onClick={check} disabled={lengthOf(drawn) < leastLength} className={`${button} bg-yellow text-ink`}>

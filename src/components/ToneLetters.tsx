@@ -4,7 +4,7 @@ import { soundsIn, spellTone, syllableSlug, tones } from '../data/tones'
 import { toneColors } from '../lib/colors'
 import { useLanguage } from '../lib/language'
 import { Phrases } from './Phrases'
-import { SpeakerIcon } from './SpeakerIcon'
+import { SpeakerIcon } from './Icons'
 import { Tabs } from './Tabs'
 import { ThaiText } from './ThaiText'
 import { ToneCurve } from './ToneCurve'
@@ -17,16 +17,16 @@ export const ToneLetters = ({ play, isPlaying }: Props) => {
   const [selected, setSelected] = useState<ConsonantClass>('middle')
 
   return (
-    <section aria-labelledby="tone-letters" className="pb-16">
-      <h2 id="tone-letters" className="text-3xl font-extrabold sm:text-4xl sm:leading-[1.5]">
+    <section aria-labelledby="tone-letters" className="pb-14">
+      <h2 id="tone-letters" className="section-title">
         <Phrases text={t('letterTones')} />
       </h2>
-      <p className="mt-3 mb-6 max-w-prose text-quiet">{t('letterTonesIntro')}</p>
+      <p className="mt-2 mb-6 max-w-prose text-quiet">{t('letterTonesIntro')}</p>
       <Tabs
         label={t('letterTones')}
         selected={selected}
         onSelect={setSelected}
-        tabs={classes.map((id) => ({ id, label: t(id), color: 'bg-ink text-white' }))}
+        tabs={classes.map((id) => ({ id, label: t(id) }))}
       />
       <p className="mt-4 max-w-prose">
         <ThaiText text={t(`${selected}Rule`)} />
@@ -75,7 +75,7 @@ export const ToneLetters = ({ play, isPlaying }: Props) => {
                     <button
                       type="button"
                       onClick={() => play(slug)}
-                      className={`tile group relative flex size-full scroll-mt-36 flex-col items-center justify-center overflow-hidden pt-1 pb-4 ${isPlaying(slug) ? `animate-pop ${toneColors[tone]}` : 'bg-rule/50'}`}
+                      className={`tile group relative flex size-full scroll-mt-36 flex-col items-center justify-center overflow-hidden pt-1 pb-4 ${isPlaying(slug) ? 'animate-pop bg-ink text-white' : 'bg-rule/50'}`}
                     >
                       <span className="sr-only">{t('play')} </span>
                       <span lang="th" className="font-thai text-2xl leading-[1.8] font-bold sm:text-3xl sm:leading-[1.8]">
@@ -91,6 +91,9 @@ export const ToneLetters = ({ play, isPlaying }: Props) => {
           ))}
         </tbody>
       </table>
+      <p className="mt-4 max-w-prose text-sm text-quiet">
+        <ThaiText text={t('letterTonesNote')} />
+      </p>
     </section>
   )
 }

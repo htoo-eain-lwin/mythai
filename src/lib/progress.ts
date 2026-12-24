@@ -130,5 +130,6 @@ export const useProgress = () => {
     })
 
   const due = dueWords.flatMap((word) => arrived.get(progress[word].day ?? '')?.get(word) ?? [])
-  return { learn, due, isOutdated }
+  const isLearned = (word: string) => word in progress
+  return { learn, isLearned, due, isOutdated }
 }

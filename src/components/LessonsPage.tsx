@@ -8,30 +8,33 @@ import { useAudio } from '../lib/useAudio'
 import { useLesson } from '../lib/useLesson'
 import { AudioError } from './AudioError'
 import { Flashcards } from './Flashcards'
+import { ArrowIcon } from './Icons'
 import { LessonHome } from './LessonHome'
-import { Meaning, Reading, Speaker, ToneKey, arrowButton, type Sound } from './LessonParts'
+import { Meaning, NextBar, Reading, Speaker, ToneKey, type Sound } from './LessonParts'
 import { LessonStatus } from './LessonStatus'
+import { Phrases } from './Phrases'
 
 type RoundProps = {
   title: string
   back: To
   audioFailed: boolean
-  /** A button beside the title. The bar then stays in view while the words below it scroll. */
-  action?: ReactNode
+  /** Keeps the title in view while a long list scrolls. */
+  isSticky?: boolean
   children: ReactNode
 }
 
-/** The words of one round, as a list or as cards. */
-const Round = ({ title, back, audioFailed, action, children }: RoundProps) => {
+/** The words of one round, as a list or as cards. On a phone it fills the screen, so that the bar at the end stays at the bottom. */
+const Round = ({ title, back, audioFailed, isSticky = false, children }: RoundProps) => {
   const { t } = useLanguage()
   return (
-    <div className="mx-auto -mb-16 flex max-w-2xl flex-col gap-3 pt-3">
-      <div className={`flex items-center gap-3 bg-white ${action ? 'sticky top-(--header) z-10 py-2' : ''}`}>
-        <Link to={back} aria-label={t('back')} className={arrowButton}>
-          ‹
+    <div className="-mb-20 flex max-w-2xl flex-col gap-3 max-sm:min-h-[calc(100svh-7rem)]">
+      <div className={`flex items-center gap-3 bg-white ${isSticky ? 'sticky top-(--header) z-10 -mt-2 py-2' : ''}`}>
+        <Link to={back} aria-label={t('back')} className="tile grid size-12 shrink-0 place-items-center bg-rule pb-1">
+          <ArrowIcon className="size-6 rotate-180" />
         </Link>
-        <h1 className="grow text-lg leading-snug font-extrabold in-lang-my:leading-[1.7]">{title}</h1>
-        {action}
+        <h1 className="min-w-0 text-xl leading-snug font-extrabold in-lang-my:leading-[1.7]">
+          <Phrases text={title} />
+        </h1>
       </div>
       {children}
       <AudioError show={audioFailed} />
@@ -65,7 +68,7 @@ const WordList = ({ cards, sound }: { cards: Card[]; sound: Sound }) => (
 export const LessonsPage = () => {
   const { language, t } = useLanguage()
   const { play, playing, failed: audioFailed } = useAudio()
-  const { learn, due, isOutdated } = useProgress()
+  const { learn, isLearned, due, isOutdated } = useProgress()
   const [params] = useSearchParams()
   // Answering changes what is due, so a review keeps the cards it started with.
   const [review, setReview] = useState<Card[]>([])
@@ -88,7 +91,7 @@ export const LessonsPage = () => {
     const home = lessonLink(day)
     return (
       <Round title={t('reviewToday')} back={home} audioFailed={audioFailed}>
-        <Flashcards key="review" cards={review} sound={sound} onLearn={learn} next={{ to: home, label: t('lessons') }} />
+        <Flashcards key="review" cards={review} sound={sound} onLearn={learn} doneText={t('comesBackLater')} next={{ to: home, label: t('lessons') }} />
       </Round>
     )
   }
@@ -106,19 +109,21 @@ export const LessonsPage = () => {
             cards={topic.cards}
             sound={sound}
             onLearn={(word) => learn(word, day)}
-            next={next ? { to: lessonLink(day, { topic: next.id }), label: `${t('nextTopic')}: ${next.title[language]}` } : { to: home, label: t('lessons') }}
+            doneText={t('comesBack')}
+            next={next ? { to: lessonLink(day, { topic: next.id }), label: next.title[language], hint: t('nextTopic') } : { to: home, label: t('lessons') }}
           />
         </Round>
       )
     }
-    const practise = (
-      <Link to={lessonLink(day, { topic: topic.id, view: 'cards' })} className="tile shrink-0 bg-yellow px-3 pt-2.5 xs:px-5 pb-3.5 font-extrabold">
-        {t('practise')}
-      </Link>
-    )
     return (
-      <Round title={topic.title[language]} back={home} audioFailed={audioFailed} action={practise}>
+      <Round title={topic.title[language]} back={home} audioFailed={audioFailed} isSticky>
         <WordList cards={topic.cards} sound={sound} />
+        <NextBar>
+          <Link to={lessonLink(day, { topic: topic.id, view: 'cards' })} className="tile action bg-yellow">
+            {t('practise')}
+            <ArrowIcon />
+          </Link>
+        </NextBar>
       </Round>
     )
   }
@@ -126,5 +131,5 @@ export const LessonsPage = () => {
   // A link straight to a round waits for its words, instead of showing the lesson first.
   if (!lesson && params.has('topic')) return <LessonStatus {...status} />
 
-  return <LessonHome day={day} lesson={lesson} topics={topics} status={status} dueCount={due.length} onReview={() => setReview(due.toSorted(() => Math.random() - 0.5))} />
+  return <LessonHome day={day} lesson={lesson} topics={topics} status={status} isLearned={isLearned} dueCount={due.length} onReview={() => setReview(due.toSorted(() => Math.random() - 0.5))} />
 }

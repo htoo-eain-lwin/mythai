@@ -4,14 +4,16 @@ import { useLanguage } from '../lib/language'
 import { useAudio } from '../lib/useAudio'
 import { AudioError } from './AudioError'
 import { Phrases } from './Phrases'
-import { SpeakerIcon } from './SpeakerIcon'
+import { ArrowIcon, SpeakerIcon } from './Icons'
 import { ThaiText } from './ThaiText'
 import { ToneCurve } from './ToneCurve'
 import { ToneLetters } from './ToneLetters'
 import { ToneRules } from './ToneRules'
 
+const sections = { letterTones: 'tone-letters', toneRules: 'tone-rules' }
+
 export const TonesPage = () => {
-  const { language, t } = useLanguage()
+  const { language, t, digits } = useLanguage()
   const { play, playing, failed } = useAudio()
 
   /** The part after # keeps apart the places that play one clip, so only the one that was tapped lights up. */
@@ -22,14 +24,27 @@ export const TonesPage = () => {
   const { play: playTone, isPlaying } = audioIn('tones')
 
   return (
-    <div className="pt-8 sm:pt-12">
-      <h1 className="sr-only">{t('tones')}</h1>
-      <section aria-labelledby="five-tones" className="pb-16">
-        <h2 id="five-tones" className="text-3xl font-extrabold sm:text-4xl sm:leading-[1.5]">
+    <>
+      <h1 className="page-title mb-4">
+        {t('tones')} <span className="text-quiet tabular-nums">{digits(tones.length)}</span>
+      </h1>
+      {/* The page is long, so the parts further down can be reached from here. */}
+      <ul className="mb-8 gap-x-8 sm:flex">
+        {(['letterTones', 'toneRules'] as const).map((part) => (
+          <li key={part}>
+            <a href={`#${sections[part]}`} className="inline-flex min-h-11 items-center gap-2 font-extrabold text-purple underline decoration-2 underline-offset-4">
+              {t(part)}
+              <ArrowIcon className="size-4 rotate-90" />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <section aria-labelledby="five-tones" className="pb-14">
+        <h2 id="five-tones" className="section-title">
           <Phrases text={t('fiveTones')} />
         </h2>
-        <p className="mt-3 mb-8 max-w-prose text-quiet">{t('fiveTonesIntro')}</p>
-        <ul className="grid grid-cols-5 gap-1 max-sm:-mx-2 sm:gap-3">
+        <p className="mt-2 mb-6 max-w-prose text-quiet">{t('fiveTonesIntro')}</p>
+        <ul className="grid grid-cols-5 gap-1 sm:gap-3">
           {tones.map(({ tone, practice }, index) => {
             const active = isPlaying(practice.slug)
             return (
@@ -51,15 +66,15 @@ export const TonesPage = () => {
             )
           })}
         </ul>
-        <ul className="mt-6 grid gap-x-10 gap-y-3 text-sm sm:grid-cols-2">
+        <ul className="mt-6 grid gap-x-10 gap-y-2 text-sm text-quiet sm:grid-cols-2">
           <li>{t('midOrLow')}</li>
           <li>{t('highOrRising')}</li>
         </ul>
 
-        <h3 className="mt-14 text-xl font-extrabold sm:text-2xl">
+        <h3 className="mt-10 text-lg font-extrabold">
           <Phrases text={t('fiveWords')} />
         </h3>
-        <p className="mt-3 mb-6 max-w-prose text-quiet">
+        <p className="mt-2 mb-6 max-w-prose text-quiet">
           <ThaiText text={t('fiveWordsIntro')} />
         </p>
         <ul className="grid max-w-3xl gap-2">
@@ -91,6 +106,6 @@ export const TonesPage = () => {
       <ToneLetters {...audioIn('letters')} />
       <ToneRules {...audioIn('rules')} />
       <AudioError show={failed} />
-    </div>
+    </>
   )
 }

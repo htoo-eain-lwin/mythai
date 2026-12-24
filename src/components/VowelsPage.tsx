@@ -6,7 +6,7 @@ import { toneColors } from '../lib/colors'
 import { useLanguage } from '../lib/language'
 import { useAudio } from '../lib/useAudio'
 import { AudioError } from './AudioError'
-import { SpeakerIcon } from './SpeakerIcon'
+import { SpeakerIcon } from './Icons'
 import { Tabs } from './Tabs'
 import { ThaiText } from './ThaiText'
 
@@ -18,7 +18,7 @@ const inGroup = (id: VowelGroup) => vowels.filter((vowel) => vowel.group === id)
 const pairs = inGroup('short').map((short, index) => ({ short, long: inGroup('long')[index] }))
 
 export const VowelsPage = () => {
-  const { language, t } = useLanguage()
+  const { language, t, digits } = useLanguage()
   const { play, playing, failed } = useAudio()
   const [params, setParams] = useSearchParams()
 
@@ -50,15 +50,15 @@ export const VowelsPage = () => {
     tile(vowel, toneColors[tone], withConsonant(vowel.pattern, sampleLetter[selected]), sampleSound[selected] + vowel.sound)
 
   return (
-    <div className="max-w-3xl pt-8 sm:pt-10">
-      <h1 className="mb-6 text-3xl font-extrabold sm:text-4xl sm:leading-[1.6]">
-        {t('vowels')} <span className="text-quiet tabular-nums">{vowels.length}</span>
+    <div className="max-w-3xl">
+      <h1 className="page-title mb-4">
+        {t('vowels')} <span className="text-quiet tabular-nums">{digits(vowels.length)}</span>
       </h1>
       <Tabs
         label={t('vowels')}
         selected={selected}
         onSelect={(group) => setParams({ group }, { replace: true })}
-        tabs={classes.map((id) => ({ id, label: t(id), color: 'bg-ink text-white' }))}
+        tabs={classes.map((id) => ({ id, label: t(id) }))}
       />
       <p className="mt-4 max-w-prose">
         <ThaiText text={t(`${selected}Vowels`)} />
@@ -66,7 +66,7 @@ export const VowelsPage = () => {
       <table className="mt-4 -ml-1.5 w-[calc(100%+0.75rem)] table-fixed border-separate border-spacing-1.5 text-center">
         <thead>
           <tr>
-            <th scope="col" className="sticky top-(--header) z-10 w-[29%] bg-white text-left align-bottom text-sm font-extrabold text-quiet">
+            <th scope="col" className="sticky top-(--header) z-10 w-[32%] bg-white text-left align-bottom text-sm font-extrabold text-quiet">
               {t('vowel')}
             </th>
             {lengths.map((length) => (
@@ -85,14 +85,17 @@ export const VowelsPage = () => {
           {pairs.map((pair) => (
             <tr key={pair.short.slug}>
               <th scope="row" className="text-left">
-                {lengths.map((length) => (
-                  <span key={length} className="flex items-center gap-2 text-sm font-medium text-quiet">
-                    <span lang="th" className="font-thai text-xl leading-[1.8] font-bold text-ink sm:w-16 sm:text-2xl sm:leading-[1.8]">
-                      {withConsonant(pair[length].pattern, '◌')}
+                {/* In the order of the columns beside it. */}
+                <span className="grid grid-cols-2 gap-1">
+                  {lengths.map((length) => (
+                    <span key={length} className="text-xs font-medium text-quiet xs:text-sm">
+                      <span lang="th" className="block font-thai text-xl leading-[1.8] font-bold text-ink sm:text-2xl sm:leading-[1.8]">
+                        {withConsonant(pair[length].pattern, '◌')}
+                      </span>
+                      {soundOf(pair[length])}
                     </span>
-                    {soundOf(pair[length])}
-                  </span>
-                ))}
+                  ))}
+                </span>
               </th>
               {lengths.map((length) => (
                 <td key={length} className="h-px p-0">
@@ -103,14 +106,14 @@ export const VowelsPage = () => {
           ))}
         </tbody>
       </table>
-      <h2 className="mt-8 mb-3 text-2xl font-extrabold">{t('extraVowels')}</h2>
+      <h2 className="section-title mt-10 mb-3">{t('extraVowels')}</h2>
       <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
         {inGroup('extra').map((vowel) => (
           <li key={vowel.slug}>{syllable(vowel, toneOf('extra'))}</li>
         ))}
       </ul>
-      <h2 className="mt-10 text-2xl font-extrabold">{t('standaloneVowels')}</h2>
-      <p className="mb-3 text-sm text-quiet">{t('standaloneHint')}</p>
+      <h2 className="section-title mt-10">{t('standaloneVowels')}</h2>
+      <p className="mt-1 mb-3 text-sm text-quiet">{t('standaloneHint')}</p>
       <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
         {inGroup('standalone').map((vowel) => (
           <li key={vowel.slug}>{tile(vowel, 'bg-rule text-ink', vowel.pattern, vowel.sound)}</li>

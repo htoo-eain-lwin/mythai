@@ -16,7 +16,7 @@ export const LessonStatus = ({ failed, isGone, retry }: Status) => {
     // A missing file first makes the page reload, so its message waits a moment.
     <div role="alert" className={`flex flex-col items-start gap-3 py-8 ${isGone ? 'animate-late' : ''}`}>
       <p>{t(isGone ? 'lessonGone' : 'lessonFailed')}</p>
-      <button type="button" onClick={isGone ? () => window.location.reload() : retry} className="tile bg-yellow px-5 pt-2.5 pb-3.5 font-extrabold">
+      <button type="button" onClick={isGone ? () => window.location.reload() : retry} className="tile action bg-yellow">
         {t('tryAgain')}
       </button>
     </div>
