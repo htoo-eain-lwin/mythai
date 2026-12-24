@@ -18,9 +18,8 @@ const button = 'tile px-3 pt-4 pb-5 text-center font-extrabold'
 export const Flashcards = ({ cards, sound, onLearn, next }: Props) => {
   const { t } = useLanguage()
   const [index, setIndex] = useState(0)
-  const [seen, setSeen] = useState<Record<string, 'done' | 'skipped'>>({})
+  const [seen, setSeen] = useState<string[]>([])
   const card = cards.at(index)
-  const skipped = cards.findIndex(({ thai }) => seen[thai] === 'skipped')
 
   const { play } = sound
   const audio = card?.audio
@@ -29,19 +28,20 @@ export const Flashcards = ({ cards, sound, onLearn, next }: Props) => {
     if (audio && navigator.userActivation?.hasBeenActive !== false) void play(audio)
   }, [audio, play])
 
-  const move = (word: string, result: 'done' | 'skipped') => {
-    if (result === 'done') onLearn(word)
-    const after = { ...seen, [word]: result }
+  const advance = (word: string) => {
+    onLearn(word)
+    const after = [...seen, word]
     setSeen(after)
-    const isLeft = ({ thai }: Card) => !(thai in after)
+    // Words passed over by jumping ahead are picked up at the end.
+    const isLeft = ({ thai }: Card) => !after.includes(thai)
     const ahead = cards.findIndex((item, position) => position > index && isLeft(item))
     const left = ahead >= 0 ? ahead : cards.findIndex(isLeft)
     setIndex(left >= 0 ? left : cards.length)
   }
 
   const restart = () => {
-    setSeen(skipped >= 0 ? Object.fromEntries(Object.entries(seen).filter(([, result]) => result === 'done')) : {})
-    setIndex(Math.max(skipped, 0))
+    setSeen([])
+    setIndex(0)
   }
 
   return (
@@ -65,27 +65,20 @@ export const Flashcards = ({ cards, sound, onLearn, next }: Props) => {
           </>
         )}
       </div>
-      <div className="grid grid-cols-2 gap-2">
-        {card ? (
-          <>
-            <button type="button" onClick={() => move(card.thai, 'skipped')} className={`${button} bg-rule`}>
-              {t('skip')}
-            </button>
-            <button type="button" onClick={() => move(card.thai, 'done')} className={`${button} bg-yellow`}>
-              {t('next')}
-            </button>
-          </>
-        ) : (
-          <>
-            <button type="button" onClick={restart} className={`${button} bg-rule`}>
-              {t(skipped >= 0 ? 'skippedWords' : 'oneMoreTime')}
-            </button>
-            <Link to={next.to} replace className={`${button} bg-yellow`}>
-              {next.label}
-            </Link>
-          </>
-        )}
-      </div>
+      {card ? (
+        <button type="button" onClick={() => advance(card.thai)} className={`${button} bg-yellow`}>
+          {t('next')}
+        </button>
+      ) : (
+        <div className="grid grid-cols-2 gap-2">
+          <button type="button" onClick={restart} className={`${button} bg-rule`}>
+            {t('oneMoreTime')}
+          </button>
+          <Link to={next.to} replace className={`${button} bg-yellow`}>
+            {next.label}
+          </Link>
+        </div>
+      )}
       <ul className="flex flex-wrap gap-1.5 pt-1">
         {cards.map(({ thai }, position) => (
           <li key={thai}>
@@ -94,7 +87,7 @@ export const Flashcards = ({ cards, sound, onLearn, next }: Props) => {
               lang="th"
               aria-current={position === index || undefined}
               onClick={() => setIndex(position)}
-              className={`rounded-md px-2.5 font-thai leading-[2] font-semibold ring-2 ring-inset ${position === index ? 'bg-purple text-white ring-purple' : seen[thai] === 'done' ? 'bg-blue text-white ring-blue' : 'ring-rule'}`}
+              className={`rounded-md px-2.5 font-thai leading-[2] font-semibold ring-2 ring-inset ${position === index ? 'bg-purple text-white ring-purple' : seen.includes(thai) ? 'bg-blue text-white ring-blue' : 'ring-rule'}`}
             >
               {thai}
             </button>

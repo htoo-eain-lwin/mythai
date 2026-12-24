@@ -39,7 +39,6 @@ export const useProgress = () => {
 
   return {
     learn,
-    isKnown: (word: string) => (progress[word]?.step ?? 0) > 0,
     isDue: (word: string) => word in progress && progress[word].due <= today(),
   }
 }

@@ -21,7 +21,7 @@ const arrow = 'tile grid size-12 shrink-0 place-items-center bg-purple pb-1 text
 export const LessonsPage = () => {
   const { language, t } = useLanguage()
   const { play, playing, failed } = useAudio()
-  const { learn, isKnown, isDue } = useProgress()
+  const { learn, isDue } = useProgress()
   const [params, setParams] = useSearchParams()
   // Answering changes what is due, so a review keeps the cards it started with.
   const [review, setReview] = useState<Card[]>([])
@@ -102,19 +102,13 @@ export const LessonsPage = () => {
       <span className="size-12 shrink-0" />
     )
 
-  const tile = ({ id, title, cards }: Topic, color: string) => {
-    const known = cards.filter(({ thai }) => isKnown(thai)).length
-    return (
-      <li key={id} className="flex">
-        <Link to={to({ topic: id })} className={`tile flex grow flex-col justify-between gap-1 px-3 pt-2 pb-4 ${color}`}>
-          <span className="leading-snug font-extrabold in-lang-my:leading-[1.7]">{title[language]}</span>
-          <span className="text-sm tabular-nums">
-            {known}/{cards.length} {t('known')}
-          </span>
-        </Link>
-      </li>
-    )
-  }
+  const tile = ({ id, title }: Topic, color: string) => (
+    <li key={id} className="flex">
+      <Link to={to({ topic: id })} className={`tile flex min-h-16 grow items-center px-3 pt-2 pb-3 leading-snug font-extrabold in-lang-my:leading-[1.7] ${color}`}>
+        {title[language]}
+      </Link>
+    </li>
+  )
   const part = lesson.clock && params.get('part') === 'clock' ? 'clock' : 'words'
 
   return (
