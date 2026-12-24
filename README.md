@@ -19,6 +19,16 @@ npm run dev
 
 `npm run build` writes the site to `dist/` for that address. It copies `index.html` to one file per page, because GitHub Pages only serves files that exist; a new page needs adding to that list in `package.json`.
 
+## Lessons
+
+Each recording of a class is one file in `src/data/lessons/`, named `<date>_<number>.json`. Files with the same date show as one lesson. The name must start with the lesson's date, because the site lists lessons by file name and downloads a file only when its lesson is opened. That keeps the first visit small however many lessons there are.
+
+Words with `"sure": false` stay off the site. Learned words are saved in the browser together with their lesson, so a review downloads only the lessons it needs.
+
+## Space
+
+GitHub Pages allows 1 GB per site. `npm run deploy` prints how much is used, warns from 500 MB and refuses from 950 MB. A class adds about 1 MB, nearly all of it sound. When space runs out, move `public/audio/lessons` to other storage: lesson files hold each sound's path, and `src/lib/sounds.ts` is the only place that turns a path into an address.
+
 ## Audio
 
 - `public/audio/consonants/<slug>.mp3` says the letter's Thai name and its word, such as "กอ ไก่".

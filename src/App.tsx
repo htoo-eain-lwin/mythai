@@ -25,7 +25,7 @@ const App = () => {
   const [params] = useSearchParams()
   const lessonId = params.get('lesson')
 
-  useEffect(() => preloadSounds(pathname, lessonId), [pathname, lessonId])
+  useEffect(() => void preloadSounds(pathname, lessonId), [pathname, lessonId])
 
   return (
     <>

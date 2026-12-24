@@ -27,7 +27,9 @@ export type Lesson = {
   }
 }
 
-const files = import.meta.glob<Omit<Lesson, 'id'>>('./lessons/*.json', { eager: true, import: 'default' })
+/** One small file per recording, named by its date. Each is only downloaded when its lesson is opened. */
+const folder = './lessons/'
+const files = import.meta.glob<Omit<Lesson, 'id'>>('./lessons/*.json', { import: 'default' })
 
 const join = (a: Both, b: Both): Both => ({ en: `${a.en} · ${b.en}`, my: `${a.my} · ${b.my}` })
 
@@ -44,18 +46,39 @@ const combine = (a: Lesson, b: Omit<Lesson, 'id'>): Lesson => ({
 const confirmed = (groups: Lesson['groups']) =>
   groups.map((group) => ({ ...group, words: group.words.filter(({ sure }) => sure) })).filter(({ words }) => words.length > 0)
 
-const byDate = new Map<string, Lesson>()
+const recordings = new Map<string, string[]>()
 for (const path of Object.keys(files).sort()) {
-  const lesson = { ...files[path], groups: confirmed(files[path].groups) }
-  const earlier = byDate.get(lesson.date)
-  byDate.set(lesson.date, earlier ? combine(earlier, lesson) : { ...lesson, id: lesson.date })
+  const day = path.slice(folder.length, folder.length + 'YYYY-MM-DD'.length)
+  recordings.set(day, [...(recordings.get(day) ?? []), path])
 }
 
-/** Newest first. */
-export const lessons: Lesson[] = [...byDate.values()].sort((a, b) => b.id.localeCompare(a.id))
+/** The date of every lesson, newest first. A lesson's date is its id. */
+export const days = [...recordings.keys()].sort().reverse()
 
-/** Links made before lessons were combined end in the recording's number: 2026-12-12_141. */
-export const lessonIndex = (id: string | null) => lessons.findIndex((lesson) => lesson.id === id?.slice(0, 10))
+/** The lesson a link asks for, or the newest. Links made before lessons were combined end in the recording's number: 2026-12-12_141. */
+export const dayOf = (id: string | null) => days.find((day) => day === id?.slice(0, day.length)) ?? days[0]
+
+const loaded = new Map<string, Lesson>()
+const loading = new Map<string, Promise<Lesson>>()
+
+const fetchLesson = async (day: string): Promise<Lesson> => {
+  const parts = await Promise.all((recordings.get(day) ?? []).map((path) => files[path]()))
+  const lesson = parts.map((part) => ({ ...part, id: day, groups: confirmed(part.groups) })).reduce(combine)
+  loaded.set(day, lesson)
+  return lesson
+}
+
+export const loadLesson = (day: string): Promise<Lesson> => {
+  const started = loading.get(day)
+  if (started) return started
+  const lesson = fetchLesson(day)
+  loading.set(day, lesson)
+  lesson.catch(() => loading.delete(day))
+  return lesson
+}
+
+/** The lesson if it is already here, so that going back to it does not flicker. */
+export const loadedLesson = (day: string) => loaded.get(day)
 
 const marks: Record<string, Tone> = { '\u0300': 'low', '\u0302': 'falling', '\u0301': 'high', '\u030c': 'rising' }
 

@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { lessonIndex, lessons, topicsOf, type Card, type Lesson, type Topic } from '../data/lessons'
+import { dayOf, days, topicsOf, type Card, type Topic } from '../data/lessons'
 import { useLanguage } from '../lib/language'
 import { useProgress } from '../lib/progress'
 import { useAudio } from '../lib/useAudio'
+import { useLesson } from '../lib/useLesson'
 import { AudioError } from './AudioError'
 import { Flashcards } from './Flashcards'
 import { Meaning, Reading, Speaker, ToneKey } from './LessonParts'
@@ -15,30 +16,46 @@ const months = {
 }
 const burmese = (number: number) => String(number).replace(/\d/g, (digit) => '၀၁၂၃၄၅၆၇၈၉'[Number(digit)])
 
-const allCards = [...new Map(lessons.flatMap(topicsOf).flatMap(({ cards }) => cards.map((card) => [card.thai, card]))).values()]
 const arrow = 'tile grid size-12 shrink-0 place-items-center bg-purple pb-1 text-2xl font-extrabold text-white'
+
+/** A new version of the site can rename a lesson's file, and then only a reload finds it. */
+const LessonStatus = ({ failed }: { failed: boolean }) => {
+  const { t } = useLanguage()
+  return failed ? (
+    <div role="alert" className="flex flex-col items-start gap-3 py-8">
+      <p>{t('lessonFailed')}</p>
+      <button type="button" onClick={() => window.location.reload()} className="tile bg-yellow px-5 pt-2.5 pb-3.5 font-extrabold">
+        {t('tryAgain')}
+      </button>
+    </div>
+  ) : (
+    <p role="status" className="animate-late py-8 text-quiet">
+      {t('loading')}
+    </p>
+  )
+}
 
 export const LessonsPage = () => {
   const { language, t } = useLanguage()
   const { play, playing, failed } = useAudio()
-  const { learn, isDue } = useProgress()
+  const { learn, due } = useProgress()
   const [params, setParams] = useSearchParams()
   // Answering changes what is due, so a review keeps the cards it started with.
   const [review, setReview] = useState<Card[]>([])
 
-  const position = Math.max(lessonIndex(params.get('lesson')), 0)
-  const lesson = lessons[position]
-  const topics = topicsOf(lesson)
+  const day = dayOf(params.get('lesson'))
+  const position = days.indexOf(day)
+  const { lesson, failed: lessonFailed } = useLesson(day)
+  const topics = lesson ? topicsOf(lesson) : []
   const topicIndex = topics.findIndex(({ id }) => id === params.get('topic'))
   const topic = topics.at(topicIndex)
   const reviewing = params.has('review') && review.length > 0
 
   const sound = { play, playing }
-  const due = allCards.filter(({ thai }) => isDue(thai))
-  const to = (more: Record<string, string> = {}, { id }: Lesson = lesson) => ({ search: `?${new URLSearchParams({ lesson: id, ...more })}` })
-  const dateOf = ({ date }: Lesson) => {
-    const [year, month, day] = date.split('-').map(Number)
-    return language === 'my' ? `${burmese(year)} ${months.my[month - 1]} ${burmese(day)}` : `${day} ${months.en[month - 1]} ${year}`
+  const to = (more: Record<string, string> = {}, target = day) => ({ search: `?${new URLSearchParams({ lesson: target, ...more })}` })
+  const dateOf = (date: string) => {
+    const [year, month, dayOfMonth] = date.split('-').map(Number)
+    return language === 'my' ? `${burmese(year)} ${months.my[month - 1]} ${burmese(dayOfMonth)}` : `${dayOfMonth} ${months.en[month - 1]} ${year}`
   }
 
   if (reviewing || (topicIndex >= 0 && topic)) {
@@ -79,10 +96,10 @@ export const LessonsPage = () => {
           </ul>
         ) : (
           <Flashcards
-            key={reviewing ? 'review' : `${lesson.id} ${topic!.id}`}
+            key={reviewing ? 'review' : `${day} ${topic!.id}`}
             cards={reviewing ? review : topic!.cards}
             sound={sound}
-            onLearn={learn}
+            onLearn={(word) => learn(word, reviewing ? undefined : day)}
             next={next && !reviewing ? { to: to({ topic: next.id }), label: `${t('nextTopic')}: ${next.title[language]}` } : { to: home, label: t('lessons') }}
           />
         )}
@@ -91,7 +108,10 @@ export const LessonsPage = () => {
     )
   }
 
-  const step = (target: Lesson | undefined, label: string, sign: string) =>
+  // A link straight to a round waits for its words, instead of showing the lesson first.
+  if (!lesson && params.has('topic')) return <LessonStatus failed={lessonFailed} />
+
+  const step = (target: string | undefined, label: string, sign: string) =>
     target ? (
       <Link to={to({}, target)} replace aria-label={label} className={arrow}>
         {sign}
@@ -108,23 +128,23 @@ export const LessonsPage = () => {
       </Link>
     </li>
   )
-  const part = lesson.clock && params.get('part') === 'clock' ? 'clock' : 'words'
+  const part = lesson?.clock && params.get('part') === 'clock' ? 'clock' : 'words'
 
   return (
     <div className="-mb-12 pt-4 sm:pt-8">
       <h1 className="sr-only">{t('lessons')}</h1>
-      {lessons.length > 1 ? (
+      {days.length > 1 ? (
         <div className="flex items-center gap-2 sm:max-w-md">
-          {step(lessons[position + 1], t('earlierLesson'), '‹')}
+          {step(days[position + 1], t('earlierLesson'), '‹')}
           <div className="relative min-w-0 grow">
             <select
               aria-label={t('lessonDate')}
-              value={lesson.id}
+              value={day}
               onChange={(event) => setParams({ lesson: event.target.value }, { replace: true })}
               className="h-12 w-full appearance-none rounded-md bg-white px-10 text-center font-extrabold [text-align-last:center] ring-2 ring-rule ring-inset"
             >
-              {lessons.map((item) => (
-                <option key={item.id} value={item.id}>
+              {days.map((item) => (
+                <option key={item} value={item}>
                   {dateOf(item)}
                 </option>
               ))}
@@ -133,10 +153,10 @@ export const LessonsPage = () => {
               <path d="m6 9 6 6 6-6" />
             </svg>
           </div>
-          {step(lessons[position - 1], t('laterLesson'), '›')}
+          {step(days[position - 1], t('laterLesson'), '›')}
         </div>
       ) : (
-        <p className="text-quiet">{dateOf(lesson)}</p>
+        <p className="text-quiet">{dateOf(day)}</p>
       )}
       {due.length > 0 && (
         <Link
@@ -151,25 +171,31 @@ export const LessonsPage = () => {
           <span className="shrink-0 text-2xl font-extrabold tabular-nums">{due.length}</span>
         </Link>
       )}
-      <h2 className={`mb-2 text-xl font-extrabold ${lessons.length > 1 || due.length > 0 ? 'mt-4' : ''}`}>{lesson.title[language]}</h2>
-      {lesson.clock && (
-        <nav className="mb-2 grid grid-cols-2 gap-2 sm:max-w-md">
-          {(['words', 'clock'] as const).map((item) => (
-            <Link
-              key={item}
-              to={to(item === 'clock' ? { part: item } : {})}
-              replace
-              aria-current={item === part ? 'page' : undefined}
-              className={`border-b-4 py-2 text-center font-extrabold ${item === part ? 'border-purple' : 'border-rule text-quiet'}`}
-            >
-              {t(item === 'clock' ? 'thaiClock' : 'vocabulary')}
-            </Link>
-          ))}
-        </nav>
+      {lesson ? (
+        <>
+          <h2 className={`mb-2 text-xl font-extrabold ${days.length > 1 || due.length > 0 ? 'mt-4' : ''}`}>{lesson.title[language]}</h2>
+          {lesson.clock && (
+            <nav className="mb-2 grid grid-cols-2 gap-2 sm:max-w-md">
+              {(['words', 'clock'] as const).map((item) => (
+                <Link
+                  key={item}
+                  to={to(item === 'clock' ? { part: item } : {})}
+                  replace
+                  aria-current={item === part ? 'page' : undefined}
+                  className={`border-b-4 py-2 text-center font-extrabold ${item === part ? 'border-purple' : 'border-rule text-quiet'}`}
+                >
+                  {t(item === 'clock' ? 'thaiClock' : 'vocabulary')}
+                </Link>
+              ))}
+            </nav>
+          )}
+          <ul className="grid grid-cols-2 gap-2 md:grid-cols-4">
+            {topics.filter(({ isClock }) => isClock === (part === 'clock')).map((item) => tile(item, item.isClock ? 'bg-pink text-white' : 'bg-blue text-white'))}
+          </ul>
+        </>
+      ) : (
+        <LessonStatus failed={lessonFailed} />
       )}
-      <ul className="grid grid-cols-2 gap-2 md:grid-cols-4">
-        {topics.filter(({ isClock }) => isClock === (part === 'clock')).map((item) => tile(item, item.isClock ? 'bg-pink text-white' : 'bg-blue text-white'))}
-      </ul>
     </div>
   )
 }

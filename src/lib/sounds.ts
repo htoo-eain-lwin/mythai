@@ -1,12 +1,12 @@
 import { consonants } from '../data/consonants'
-import { lessonIndex, lessons, topicsOf } from '../data/lessons'
+import { dayOf, loadLesson, topicsOf } from '../data/lessons'
 import { soundsIn, spellTone, toneRules, tones } from '../data/tones'
 import { vowels } from '../data/vowels'
 
 const groups = ['middle', 'high', 'low'] as const
 
 /** Every sound a page can play. */
-const soundsOn = (path: string, lessonId: string | null): string[] => {
+const soundsOn = async (path: string, lessonId: string | null): Promise<string[]> => {
   switch (path) {
     case '/consonants':
       return consonants.map(({ slug }) => `audio/consonants/${slug}.mp3`)
@@ -19,7 +19,7 @@ const soundsOn = (path: string, lessonId: string | null): string[] => {
         ...groups.flatMap((id) => Object.values(toneRules[id]).map(({ slug }) => slug)),
       ].map((slug) => `audio/tones/${slug}.mp3`)
     case '/lessons': {
-      const lesson = lessons[Math.max(lessonIndex(lessonId), 0)]
+      const lesson = await loadLesson(dayOf(lessonId))
       return topicsOf(lesson).flatMap(({ cards }) => cards.flatMap(({ audio }) => audio ?? []))
     }
     default:
@@ -43,8 +43,10 @@ const load = async (src: string) => {
 }
 
 /** Fetches a page's sounds ahead of time, a few at once, so that a tap plays without waiting for the network. */
-export const preloadSounds = (path: string, lessonId: string | null) => {
-  const queue = [...new Set(soundsOn(path, lessonId))].filter((src) => !asked.has(src))
+export const preloadSounds = async (path: string, lessonId: string | null) => {
+  // If a lesson does not arrive, its page says so.
+  const sounds = await soundsOn(path, lessonId).catch(() => [])
+  const queue = [...new Set(sounds)].filter((src) => !asked.has(src))
   const next = async (): Promise<void> => {
     const src = queue.shift()
     if (!src) return
