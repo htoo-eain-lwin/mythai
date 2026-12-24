@@ -5,6 +5,7 @@ import { useLanguage } from '../lib/language'
 import { useAudio } from '../lib/useAudio'
 import { AudioError } from './AudioError'
 import { SpeakerIcon } from './SpeakerIcon'
+import { ThaiText } from './ThaiText'
 
 const classes: ConsonantClass[] = ['middle', 'high', 'low']
 const colors: Record<ConsonantClass, { block: string; name: string }> = {
@@ -53,8 +54,14 @@ export const ConsonantsPage = () => {
         {classes.map((id) => (
           <section key={id} id={`class-${id}`} aria-labelledby={`class-${id}-name`} className="mb-10">
             <h2 id={`class-${id}-name`} className={`mb-3 flex items-center justify-between gap-4 text-2xl font-extrabold ${colors[id].name}`}>
-              {t(`${id}Class`)} <span className="tabular-nums">{inClass(id).length}</span>
+              <span>
+                <ThaiText text={t(id)} />
+              </span>
+              <span className="tabular-nums">{inClass(id).length}</span>
             </h2>
+            <p className="-mt-2 mb-3 text-sm text-quiet">
+              <ThaiText text={t(`${id}Book`)} />
+            </p>
             <ul className="grid grid-cols-4 gap-2 min-[26rem]:grid-cols-5 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6">
               {inClass(id).map((consonant, index) => (
                 <li key={consonant.letter} className="animate-pop" style={{ animationDelay: `${index * 15}ms` }}>

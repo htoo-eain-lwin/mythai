@@ -2,10 +2,11 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { ConsonantClass } from '../data/consonants'
 import { marked, marks, toneRules, unmarked, type Spelling, type ToneClip } from '../data/tones'
-import type { Tone } from '../data/vowels'
 import { useLanguage } from '../lib/language'
+import { toneColors } from '../lib/toneColors'
 import { Phrases } from './Phrases'
 import { SpeakerIcon } from './SpeakerIcon'
+import { ThaiText } from './ThaiText'
 import { ToneCurve } from './ToneCurve'
 
 const classes: { id: ConsonantClass; letter: string }[] = [
@@ -18,9 +19,9 @@ const shortcuts = ['shortcutTop', 'shortcutSame', 'shortcutLow', 'shortcutDead',
 const choice =
   'tile flex flex-col items-center bg-rule px-0.5 pt-2 pb-3 text-center aria-pressed:bg-ink aria-pressed:text-white disabled:bg-neutral-100 disabled:text-quiet disabled:shadow-none'
 
-type Props = { play: (clip: ToneClip) => void; isPlaying: (clip: ToneClip) => boolean; toneColors: Record<Tone, string> }
+type Props = { play: (clip: ToneClip) => void; isPlaying: (clip: ToneClip) => boolean }
 
-export const ToneRules = ({ play, isPlaying, toneColors }: Props) => {
+export const ToneRules = ({ play, isPlaying }: Props) => {
   const { language, t } = useLanguage()
   const [selectedClass, setSelectedClass] = useState<ConsonantClass>('middle')
   const [selectedSpelling, setSelectedSpelling] = useState<Spelling>('live')
@@ -69,12 +70,12 @@ export const ToneRules = ({ play, isPlaying, toneColors }: Props) => {
                   <span lang="th" className="block font-thai text-4xl leading-relaxed font-bold">
                     {letter}
                   </span>
-                  <span className="block text-sm font-extrabold">{t(id)}</span>
+                  <span className="block text-sm font-extrabold">{t('group')}</span>
                 </button>
               ))}
             </div>
             <p className="mt-2 text-sm text-quiet">
-              {t('classNames')}{' '}
+              <ThaiText text={t(`${selectedClass}Book`)} />{' '}
               <Link to={`/consonants?class=${selectedClass}`} className="font-medium text-ink underline decoration-2 underline-offset-4">
                 {t('seeLetters')}
               </Link>
@@ -112,7 +113,7 @@ export const ToneRules = ({ play, isPlaying, toneColors }: Props) => {
           <span className="min-w-0 grow" aria-live="polite">
             <span className="block text-lg font-extrabold sm:text-3xl">{t(`${result.tone}Tone`)}</span>
             <span className="block text-xs font-medium sm:text-sm">
-              {t(`${selectedClass}Class`)} + {t(spelling)}
+              <ThaiText text={t(selectedClass)} /> + {t(spelling)}
             </span>
             <span className="block text-xs font-medium sm:text-sm">
               {result.sound} · {result.meaning?.[language] ?? t('practiceSound')}
@@ -126,17 +127,7 @@ export const ToneRules = ({ play, isPlaying, toneColors }: Props) => {
       <ol className="max-w-prose list-decimal space-y-2 pl-6 marker:font-extrabold">
         {shortcuts.map((key) => (
           <li key={key}>
-            {t(key)
-              .split(/([\u0E00-\u0E7F◌]+)/)
-              .map((part, index) =>
-                /[\u0E00-\u0E7F]/.test(part) ? (
-                  <span key={index} lang="th" className="font-thai text-xl leading-none">
-                    {part}
-                  </span>
-                ) : (
-                  part
-                ),
-              )}
+            <ThaiText text={t(key)} />
           </li>
         ))}
       </ol>
@@ -147,12 +138,9 @@ export const ToneRules = ({ play, isPlaying, toneColors }: Props) => {
           <thead className="text-sm">
             <tr>
               <td />
-              {classes.map(({ id, letter }) => (
+              {classes.map(({ id }) => (
                 <th key={id} scope="col" className="px-1 py-3 font-extrabold">
-                  {t(id)}{' '}
-                  <span lang="th" className="font-thai max-sm:block">
-                    {letter}
-                  </span>
+                  <ThaiText text={t(id)} />
                 </th>
               ))}
             </tr>

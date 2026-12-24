@@ -1,6 +1,6 @@
 import { tones, type ToneClip } from '../data/tones'
-import type { Tone } from '../data/vowels'
 import { useLanguage } from '../lib/language'
+import { toneColors } from '../lib/toneColors'
 import { useAudio } from '../lib/useAudio'
 import { AudioError } from './AudioError'
 import { Phrases } from './Phrases'
@@ -8,15 +8,6 @@ import { SpeakerIcon } from './SpeakerIcon'
 import { ToneCurve } from './ToneCurve'
 import { ToneLetters } from './ToneLetters'
 import { ToneRules } from './ToneRules'
-
-/** On this page a colour always means a tone, never a letter class. */
-const toneColors: Record<Tone, string> = {
-  mid: 'bg-tone-mid text-white',
-  low: 'bg-tone-low text-white',
-  falling: 'bg-tone-falling text-white',
-  high: 'bg-tone-high text-ink',
-  rising: 'bg-tone-rising text-white',
-}
 
 /** The part after # keeps apart the places that play one clip, so only the one that was tapped lights up. */
 const audioFor = (clip: ToneClip, place: string) => `audio/tones/${clip.slug}.mp3#${place}`
@@ -77,8 +68,8 @@ export const TonesPage = () => {
           <li>{t('highOrRising')}</li>
         </ul>
       </section>
-      <ToneLetters play={play} playing={playing} toneColors={toneColors} />
-      <ToneRules {...audioIn('rules')} toneColors={toneColors} />
+      <ToneLetters play={play} playing={playing} />
+      <ToneRules {...audioIn('rules')} />
       <AudioError show={failed} />
     </div>
   )

@@ -1,17 +1,10 @@
 import { toneOf, type Card, type Tone } from '../data/lessons'
 import { useLanguage } from '../lib/language'
+import { toneColors } from '../lib/toneColors'
 import type { useAudio } from '../lib/useAudio'
 import { SpeakerIcon } from './SpeakerIcon'
 
 export type Sound = Pick<ReturnType<typeof useAudio>, 'play' | 'playing'>
-
-const toneColors: Record<Tone, string> = {
-  mid: 'bg-tone-mid text-white',
-  low: 'bg-tone-low text-white',
-  falling: 'bg-tone-falling text-white',
-  high: 'bg-tone-high text-ink',
-  rising: 'bg-tone-rising text-white',
-}
 
 export const ToneKey = () => {
   const { t } = useLanguage()

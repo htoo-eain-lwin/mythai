@@ -98,6 +98,31 @@ const initialSounds: Record<string, string> = {
 }
 export const soundOf = (letter: string) => Object.keys(initialSounds).find((sound) => initialSounds[sound].includes(letter)) ?? ''
 
+const highLetters: Record<string, string> = { kh: 'ข', ch: 'ฉ', th: 'ถ', ph: 'ผ', f: 'ฝ', s: 'ส', h: 'ห' }
+const lowLetters: Record<string, string> = { kh: 'ค', ch: 'ช', th: 'ท', ph: 'พ', f: 'ฟ', s: 'ซ', h: 'ฮ' }
+
+/** ณ and ฬ are never written after ห, so the everyday letter of the same sound takes their place. */
+const afterHo: Record<string, string> = { ณ: 'น', ฬ: 'ล' }
+
+const ownMarks: Record<ConsonantClass, Partial<Record<Tone, string>>> = {
+  middle: { mid: '', low: '่', falling: '้', high: '๊', rising: '๋' },
+  high: { low: '่', falling: '้', rising: '' },
+  low: { mid: '', falling: '่', high: '้' },
+}
+
+/**
+ * How a letter with า is written in a tone. The ข and ค groups cannot make every tone. For the others Thai writes the
+ * letter of the same sound from the other group or, when there is none, puts a silent ห in front: ม gives หมา.
+ */
+export const spellTone = (letter: string, group: ConsonantClass, tone: Tone): { thai: string; borrowed: boolean } => {
+  const mark = ownMarks[group][tone]
+  if (mark !== undefined) return { thai: `${letter}${mark}า`, borrowed: false }
+  const sound = soundOf(letter)
+  return group === 'high'
+    ? { thai: `${lowLetters[sound]}${ownMarks.low[tone]}า`, borrowed: true }
+    : { thai: `${highLetters[sound] ?? `ห${afterHo[letter] ?? letter}`}${ownMarks.high[tone]}า`, borrowed: true }
+}
+
 /** The tone rules, each with a syllable that follows it. Only middle class letters take ๊ and ๋. */
 export const toneRules: Record<ConsonantClass, Partial<Record<Spelling, ToneClip>>> = {
   middle: {

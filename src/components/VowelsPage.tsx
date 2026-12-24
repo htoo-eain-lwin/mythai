@@ -1,6 +1,7 @@
 import { useSearchParams } from 'react-router-dom'
 import { groupTones, vowels, withConsonant, type Vowel, type VowelGroup } from '../data/vowels'
 import { useLanguage } from '../lib/language'
+import { toneColors } from '../lib/toneColors'
 import { useAudio } from '../lib/useAudio'
 import { AudioError } from './AudioError'
 import { SpeakerIcon } from './SpeakerIcon'
@@ -8,9 +9,9 @@ import { Tabs } from './Tabs'
 
 const groups: VowelGroup[] = ['short', 'long', 'extra', 'standalone']
 const examples = [
-  { letter: 'ก', class: 'middle', color: 'bg-middle text-white', sound: 'k' },
-  { letter: 'ข', class: 'high', color: 'bg-high text-white', sound: 'kh' },
-  { letter: 'ค', class: 'low', color: 'bg-low text-white', sound: 'kh' },
+  { letter: 'ก', class: 'middle', sound: 'k' },
+  { letter: 'ข', class: 'high', sound: 'kh' },
+  { letter: 'ค', class: 'low', sound: 'kh' },
 ] as const
 const inGroup = (id: VowelGroup) => vowels.filter((vowel) => vowel.group === id)
 const audioFor = ({ slug }: Vowel) => `audio/vowels/${slug}.mp3`
@@ -30,7 +31,7 @@ export const VowelsPage = () => {
   const listen = (src: string, color: string) => ({
     type: 'button' as const,
     onClick: () => play(src),
-    className: `tile flex size-full flex-col items-center justify-center px-1 pt-1 pb-3 hover:scale-105 ${playing === src ? 'animate-pop bg-yellow text-ink' : color}`,
+    className: `tile flex size-full flex-col items-center justify-center px-1 pt-1 pb-3 hover:scale-105 ${playing === src ? 'animate-pop bg-ink text-white' : color}`,
   })
   /** The reading under a syllable, with the speaker that says it can be heard. */
   const reading = (src: string, sound: string) => (
@@ -72,11 +73,11 @@ export const VowelsPage = () => {
                       {t('vowel')}
                     </th>
                     {examples.map((example, index) => (
-                      <th key={example.letter} scope="col" className={`rounded-md px-0.5 pt-1 pb-3 align-top text-sm font-extrabold ${example.color}`}>
+                      <th key={example.letter} scope="col" className={`rounded-md px-0.5 pt-1 pb-3 align-top text-sm font-extrabold ${toneColors[tones[index]]}`}>
                         <span lang="th" className="block font-thai text-5xl leading-[1.5] font-bold">
                           {example.letter}
                         </span>
-                        <span className="block sm:text-lg">{t(example.class)}</span>
+                        <span className="block sm:text-lg">{t('group')}</span>
                         <span className="block font-medium">
                           {t('tone')}: {t(`${tones[index]}Tone`)}
                         </span>
@@ -93,11 +94,11 @@ export const VowelsPage = () => {
                         </span>
                         <span className="text-sm sm:text-base">{soundOf(vowel)}</span>
                       </th>
-                      {examples.map((example) => {
+                      {examples.map((example, index) => {
                         const src = syllableAudioFor(vowel, example.class)
                         return (
                           <td key={example.letter} className="h-px p-0">
-                            <button {...listen(src, example.color)}>
+                            <button {...listen(src, toneColors[tones[index]])}>
                               <span className="sr-only">{t('play')} </span>
                               <span lang="th" className="font-thai text-2xl leading-[1.7] font-bold xs:text-3xl sm:text-4xl sm:leading-[1.7]">
                                 {withConsonant(vowel.pattern, example.letter)}
