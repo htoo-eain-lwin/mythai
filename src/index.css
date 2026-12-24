@@ -1,0 +1,24 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, 'Noto Sans Myanmar', sans-serif;
+  /* The looped style is how Thai letters are taught. It also has the ◌ that vowel signs sit on. */
+  --font-thai: 'Noto Sans Thai Looped', 'Thonburi', sans-serif;
+}
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    @apply bg-white text-neutral-900 antialiased;
+  }
+}
+
+/* The gap starts past the line's round cap, so nothing shows before the voice starts. */
+@keyframes draw-tone {
+  from {
+    stroke-dashoffset: 1.1;
+  }
+}
