@@ -33,7 +33,7 @@ The order follows the usual rule: start at the loop and keep the pen down. Start
 
 The heads of ข ฃ ช ซ ฆ ฑ are drawn as they are written by hand, curling out of the loop like a question mark. The font simplifies them (`HEADS` in the script).
 
-`judge` in `src/lib/writing.ts` compares a drawing with the letter. It catches lines drawn backwards, loops that turn the wrong way and other letters. Letters that differ in one small notch, such as ด and ต or ข and ช, can pass for each other.
+`judge` in `src/lib/writing.ts` compares a drawing with the letter. It catches lines drawn backwards, loops that turn the wrong way and other letters. It also follows the drawing point by point, so a skipped or reversed loop or a missing beak, as in ก, is refused and shown in yellow. Very small notches, such as those in the heads of ฃ ซ ฆ ฑ, can still be left out unnoticed.
 
 ## Space
 

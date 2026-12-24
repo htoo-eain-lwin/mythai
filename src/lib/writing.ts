@@ -2,8 +2,11 @@ import strokeData from '../data/strokes.json'
 
 export type Point = [x: number, y: number]
 export type Stroke = Point[]
-/** What a letter drawn from memory came out as. `other` is a letter it looks more like. */
-export type Verdict = { result: 'right' } | { result: 'order' | 'loop' } | { result: 'shape'; other?: string }
+/**
+ * What a letter drawn from memory came out as. `other` is a letter it looks more like. `missing` is a part of the letter
+ * that was left out or written another way, and `extra` is a part of the drawing that does not belong to the letter.
+ */
+export type Verdict = { result: 'right' | 'order' | 'loop' } | { result: 'shape'; other?: string } | { result: 'missing' | 'extra'; part: Stroke }
 
 type Shape = {
   /** Where the top and the bottom of a plain letter sit. */
@@ -45,44 +48,85 @@ export const lengthOf = (strokes: Stroke[]) => strokes.reduce((sum, line) => sum
 
 const pointCount = 96
 
+/** A point of a drawing: where it is after stretching, which way the line goes there, and where it was drawn. */
+type Step = { x: number; y: number; dx: number; dy: number; line: number; drawn: Point }
+
 /** The same number of points for every drawing, stretched to fill a square, so that only the shape and the order count. */
-const normalise = (strokes: Stroke[]): Stroke => {
+const normalise = (strokes: Stroke[]): Step[] => {
   const gap = lengthOf(strokes) / pointCount
-  const points = strokes.flatMap((line) => spread(line, gap))
+  const lines = strokes.map((line) => spread(line, gap))
+  const points = lines.flat()
   const [xs, ys] = [points.map(([x]) => x), points.map(([, y]) => y)]
   const [left, top] = [Math.min(...xs), Math.min(...ys)]
   const [width, height] = [Math.max(...xs) - left, Math.max(...ys) - top]
   // A line that is nearly straight stays straight.
   const least = Math.max(width, height, 1) * 0.3
-  return points.map(([x, y]) => [(x - left) / Math.max(width, least), (y - top) / Math.max(height, least)])
+  return lines.flatMap((line, number) =>
+    line.map((point, i) => {
+      const [from, to] = [line[Math.max(0, i - 1)], line[Math.min(line.length - 1, i + 1)]]
+      const length = distance(from, to) || 1
+      return { x: (point[0] - left) / Math.max(width, least), y: (point[1] - top) / Math.max(height, least), dx: (to[0] - from[0]) / length, dy: (to[1] - from[1]) / length, line: number, drawn: point }
+    }),
+  )
 }
 
-/** The average gap between two drawings that are followed from start to end (dynamic time warping). */
-const orderGap = (a: Stroke, b: Stroke) => {
-  const reach = 16
-  let row = new Array<number>(b.length + 1).fill(Infinity)
-  row[0] = 0
+const away = (a: Step, b: Step) => Math.hypot(a.x - b.x, a.y - b.y)
+/** 0 when two lines go the same way, 1 when they go opposite ways. */
+const turned = (a: Step, b: Step) => (1 - a.dx * b.dx - a.dy * b.dy) / 2
+
+/** How much the direction counts next to the distance. */
+const turnWeight = 0.6
+/** How many points in a row have to go the wrong way before a part counts as missing. */
+const partLength = 5
+
+/** The stretch of points that fits worst. */
+const worstPart = (misfits: number[]) => {
+  let worst = { misfit: 0, from: 0 }
+  for (let from = 0; from + partLength <= misfits.length; from++) {
+    const misfit = misfits.slice(from, from + partLength).reduce((sum, value) => sum + value, 0) / partLength
+    if (misfit > worst.misfit) worst = { misfit, from }
+  }
+  return worst
+}
+
+/** Follows two drawings from start to end (dynamic time warping) and tells how far apart they are, overall and at the worst place. */
+const compare = (a: Step[], b: Step[]) => {
+  const reach = 22
+  const rows = Array.from({ length: a.length + 1 }, () => new Float64Array(b.length + 1).fill(Infinity))
+  rows[0][0] = 0
   for (let i = 1; i <= a.length; i++) {
-    const next = new Array<number>(b.length + 1).fill(Infinity)
     const middle = Math.round((i * b.length) / a.length)
     for (let j = Math.max(1, middle - reach); j <= Math.min(b.length, middle + reach); j++) {
-      next[j] = distance(a[i - 1], b[j - 1]) + Math.min(row[j - 1], row[j], next[j - 1])
+      rows[i][j] = away(a[i - 1], b[j - 1]) + turnWeight * turned(a[i - 1], b[j - 1]) + Math.min(rows[i - 1][j - 1], rows[i - 1][j], rows[i][j - 1])
     }
-    row = next
   }
-  return row[b.length] / Math.max(a.length, b.length)
+  // Back along the best match. Every point keeps the best direction it was matched with.
+  const [misfitsA, misfitsB] = [a.map(() => 1), b.map(() => 1)]
+  let gap = 0
+  for (let i = a.length, j = b.length; i > 0 && j > 0; ) {
+    const turn = turned(a[i - 1], b[j - 1])
+    misfitsA[i - 1] = Math.min(misfitsA[i - 1], turn)
+    misfitsB[j - 1] = Math.min(misfitsB[j - 1], turn)
+    gap += away(a[i - 1], b[j - 1])
+    const [both, up, left] = [rows[i - 1][j - 1], rows[i - 1][j], rows[i][j - 1]]
+    if (both <= up && both <= left) [i, j] = [i - 1, j - 1]
+    else if (up <= left) i--
+    else j--
+  }
+  const most = Math.max(a.length, b.length)
+  return { cost: rows[a.length][b.length] / most, gap: gap / most, extra: worstPart(misfitsA), missing: worstPart(misfitsB) }
 }
 
-const oneWayGap = (a: Stroke, b: Stroke) => a.reduce((sum, point) => sum + Math.min(...b.map((other) => distance(point, other))), 0) / a.length
+const oneWayGap = (a: Step[], b: Step[]) => a.reduce((sum, point) => sum + Math.min(...b.map((other) => away(point, other))), 0) / a.length
 /** The average gap between two drawings, whatever order they were drawn in. */
-const shapeGap = (a: Stroke, b: Stroke) => Math.max(oneWayGap(a, b), oneWayGap(b, a))
+const shapeGap = (a: Step[], b: Step[]) => Math.max(oneWayGap(a, b), oneWayGap(b, a))
 
 const models = Object.entries(shapes).map(([letter, { strokes }]) => ({ letter, points: normalise(strokes) }))
 
 /** Where the first loop of a line closes, counted in points. Only ก and ธ start without one. */
 const loopEnd = (line: Stroke) => {
-  const away = line.findIndex((point) => distance(point, line[0]) > spacing * 6)
-  return line.findIndex((point, i) => i > away && i < 80 && distance(point, line[0]) < spacing * 4.5)
+  const gone = line.findIndex((point) => distance(point, line[0]) > spacing * 6)
+  return line.findIndex((point, i) => i > gone && i < 80 && distance(point, line[0]) < spacing * 4.5)
 }
 
 /** Above zero for a line that turns clockwise, below zero for the other way round. */
@@ -99,16 +143,37 @@ const startsLoopBackwards = (drawn: Stroke[], letter: string) => {
   return own * loop < 0 && Math.abs(own) > Math.abs(loop) * 0.3
 }
 
-/** Compares a drawing with a letter. It is forgiving about size, slant and shaky lines. */
+/** How badly one part of a drawing may fit. Found by trying neat, messy and wrong drawings of every letter. */
+const partLimit = 0.2
+/** How far apart a drawing and a letter may be on average. */
+const gapLimit = 0.13
+/** How much better another letter has to fit. Some letters differ in one small notch. */
+const otherLetter = 0.92
+
+/** The part around the worst place, as it was drawn, a little longer so that it is easy to see. */
+const partAt = (points: Step[], from: number) => {
+  const { line } = points[from + Math.floor(partLength / 2)]
+  return points.slice(Math.max(0, from - 2), from + partLength + 2).filter((point) => point.line === line).map((point) => point.drawn)
+}
+
+type Match = ReturnType<typeof compare>
+const fits = ({ gap, missing, extra }: Match) => gap <= gapLimit && missing.misfit <= partLimit && extra.misfit <= partLimit
+
+/** Compares a drawing with a letter. It is forgiving about size, slant and shaky lines, but every part has to be there. */
 export const judge = (drawn: Stroke[], letter: string): Verdict => {
   const points = normalise(drawn)
   const target = models.find((model) => model.letter === letter)!.points
-  const gap = orderGap(points, target)
-  // Some letters differ in one small notch, so another letter has to fit much better before it counts.
-  const [closest] = models.map((model) => ({ letter: model.letter, gap: orderGap(points, model.points) })).sort((a, b) => a.gap - b.gap)
-  if (closest.letter !== letter && gap > 0.045 && closest.gap < Math.min(gap * 0.6, 0.09)) return { result: 'shape', other: closest.letter }
-  if (gap > 0.13) return { result: shapeGap(points, target) < 0.08 ? 'order' : 'shape' }
-  return startsLoopBackwards(drawn, letter) ? { result: 'loop' } : { result: 'right' }
+  const own = compare(points, target)
+  const [closest] = models
+    .filter((model) => model.letter !== letter)
+    .map((model) => ({ letter: model.letter, match: compare(points, model.points) }))
+    .filter(({ match }) => fits(match))
+    .sort((a, b) => a.match.cost - b.match.cost)
+  if (closest && closest.match.cost < own.cost * otherLetter) return { result: 'shape', other: closest.letter }
+  if (own.gap > gapLimit) return { result: shapeGap(points, target) < 0.08 ? 'order' : 'shape' }
+  if (startsLoopBackwards(drawn, letter)) return { result: 'loop' }
+  if (fits(own)) return { result: 'right' }
+  return own.missing.misfit >= own.extra.misfit ? { result: 'missing', part: partAt(target, own.missing.from) } : { result: 'extra', part: partAt(points, own.extra.from) }
 }
 
 /** How far the finger may be from the line. */

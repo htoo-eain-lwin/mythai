@@ -182,7 +182,7 @@ export const MemoryStep = ({ letter, onNext, onVerdict, onRetry }: Props & { onV
   const isRight = verdict?.result === 'right'
   const hint = !verdict
     ? t('writeHint')
-    : { right: t('verdictRight'), order: t('verdictOrder'), loop: t('verdictLoop'), shape: t('verdictShape') }[verdict.result]
+    : { right: t('verdictRight'), order: t('verdictOrder'), loop: t('verdictLoop'), shape: t('verdictShape'), missing: t('verdictMissing'), extra: t('verdictExtra') }[verdict.result]
 
   return (
     <>
@@ -197,7 +197,14 @@ export const MemoryStep = ({ letter, onNext, onVerdict, onRetry }: Props & { onV
         {drawn.map((line, i) => (
           <Line key={i} line={line} className="text-ink" width={verdict ? 14 : 34} />
         ))}
-        {verdict && !isRight && (
+        {verdict && 'part' in verdict && (
+          <>
+            <Line line={verdict.part} className="text-ink" width={72} />
+            <Line line={verdict.part} className="text-yellow" width={50} />
+            {verdict.result === 'missing' && <Arrow line={verdict.part} from={0} />}
+          </>
+        )}
+        {verdict && !isRight && !('part' in verdict) && (
           <>
             {dotsOf(strokes)}
             {strokes.map((line, i) => (
