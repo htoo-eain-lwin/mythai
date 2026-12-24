@@ -1,5 +1,7 @@
+import type { ConsonantClass } from './consonants'
+import type { Tone } from './tones'
+
 export type VowelGroup = 'short' | 'long' | 'extra' | 'standalone'
-export type Tone = 'mid' | 'low' | 'falling' | 'high' | 'rising'
 
 export type Vowel = {
   /** Names the audio file. */
@@ -53,11 +55,14 @@ export const vowels: Vowel[] = [
 ]
 
 /** The tone of a bare syllable, by consonant class. A short open vowel makes a dead syllable; the rest are live. */
-export const groupTones: Record<Exclude<VowelGroup, 'standalone'>, [middle: Tone, high: Tone, low: Tone]> = {
-  short: ['low', 'low', 'high'],
-  long: ['mid', 'rising', 'mid'],
-  extra: ['mid', 'rising', 'mid'],
+export const groupTones: Record<Exclude<VowelGroup, 'standalone'>, Record<ConsonantClass, Tone>> = {
+  short: { middle: 'low', high: 'low', low: 'high' },
+  long: { middle: 'mid', high: 'rising', low: 'mid' },
+  extra: { middle: 'mid', high: 'rising', low: 'mid' },
 }
+
+/** The vowel said with the sample letter of a group. The standalone vowels take no letter, so they have one sound. */
+export const vowelAudio = ({ slug, group }: Vowel, letters: ConsonantClass) => (group === 'standalone' ? `audio/vowels/${slug}.mp3` : `audio/vowels/${letters}/${slug}.mp3`)
 
 /** Puts a consonant into a vowel pattern: withConsonant('เ-ีย', 'ก') is 'เกีย'. */
 export const withConsonant = (pattern: string, consonant: string) => pattern.replace('-', consonant)

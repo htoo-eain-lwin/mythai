@@ -1,19 +1,17 @@
 import { useSearchParams } from 'react-router-dom'
-import type { ConsonantClass } from '../data/consonants'
-import { groupTones, vowels, withConsonant, type Tone, type Vowel, type VowelGroup } from '../data/vowels'
+import { classes, sampleLetter, type ConsonantClass } from '../data/consonants'
+import type { Tone } from '../data/tones'
+import { groupTones, vowelAudio, vowels, withConsonant, type Vowel, type VowelGroup } from '../data/vowels'
+import { toneColors } from '../lib/colors'
 import { useLanguage } from '../lib/language'
-import { toneColors } from '../lib/toneColors'
 import { useAudio } from '../lib/useAudio'
 import { AudioError } from './AudioError'
 import { SpeakerIcon } from './SpeakerIcon'
 import { Tabs } from './Tabs'
 import { ThaiText } from './ThaiText'
 
-const classes: { id: ConsonantClass; letter: string; sound: string }[] = [
-  { id: 'middle', letter: 'ก', sound: 'k' },
-  { id: 'high', letter: 'ข', sound: 'kh' },
-  { id: 'low', letter: 'ค', sound: 'kh' },
-]
+/** How the sample letter of each group sounds. */
+const sampleSound: Record<ConsonantClass, string> = { middle: 'k', high: 'kh', low: 'kh' }
 const lengths = ['short', 'long'] as const
 const inGroup = (id: VowelGroup) => vowels.filter((vowel) => vowel.group === id)
 /** Both lists are in the same order, so each short vowel lines up with its long partner. */
@@ -24,31 +22,32 @@ export const VowelsPage = () => {
   const { play, playing, failed } = useAudio()
   const [params, setParams] = useSearchParams()
 
-  const requested = classes.findIndex(({ id }) => id === params.get('group'))
-  const position = Math.max(requested, 0)
-  const { id: selected, letter, sound } = classes[position]
-  const toneOf = (group: 'short' | 'long' | 'extra') => groupTones[group][position]
+  const selected = classes.find((id) => id === params.get('group')) ?? 'middle'
+  const toneOf = (group: keyof typeof groupTones) => groupTones[group][selected]
 
   const soundOf = (vowel: Vowel) => (language === 'my' && vowel.soundMy) || vowel.sound
 
-  const tile = (src: string, color: string, thai: string, reading: string) => (
-    <button
-      type="button"
-      onClick={() => play(src)}
-      className={`tile flex size-full flex-col items-center justify-center px-1 pt-1 pb-3 ${playing === src ? 'animate-pop bg-ink text-white' : color}`}
-    >
-      <span className="sr-only">{t('play')} </span>
-      <span lang="th" className="font-thai text-3xl leading-[1.7] font-bold sm:text-4xl sm:leading-[1.7]">
-        {thai}
-      </span>
-      <span className="flex items-center gap-1.5 text-sm font-extrabold">
-        <SpeakerIcon />
-        {reading}
-      </span>
-    </button>
-  )
+  const tile = (vowel: Vowel, color: string, thai: string, reading: string) => {
+    const src = vowelAudio(vowel, selected)
+    return (
+      <button
+        type="button"
+        onClick={() => play(src)}
+        className={`tile flex size-full flex-col items-center justify-center px-1 pt-1 pb-3 ${playing === src ? 'animate-pop bg-ink text-white' : color}`}
+      >
+        <span className="sr-only">{t('play')} </span>
+        <span lang="th" className="font-thai text-3xl leading-[1.7] font-bold sm:text-4xl sm:leading-[1.7]">
+          {thai}
+        </span>
+        <span className="flex items-center gap-1.5 text-sm font-extrabold">
+          <SpeakerIcon />
+          {reading}
+        </span>
+      </button>
+    )
+  }
   const syllable = (vowel: Vowel, tone: Tone) =>
-    tile(`audio/vowels/${selected}/${vowel.slug}.mp3`, toneColors[tone], withConsonant(vowel.pattern, letter), sound + vowel.sound)
+    tile(vowel, toneColors[tone], withConsonant(vowel.pattern, sampleLetter[selected]), sampleSound[selected] + vowel.sound)
 
   return (
     <div className="max-w-3xl pt-8 sm:pt-10">
@@ -59,7 +58,7 @@ export const VowelsPage = () => {
         label={t('vowels')}
         selected={selected}
         onSelect={(group) => setParams({ group }, { replace: true })}
-        tabs={classes.map(({ id }) => ({ id, label: t(id), color: 'bg-ink text-white' }))}
+        tabs={classes.map((id) => ({ id, label: t(id), color: 'bg-ink text-white' }))}
       />
       <p className="mt-4 max-w-prose">
         <ThaiText text={t(`${selected}Vowels`)} />
@@ -114,7 +113,7 @@ export const VowelsPage = () => {
       <p className="mb-3 text-sm text-quiet">{t('standaloneHint')}</p>
       <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
         {inGroup('standalone').map((vowel) => (
-          <li key={vowel.slug}>{tile(`audio/vowels/${vowel.slug}.mp3`, 'bg-rule text-ink', vowel.pattern, vowel.sound)}</li>
+          <li key={vowel.slug}>{tile(vowel, 'bg-rule text-ink', vowel.pattern, vowel.sound)}</li>
         ))}
       </ul>
       <p className="mt-10 max-w-prose text-sm text-quiet">{t('vowelHint')}</p>

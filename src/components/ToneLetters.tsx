@@ -1,20 +1,18 @@
 import { useState } from 'react'
-import type { ConsonantClass } from '../data/consonants'
-import { soundsIn, spellTone, tones } from '../data/tones'
+import { classes, type ConsonantClass } from '../data/consonants'
+import { soundsIn, spellTone, syllableSlug, tones } from '../data/tones'
+import { toneColors } from '../lib/colors'
 import { useLanguage } from '../lib/language'
-import { toneColors } from '../lib/toneColors'
 import { Phrases } from './Phrases'
 import { SpeakerIcon } from './SpeakerIcon'
 import { Tabs } from './Tabs'
 import { ThaiText } from './ThaiText'
 import { ToneCurve } from './ToneCurve'
 
-const classes: ConsonantClass[] = ['middle', 'high', 'low']
-
-type Props = { play: (src: string) => void; playing: string | null }
+type Props = { play: (slug: string) => void; isPlaying: (slug: string) => boolean }
 
 /** Every consonant sound with า in the tones its group can make, always in the same order. Letters that sound the same share a row. */
-export const ToneLetters = ({ play, playing }: Props) => {
+export const ToneLetters = ({ play, isPlaying }: Props) => {
   const { t } = useLanguage()
   const [selected, setSelected] = useState<ConsonantClass>('middle')
 
@@ -71,13 +69,13 @@ export const ToneLetters = ({ play, playing }: Props) => {
                     </td>
                   )
                 }
-                const src = `audio/tones/${sound}aa-${tone}.mp3#letters`
+                const slug = syllableSlug(sound, tone)
                 return (
                   <td key={tone} className="h-px p-0">
                     <button
                       type="button"
-                      onClick={() => play(src)}
-                      className={`tile group relative flex size-full scroll-mt-36 flex-col items-center justify-center overflow-hidden pt-1 pb-4 ${playing === src ? `animate-pop ${toneColors[tone]}` : 'bg-rule/50'}`}
+                      onClick={() => play(slug)}
+                      className={`tile group relative flex size-full scroll-mt-36 flex-col items-center justify-center overflow-hidden pt-1 pb-4 ${isPlaying(slug) ? `animate-pop ${toneColors[tone]}` : 'bg-rule/50'}`}
                     >
                       <span className="sr-only">{t('play')} </span>
                       <span lang="th" className="font-thai text-2xl leading-[1.8] font-bold sm:text-3xl sm:leading-[1.8]">

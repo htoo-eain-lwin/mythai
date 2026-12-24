@@ -1,17 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { audioFor, classes, consonants, inClass, ordered, type Consonant, type ConsonantClass } from '../data/consonants'
+import { classes, consonants, inClass, letterAudio, ordered, type Consonant } from '../data/consonants'
+import { classColors } from '../lib/colors'
 import { useLanguage } from '../lib/language'
 import { useAudio } from '../lib/useAudio'
 import { AudioError } from './AudioError'
 import { PencilIcon } from './PencilIcon'
 import { SpeakerIcon } from './SpeakerIcon'
-
-const colors: Record<ConsonantClass, { block: string; name: string }> = {
-  middle: { block: 'bg-middle text-white', name: 'text-middle' },
-  high: { block: 'bg-high text-white', name: 'text-high' },
-  low: { block: 'bg-low text-white', name: 'text-low' },
-}
 
 export const ConsonantsPage = () => {
   const { language, t } = useLanguage()
@@ -27,10 +22,10 @@ export const ConsonantsPage = () => {
 
   const choose = (consonant: Consonant) => {
     setSelected(consonant)
-    play(audioFor(consonant))
+    play(letterAudio(consonant))
   }
   const step = (by: number) => choose(ordered[(ordered.indexOf(selected) + by + ordered.length) % ordered.length])
-  const isPlaying = playing === audioFor(selected)
+  const isPlaying = playing === letterAudio(selected)
 
   const stepButton = (by: number, label: 'previousLetter' | 'nextLetter') => (
     <button type="button" aria-label={t(label)} onClick={() => step(by)} className="tile grid h-14 w-12 shrink-0 place-items-center bg-black/30 pb-1 focus-visible:outline-white">
@@ -48,7 +43,7 @@ export const ConsonantsPage = () => {
         </h1>
         {classes.map((id) => (
           <section key={id} id={`class-${id}`} aria-labelledby={`class-${id}-name`} className="mb-10">
-            <h2 id={`class-${id}-name`} className={`mb-3 flex items-center justify-between gap-4 text-2xl font-extrabold ${colors[id].name}`}>
+            <h2 id={`class-${id}-name`} className={`mb-3 flex items-center justify-between gap-4 text-2xl font-extrabold ${classColors[id].text}`}>
               {t(id)} <span className="tabular-nums">{inClass(id).length}</span>
             </h2>
             <p className="-mt-2 mb-3 text-sm text-quiet">{t(`${id}Book`)}</p>
@@ -60,7 +55,7 @@ export const ConsonantsPage = () => {
                     lang="th"
                     aria-pressed={consonant === selected}
                     onClick={() => choose(consonant)}
-                    className={`tile flex size-full flex-col items-center px-1 pb-3 font-thai hover:scale-105 ${consonant === selected ? 'animate-pop bg-yellow text-ink' : colors[id].block}`}
+                    className={`tile flex size-full flex-col items-center px-1 pb-3 font-thai hover:scale-105 ${consonant === selected ? 'animate-pop bg-yellow text-ink' : classColors[id].block}`}
                   >
                     <span className="text-[2.75rem] leading-[1.7] font-bold">{consonant.letter}</span>
                     <span className="text-sm leading-relaxed font-medium">{consonant.word}</span>
@@ -76,7 +71,7 @@ export const ConsonantsPage = () => {
       {/* Beside the chart on a wide screen; on a phone, a bar that stays at the bottom while the chart scrolls. */}
       <aside
         aria-live="polite"
-        className={`tile sticky bottom-0 z-10 -mx-4 mt-6 flex items-center gap-3 px-4 pt-2 pb-4 max-sm:-mb-20 max-sm:rounded-none max-sm:border-t-4 max-sm:border-white sm:top-22 sm:bottom-auto sm:mx-0 sm:mt-0 sm:block sm:self-start sm:p-4 sm:pb-6 lg:p-6 lg:pb-8 ${colors[selected.class].block}`}
+        className={`tile sticky bottom-0 z-10 -mx-4 mt-6 flex items-center gap-3 px-4 pt-2 pb-4 max-sm:-mb-20 max-sm:rounded-none max-sm:border-t-4 max-sm:border-white sm:top-22 sm:bottom-auto sm:mx-0 sm:mt-0 sm:block sm:self-start sm:p-4 sm:pb-6 lg:p-6 lg:pb-8 ${classColors[selected.class].block}`}
       >
         {/* The margins make room for the tails of ฎ ฏ ฐ, which hang below the line. */}
         <div className="relative w-18 shrink-0 sm:-mt-5 sm:mb-6 sm:w-auto lg:-mt-10 lg:mb-9">
@@ -100,7 +95,7 @@ export const ConsonantsPage = () => {
           <button
             type="button"
             aria-label={`${t('play')} ${selected.spoken}`}
-            onClick={() => play(audioFor(selected))}
+            onClick={() => play(letterAudio(selected))}
             className={`tile flex h-14 min-w-14 grow items-center justify-center gap-3 px-3 pb-1 font-extrabold text-ink focus-visible:outline-white ${isPlaying ? 'bg-yellow' : 'bg-white'}`}
           >
             <SpeakerIcon className="size-6" />

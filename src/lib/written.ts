@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const storageKey = 'mythai-written'
 
@@ -15,15 +15,16 @@ const readSaved = (): string[] => {
 export const useWritten = () => {
   const [written, setWritten] = useState(readSaved)
 
-  const addWritten = useCallback((slug: string) => {
-    const after = [...new Set([...readSaved(), slug])]
-    setWritten(after)
+  useEffect(() => {
     try {
-      localStorage.setItem(storageKey, JSON.stringify(after))
+      localStorage.setItem(storageKey, JSON.stringify(written))
     } catch {
       // Private browsing can block storage; the letters then count until the page closes.
     }
-  }, [])
+  }, [written])
+
+  /** Keeps what another tab has saved since. */
+  const addWritten = (slug: string) => setWritten((before) => [...new Set([...before, ...readSaved(), slug])])
 
   return { written, addWritten }
 }

@@ -8,8 +8,8 @@ import '@fontsource/noto-sans-myanmar/800.css'
 import '@fontsource/noto-sans-thai-looped/500.css'
 import '@fontsource/noto-sans-thai-looped/700.css'
 import './index.css'
-import App from './App.tsx'
-import { LanguageProvider } from './lib/language.tsx'
+import App from './App'
+import { LanguageProvider } from './lib/language'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

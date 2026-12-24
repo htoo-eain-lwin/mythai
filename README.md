@@ -19,6 +19,14 @@ npm run dev
 
 `npm run build` writes the site to `dist/` for that address. It copies `index.html` to one file per page, because GitHub Pages only serves files that exist; a new page needs adding to that list in `package.json`.
 
+## Find your way
+
+- `src/data/` holds what is taught, and where each sound file is. `src/data/text.ts` holds every other text on the pages, in both languages.
+- `src/components/` has one `...Page.tsx` file per tab, and the parts they are made of.
+- `src/lib/` holds the rest: sound, saved progress, colours, and how a drawn letter is judged.
+
+`npm run lint` has to pass without warnings.
+
 ## Lessons
 
 Each recording of a class is one file in `src/data/lessons/`, named `<date>_<number>.json`. Files with the same date show as one lesson. The name must start with the lesson's date, because the site lists lessons by file name and downloads a file only when its lesson is opened. That keeps the first visit small however many lessons there are.
@@ -37,7 +45,7 @@ The heads of ข ฃ ช ซ ฆ ฑ are drawn as they are written by hand, curl
 
 ## Space
 
-GitHub Pages allows 1 GB per site. `npm run deploy` prints how much is used, warns from 500 MB and refuses from 950 MB. A class adds about 1 MB, nearly all of it sound. When space runs out, move `public/audio/lessons` to other storage: lesson files hold each sound's path, and `src/lib/sounds.ts` is the only place that turns a path into an address.
+GitHub Pages allows 1 GB per site. `npm run deploy` prints how much is used, warns from 500 MB and refuses from 950 MB. A class adds about 1 MB, nearly all of it sound. When space runs out, move `public/audio/lessons` to other storage: lesson files hold each sound's path, and `soundUrl` and `load` in `src/lib/sounds.ts` are the only places that turn a path into an address.
 
 ## Audio
 

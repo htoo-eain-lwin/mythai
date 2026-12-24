@@ -121,7 +121,9 @@ const oneWayGap = (a: Step[], b: Step[]) => a.reduce((sum, point) => sum + Math.
 /** The average gap between two drawings, whatever order they were drawn in. */
 const shapeGap = (a: Step[], b: Step[]) => Math.max(oneWayGap(a, b), oneWayGap(b, a))
 
-const models = Object.entries(shapes).map(([letter, { strokes }]) => ({ letter, points: normalise(strokes) }))
+let models: { letter: string; points: Step[] }[] | undefined
+/** Worked out at the first check, because it takes a moment. */
+const allModels = () => (models ??= Object.entries(shapes).map(([letter, { strokes }]) => ({ letter, points: normalise(strokes) })))
 
 /** Where the first loop of a line closes, counted in points. Only ก and ธ start without one. */
 const loopEnd = (line: Stroke) => {
@@ -162,9 +164,9 @@ const fits = ({ gap, missing, extra }: Match) => gap <= gapLimit && missing.misf
 /** Compares a drawing with a letter. It is forgiving about size, slant and shaky lines, but every part has to be there. */
 export const judge = (drawn: Stroke[], letter: string): Verdict => {
   const points = normalise(drawn)
-  const target = models.find((model) => model.letter === letter)!.points
+  const target = allModels().find((model) => model.letter === letter)!.points
   const own = compare(points, target)
-  const [closest] = models
+  const [closest] = allModels()
     .filter((model) => model.letter !== letter)
     .map((model) => ({ letter: model.letter, match: compare(points, model.points) }))
     .filter(({ match }) => fits(match))
@@ -191,8 +193,8 @@ export const follow = (strokes: Stroke[], trace: Trace, finger: Point): Trace =>
   let best = trace.at
   let gap = Infinity
   for (let i = trace.at; i <= Math.min(trace.at + lookAhead, line.length - 1); i++) {
-    const away = Math.hypot(line[i][0] - finger[0], line[i][1] - finger[1])
-    if (away < gap - 0.5) [best, gap] = [i, away]
+    const off = distance(line[i], finger)
+    if (off < gap - 0.5) [best, gap] = [i, off]
   }
   return gap > reach ? { ...trace, isLost: true } : { ...trace, at: best, isLost: false }
 }

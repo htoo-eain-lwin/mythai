@@ -1,5 +1,7 @@
 import { consonants, type ConsonantClass } from './consonants'
-import type { Tone } from './vowels'
+import type { Both } from './text'
+
+export type Tone = 'mid' | 'low' | 'falling' | 'high' | 'rising'
 
 export type ToneClip = {
   /** Names the audio file. */
@@ -8,7 +10,7 @@ export type ToneClip = {
   sound: string
   tone: Tone
   /** Left out when the syllable is not an everyday word. */
-  meaning?: { en: string; my: string }
+  meaning?: Both
   /** When the voice starts in the clip, and how long it lasts, in seconds. */
   start: number
   duration: number
@@ -62,6 +64,14 @@ export const tones: { tone: Tone; practice: ToneClip; word: ToneClip }[] = [
   { tone: 'rising', practice: clips.kaaRising, word: clips.khaaRising },
 ]
 
+export const toneAudio = (slug: string) => `audio/tones/${slug}.mp3`
+
+/** The marks over a reading: khaa, khàa, khâa, kháa, khǎa. */
+const accents: Record<Tone, string> = { mid: '', low: '\u0300', falling: '\u0302', high: '\u0301', rising: '\u030c' }
+export const readingOf = ({ sound, tone }: ToneClip) => sound.replace('a', `a${accents[tone]}`).normalize()
+/** The tone that the mark on a syllable of a reading stands for. */
+export const toneOf = (syllable: string): Tone => tones.find(({ tone }) => accents[tone] && syllable.normalize('NFD').includes(accents[tone]))?.tone ?? 'mid'
+
 export type Spelling = 'live' | 'deadShort' | 'deadLong' | 'ek' | 'tho' | 'tri' | 'chattawa'
 
 export const unmarked: Spelling[] = ['live', 'deadShort', 'deadLong']
@@ -92,13 +102,16 @@ const initialSounds: Record<string, string> = {
   l: 'ลฬ',
   w: 'ว',
 }
-export const soundOf = (letter: string) => Object.keys(initialSounds).find((sound) => initialSounds[sound].includes(letter)) ?? ''
+const soundOf = (letter: string) => Object.keys(initialSounds).find((sound) => initialSounds[sound].includes(letter)) ?? ''
 
 /** The letters of a group by how they sound, the everyday letter first: ท ธ ฑ ฒ. */
 export const soundsIn = (group: ConsonantClass) => {
   const letters = consonants.filter((consonant) => consonant.class === group).map(({ letter }) => letter)
   return [...new Set(letters.map(soundOf))].map((sound) => ({ sound, letters: [...initialSounds[sound]].filter((letter) => letters.includes(letter)) }))
 }
+
+/** The recording of a sound with า, such as khaa-low. */
+export const syllableSlug = (sound: string, tone: Tone) => `${sound}aa-${tone}`
 
 const ownMarks: Record<ConsonantClass, Partial<Record<Tone, string>>> = {
   middle: { mid: '', low: '่', falling: '้', high: '๊', rising: '๋' },
@@ -113,7 +126,7 @@ export const spellTone = (letter: string, group: ConsonantClass, tone: Tone) => 
 }
 
 /** The tone rules, each with a syllable that follows it. Only middle class letters take ๊ and ๋. */
-export const toneRules: Record<ConsonantClass, Partial<Record<Spelling, ToneClip>>> = {
+export const toneRules: Record<ConsonantClass, { live: ToneClip } & Partial<Record<Spelling, ToneClip>>> = {
   middle: {
     live: clips.kaaMid,
     deadShort: clips.kat,

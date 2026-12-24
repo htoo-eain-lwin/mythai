@@ -33,6 +33,12 @@ const readSaved = (): Progress => {
   }
 }
 
+/** Adds what another tab has saved since. A word that was learned again comes back later, so the later date is the newer one. */
+const withSaved = (progress: Progress): Progress => {
+  const newer = Object.entries(readSaved()).filter(([word, { due }]) => !(progress[word]?.due >= due))
+  return newer.length > 0 ? { ...progress, ...Object.fromEntries(newer) } : progress
+}
+
 /** The words of the lessons that have arrived, by lesson. A word that is hidden for now has no card. */
 type Arrived = Map<string, Map<string, Card | null>>
 
@@ -97,7 +103,7 @@ export const useProgress = () => {
       const failures = results.flatMap((result) => (result.status === 'rejected' ? [result.reason as unknown] : []))
       // Whatever did arrive can be reviewed already.
       setArrived(words)
-      setProgress((before) => place(before, words))
+      setProgress((before) => place(withSaved(before), words))
       setIsOutdated(failures.some((reason) => reason instanceof LessonGone))
       if (failures.some((reason) => !(reason instanceof LessonGone))) {
         timer = window.setTimeout(retry, retryAfter)
@@ -115,7 +121,8 @@ export const useProgress = () => {
 
   /** The day is the lesson the word was learned in. Leave it out in a review, where the word already has one. */
   const learn = (word: string, day?: string) =>
-    setProgress((all) => {
+    setProgress((own) => {
+      const all = withSaved(own)
       const before = all[word]
       // Going over a word again before it is due is fine, but does not count as remembering it for longer.
       const step = before && before.step > 0 && before.due > today() ? before.step : Math.min((before?.step ?? 0) + 1, waits.length - 1)

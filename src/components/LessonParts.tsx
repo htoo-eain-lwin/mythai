@@ -1,17 +1,21 @@
-import { toneOf, type Card, type Tone } from '../data/lessons'
+import type { Card } from '../data/lessons'
+import { toneOf, tones } from '../data/tones'
+import { toneColors } from '../lib/colors'
 import { useLanguage } from '../lib/language'
-import { toneColors } from '../lib/toneColors'
 import type { useAudio } from '../lib/useAudio'
 import { SpeakerIcon } from './SpeakerIcon'
 
 export type Sound = Pick<ReturnType<typeof useAudio>, 'play' | 'playing'>
+
+/** The look of the buttons that go back, or to another lesson. */
+export const arrowButton = 'tile grid size-12 shrink-0 place-items-center bg-purple pb-1 text-2xl font-extrabold text-white'
 
 export const ToneKey = () => {
   const { t } = useLanguage()
   return (
     <p className="flex flex-wrap items-center gap-1 text-xs">
       <span className="mr-1">{t('toneColors')}</span>
-      {(Object.keys(toneColors) as Tone[]).map((tone) => (
+      {tones.map(({ tone }) => (
         <span key={tone} className={`rounded-md px-1.5 py-0.5 ${toneColors[tone]}`}>
           {t(`${tone}Tone`)}
         </span>

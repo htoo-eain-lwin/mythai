@@ -1,6 +1,7 @@
 import { useLayoutEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { audioFor, classes, consonants, inClass, ordered, type Consonant, type ConsonantClass } from '../data/consonants'
+import { classes, consonants, inClass, letterAudio, ordered, type Consonant } from '../data/consonants'
+import { classColors } from '../lib/colors'
 import { useLanguage } from '../lib/language'
 import { useAudio } from '../lib/useAudio'
 import { useWritten } from '../lib/written'
@@ -14,12 +15,8 @@ const steps = [
   { id: 'write', label: 'stepWrite' },
 ] as const
 type Step = (typeof steps)[number]['id']
-
-const colors: Record<ConsonantClass, { block: string; text: string }> = {
-  middle: { block: 'bg-middle text-white', text: 'text-middle' },
-  high: { block: 'bg-high text-white', text: 'text-high' },
-  low: { block: 'bg-low text-white', text: 'text-low' },
-}
+type Practice = { letter: Consonant; step: Step; isChecked: boolean }
+const startOf = (letter: Consonant): Practice => ({ letter, step: 'watch', isChecked: false })
 
 /** On a phone the first row of the header scrolls out of view, which leaves room for the square and its buttons. */
 const scrollToStart = () => {
@@ -31,25 +28,26 @@ const WritePage = () => {
   const { play, playing, failed } = useAudio()
   const { written, addWritten } = useWritten()
   const [params, setParams] = useSearchParams()
-  const [step, setStep] = useState<Step>('watch')
-  /** Whether the letter written from memory has been checked. Until then the page does not show it. */
-  const [isChecked, setIsChecked] = useState(false)
-
-  useLayoutEffect(scrollToStart, [])
-
   const letter = ordered.find(({ slug }) => slug === params.get('letter')) ?? ordered[0]
-  const color = colors[letter.class]
-  const sayLetter = () => void play(audioFor(letter))
+  /** Where the learner is with a letter. `isChecked` is about writing it from memory: until then the page does not show it. */
+  const [practice, setPractice] = useState(() => startOf(letter))
+  // Another letter, also one from a link, starts at the first step.
+  const { step, isChecked } = practice.letter === letter ? practice : startOf(letter)
+
+  useLayoutEffect(scrollToStart, [letter])
+
+  const color = classColors[letter.class]
+  const sayLetter = () => void play(letterAudio(letter))
   const isHidden = step === 'write' && !isChecked
 
   const goTo = (next: Step) => {
-    setStep(next)
-    setIsChecked(false)
+    if (next !== step) setPractice({ letter, step: next, isChecked: false })
   }
+  const setIsChecked = (checked: boolean) => setPractice({ letter, step, isChecked: checked })
   const choose = (next: Consonant) => {
-    setParams({ letter: next.slug }, { replace: true, preventScrollReset: true })
-    goTo('watch')
-    void play(audioFor(next))
+    setParams({ letter: next.slug }, { replace: true })
+    setPractice(startOf(next))
+    void play(letterAudio(next))
     scrollToStart()
   }
 
@@ -76,7 +74,7 @@ const WritePage = () => {
             type="button"
             aria-label={isHidden ? t('play') : `${t('play')} ${letter.spoken}`}
             onClick={sayLetter}
-            className={`tile grid h-12 w-14 shrink-0 place-items-center pb-1 ${playing === audioFor(letter) ? 'bg-yellow text-ink' : color.block}`}
+            className={`tile grid h-12 w-14 shrink-0 place-items-center pb-1 ${playing === letterAudio(letter) ? 'bg-yellow text-ink' : color.block}`}
           >
             <SpeakerIcon className="size-6" />
           </button>
@@ -125,7 +123,7 @@ const WritePage = () => {
                     lang="th"
                     aria-current={consonant === letter || undefined}
                     onClick={() => choose(consonant)}
-                    className={`tile w-full pb-1 font-thai text-2xl leading-[1.9] font-bold ${consonant === letter ? 'bg-yellow text-ink' : colors[id].block}`}
+                    className={`tile w-full pb-1 font-thai text-2xl leading-[1.9] font-bold ${consonant === letter ? 'bg-yellow text-ink' : classColors[id].block}`}
                   >
                     {consonant.letter}
                     {isWritten && <span className="sr-only"> ({t('written')})</span>}

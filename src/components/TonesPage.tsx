@@ -1,7 +1,6 @@
-import { tones, type ToneClip } from '../data/tones'
-import type { Tone } from '../data/vowels'
+import { readingOf, toneAudio, tones } from '../data/tones'
+import { toneColors } from '../lib/colors'
 import { useLanguage } from '../lib/language'
-import { toneColors } from '../lib/toneColors'
 import { useAudio } from '../lib/useAudio'
 import { AudioError } from './AudioError'
 import { Phrases } from './Phrases'
@@ -11,20 +10,14 @@ import { ToneCurve } from './ToneCurve'
 import { ToneLetters } from './ToneLetters'
 import { ToneRules } from './ToneRules'
 
-/** The part after # keeps apart the places that play one clip, so only the one that was tapped lights up. */
-const audioFor = (clip: ToneClip, place: string) => `audio/tones/${clip.slug}.mp3#${place}`
-
-/** The marks the lessons put over a reading: khaa, khàa, khâa, kháa, khǎa. */
-const toneAccents: Record<Tone, string> = { mid: '', low: '\u0300', falling: '\u0302', high: '\u0301', rising: '\u030C' }
-const readingOf = ({ sound, tone }: ToneClip) => sound.replace('a', `a${toneAccents[tone]}`).normalize()
-
 export const TonesPage = () => {
   const { language, t } = useLanguage()
   const { play, playing, failed } = useAudio()
 
+  /** The part after # keeps apart the places that play one clip, so only the one that was tapped lights up. */
   const audioIn = (place: string) => ({
-    play: (clip: ToneClip) => play(audioFor(clip, place)),
-    isPlaying: (clip: ToneClip) => playing === audioFor(clip, place),
+    play: (slug: string) => play(`${toneAudio(slug)}#${place}`),
+    isPlaying: (slug: string) => playing === `${toneAudio(slug)}#${place}`,
   })
   const { play: playTone, isPlaying } = audioIn('tones')
 
@@ -38,16 +31,16 @@ export const TonesPage = () => {
         <p className="mt-3 mb-8 max-w-prose text-quiet">{t('fiveTonesIntro')}</p>
         <ul className="grid grid-cols-5 gap-1 max-sm:-mx-2 sm:gap-3">
           {tones.map(({ tone, practice }, index) => {
-            const active = isPlaying(practice)
+            const active = isPlaying(practice.slug)
             return (
               <li key={tone} className="animate-pop" style={{ animationDelay: `${index * 0.06}s` }}>
                 <button
                   type="button"
-                  onClick={() => playTone(practice)}
+                  onClick={() => playTone(practice.slug)}
                   className={`tile flex w-full flex-col items-center px-0.5 pt-3 pb-3 text-center sm:px-3 sm:pt-5 sm:pb-6 ${toneColors[tone]} ${active ? '-translate-y-2' : ''}`}
                 >
                   <span className="text-xs font-extrabold xs:text-sm sm:text-xl lg:text-2xl">{t(`${tone}Tone`)}</span>
-                  <ToneCurve key={String(active)} clip={practice} active={active} className="mt-2 w-full px-1.5 sm:px-3" />
+                  <ToneCurve clip={practice} active={active} className="mt-2 w-full px-1.5 sm:px-3" />
                   <span className="sr-only">{t('play')} </span>
                   <span lang="th" className="font-thai text-3xl leading-[1.8] font-bold sm:text-6xl sm:leading-[1.8]">
                     {practice.thai}
@@ -74,12 +67,12 @@ export const TonesPage = () => {
             <li key={tone}>
               <button
                 type="button"
-                onClick={() => playTone(word)}
-                className={`tile flex w-full items-center gap-3 overflow-hidden pr-4 pb-1 text-left sm:gap-6 ${isPlaying(word) ? 'bg-ink text-white' : 'bg-rule/50'}`}
+                onClick={() => playTone(word.slug)}
+                className={`tile flex w-full items-center gap-3 overflow-hidden pr-4 pb-1 text-left sm:gap-6 ${isPlaying(word.slug) ? 'bg-ink text-white' : 'bg-rule/50'}`}
               >
                 <span className={`flex w-20 shrink-0 flex-col items-center self-stretch px-2 pt-2 pb-2 text-xs font-extrabold sm:w-28 sm:text-sm ${toneColors[tone]}`}>
                   {t(`${tone}Tone`)}
-                  <ToneCurve key={String(isPlaying(word))} clip={word} active={isPlaying(word)} className="mt-1 w-12" />
+                  <ToneCurve clip={word} active={isPlaying(word.slug)} className="mt-1 w-12" />
                 </span>
                 <span className="sr-only">{t('play')} </span>
                 <span lang="th" className="w-14 shrink-0 font-thai text-3xl leading-[1.8] font-bold sm:w-20 sm:text-4xl sm:leading-[1.8]">
@@ -95,7 +88,7 @@ export const TonesPage = () => {
           ))}
         </ul>
       </section>
-      <ToneLetters play={play} playing={playing} />
+      <ToneLetters {...audioIn('letters')} />
       <ToneRules {...audioIn('rules')} />
       <AudioError show={failed} />
     </div>

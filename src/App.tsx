@@ -1,10 +1,11 @@
-import { Suspense, lazy, useEffect } from 'react'
-import { Link, NavLink, Navigate, Route, Routes, useLocation, useSearchParams } from 'react-router-dom'
+import { Suspense, lazy, useEffect, useLayoutEffect } from 'react'
+import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigationType, useSearchParams } from 'react-router-dom'
 import { ConsonantsPage } from './components/ConsonantsPage'
 import { LessonsPage } from './components/LessonsPage'
 import { TonesPage } from './components/TonesPage'
 import { VowelsPage } from './components/VowelsPage'
-import { useLanguage, type Language } from './lib/language'
+import type { Language } from './data/text'
+import { useLanguage } from './lib/language'
 import { reloadForUpdate } from './lib/reload'
 import { preloadSounds } from './lib/sounds'
 
@@ -20,14 +21,25 @@ const PageFailed = () => {
   )
 }
 
-/** Loaded when it is opened, because the pen paths of all the letters are only needed there. */
+/** Kept out of the first download, because the pen paths of all the letters are only needed there. It is fetched soon after. */
+const loadWritePage = () => import('./components/WritePage')
 const WritePage = lazy(() =>
-  import('./components/WritePage').catch(() => {
-    // After an update the old file is gone.
-    reloadForUpdate()
+  loadWritePage().catch(() => {
+    // After an update the old file is gone. Without a connection a reload would only lose the page.
+    if (navigator.onLine) reloadForUpdate()
     return { default: PageFailed }
   }),
 )
+
+/** Opens a page at its top. Going back keeps its place, and so do choices within a page, which replace the address. */
+const ScrollToTop = () => {
+  const location = useLocation()
+  const type = useNavigationType()
+  useLayoutEffect(() => {
+    if (type === 'PUSH') window.scrollTo(0, 0)
+  }, [location, type])
+  return null
+}
 
 const pages = [
   { path: '/consonants', label: 'consonants' },
@@ -48,6 +60,8 @@ const App = () => {
   const [params] = useSearchParams()
   const lessonId = params.get('lesson')
 
+  // If this fails, opening the page tries again. A browser that remembers the failure needs the reload above.
+  useEffect(() => void loadWritePage().catch(() => {}), [])
   useEffect(() => void preloadSounds(pathname, lessonId), [pathname, lessonId])
 
   return (
@@ -89,6 +103,8 @@ const App = () => {
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+        {/* Before the pages, so that a page can still choose its own starting place. */}
+        <ScrollToTop />
         <Routes>
           <Route path="/consonants" element={<ConsonantsPage />} />
           <Route path="/vowels" element={<VowelsPage />} />

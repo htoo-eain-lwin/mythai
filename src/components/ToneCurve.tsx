@@ -1,5 +1,4 @@
-import type { ToneClip } from '../data/tones'
-import type { Tone } from '../data/vowels'
+import type { Tone, ToneClip } from '../data/tones'
 
 /**
  * The shape of each tone the way textbooks draw it, high voice at the top. A recording drifts down at the end of every
@@ -22,6 +21,8 @@ export const ToneCurve = ({ clip, active, className }: { clip: ToneClip; active:
       <path d={d} className={active ? 'stroke-current opacity-30 motion-reduce:opacity-100' : 'stroke-current'} />
       {active && (
         <path
+          // Another syllable starts a new line, also while the last one is still being drawn.
+          key={clip.slug}
           d={d}
           pathLength="1"
           className="stroke-current motion-reduce:hidden"

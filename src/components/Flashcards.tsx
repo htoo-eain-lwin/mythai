@@ -74,7 +74,8 @@ export const Flashcards = ({ cards, sound, onLearn, next }: Props) => {
           <button type="button" onClick={restart} className={`${button} bg-rule`}>
             {t('oneMoreTime')}
           </button>
-          <Link to={next.to} replace className={`${button} bg-yellow`}>
+          {/* The next round replaces this one in the history, so it has to be scrolled to its top here. */}
+          <Link to={next.to} replace onClick={() => window.scrollTo(0, 0)} className={`${button} bg-yellow`}>
             {next.label}
           </Link>
         </div>

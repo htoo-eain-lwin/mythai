@@ -1,16 +1,18 @@
+import type { Both } from './text'
+
 export type ConsonantClass = 'middle' | 'high' | 'low'
 
 export type Consonant = {
   letter: string
-  /** Names the picture and the audio file. */
+  /** Names the audio file, and the letter in links to the Write page. */
   slug: string
   class: ConsonantClass
   word: string
   /** What the audio says: the letter's Thai name, then its word. */
   spoken: string
-  meaning: { en: string; my: string }
+  meaning: Both
   /** Burmese has no letter for the vowels ึ ือ เออ or for the sound f, so `my` keeps Latin letters there. */
-  pronunciation: { en: string; my: string }
+  pronunciation: Both
 }
 
 const c = (
@@ -80,7 +82,9 @@ export const consonants: Consonant[] = [
 ]
 
 export const classes: ConsonantClass[] = ['middle', 'high', 'low']
+/** The letter that stands for its group in examples. */
+export const sampleLetter: Record<ConsonantClass, string> = { middle: 'ก', high: 'ข', low: 'ค' }
 export const inClass = (id: ConsonantClass) => consonants.filter((consonant) => consonant.class === id)
 /** The order on the pages, which is also the order of the previous and next buttons. */
 export const ordered = classes.flatMap(inClass)
-export const audioFor = ({ slug }: Consonant) => `audio/consonants/${slug}.mp3`
+export const letterAudio = ({ slug }: Consonant) => `audio/consonants/${slug}.mp3`

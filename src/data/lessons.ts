@@ -1,9 +1,6 @@
-import type { Language } from '../lib/language'
+import type { Both } from './text'
 
-type Both = Record<Language, string>
-export type Tone = 'mid' | 'low' | 'falling' | 'high' | 'rising'
-
-export type LessonWord = Both & {
+type LessonWord = Both & {
   thai: string
   /** Syllables with a space between them. The mark on each one shows its tone, and none means mid. */
   reading: string
@@ -13,17 +10,14 @@ export type LessonWord = Both & {
   sure: boolean
 }
 
+/** What the pages use of a lesson. The files hold a little more, such as a summary. */
 export type Lesson = {
   id: string
-  date: string
   title: Both
-  summary: Both
   groups: { title: Both; words: LessonWord[] }[]
   /** Words that are in the lesson, but stay off the site until somebody confirms them. */
   hidden: string[]
   clock?: {
-    title: Both
-    note: Both
     parts: { name: Both; rows: { time: string; thai: string; reading: string; audio?: string }[] }[]
     tips: (Both & { thai: string; audio?: string })[]
   }
@@ -57,10 +51,9 @@ const join = (a: Both, b: Both): Both => ({ en: `${a.en} · ${b.en}`, my: `${a.m
 const combine = (a: Lesson, b: Lesson): Lesson => ({
   ...a,
   title: join(a.title, b.title),
-  summary: join(a.summary, b.summary),
   groups: [...a.groups, ...b.groups],
   hidden: [...a.hidden, ...b.hidden],
-  clock: a.clock && b.clock ? { ...a.clock, parts: [...a.clock.parts, ...b.clock.parts], tips: [...a.clock.tips, ...b.clock.tips] } : (a.clock ?? b.clock),
+  clock: a.clock && b.clock ? { parts: [...a.clock.parts, ...b.clock.parts], tips: [...a.clock.tips, ...b.clock.tips] } : (a.clock ?? b.clock),
 })
 
 const withoutUnconfirmed = (file: LessonFile, id: string): Lesson => ({
@@ -85,6 +78,9 @@ export const listVersion = [...Object.keys(files).sort().join()].reduce((sum, ch
 /** The lesson a link asks for, or the newest. Links made before lessons were combined end in the recording's number: 2026-12-12_141. */
 export const dayOf = (id: string | null) => days.find((day) => day === id?.slice(0, day.length)) ?? days[0]
 
+/** Where a lesson is, or one of its screens. */
+export const lessonLink = (day: string, screen: Record<string, string> = {}) => ({ search: `?${new URLSearchParams({ lesson: day, ...screen })}` })
+
 const loaded = new Map<string, Lesson>()
 const loading = new Map<string, Promise<Lesson>>()
 
@@ -106,13 +102,6 @@ export const loadLesson = (day: string): Promise<Lesson> => {
 
 /** The lesson if it is already here, so that going back to it does not flicker. */
 export const loadedLesson = (day: string) => loaded.get(day)
-
-const marks: Record<string, Tone> = { '\u0300': 'low', '\u0302': 'falling', '\u0301': 'high', '\u030c': 'rising' }
-
-export const toneOf = (syllable: string): Tone => {
-  const mark = [...syllable.normalize('NFD')].find((character) => character in marks)
-  return mark ? marks[mark] : 'mid'
-}
 
 export type Card = {
   thai: string
