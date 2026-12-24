@@ -53,7 +53,7 @@ export const vowels: Vowel[] = [
 ]
 
 /** The tone of a bare syllable, by consonant class. A short open vowel makes a dead syllable; the rest are live. */
-export const groupTones: Partial<Record<VowelGroup, [middle: Tone, high: Tone, low: Tone]>> = {
+export const groupTones: Record<Exclude<VowelGroup, 'standalone'>, [middle: Tone, high: Tone, low: Tone]> = {
   short: ['low', 'low', 'high'],
   long: ['mid', 'rising', 'mid'],
   extra: ['mid', 'rising', 'mid'],
