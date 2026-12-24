@@ -1,21 +1,17 @@
 import { useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { consonants, type Consonant, type ConsonantClass } from '../data/consonants'
+import { Link, useSearchParams } from 'react-router-dom'
+import { audioFor, classes, consonants, inClass, ordered, type Consonant, type ConsonantClass } from '../data/consonants'
 import { useLanguage } from '../lib/language'
 import { useAudio } from '../lib/useAudio'
 import { AudioError } from './AudioError'
+import { PencilIcon } from './PencilIcon'
 import { SpeakerIcon } from './SpeakerIcon'
 
-const classes: ConsonantClass[] = ['middle', 'high', 'low']
 const colors: Record<ConsonantClass, { block: string; name: string }> = {
   middle: { block: 'bg-middle text-white', name: 'text-middle' },
   high: { block: 'bg-high text-white', name: 'text-high' },
   low: { block: 'bg-low text-white', name: 'text-low' },
 }
-const inClass = (id: ConsonantClass) => consonants.filter((consonant) => consonant.class === id)
-/** The order on the page, which is also the order of the previous and next buttons. */
-const ordered = classes.flatMap(inClass)
-const audioFor = ({ slug }: Consonant) => `audio/consonants/${slug}.mp3`
 
 export const ConsonantsPage = () => {
   const { language, t } = useLanguage()
@@ -100,7 +96,7 @@ export const ConsonantsPage = () => {
           <p className="truncate font-extrabold sm:mt-1 sm:text-xl sm:leading-[1.8] sm:whitespace-normal">{selected.meaning[language]}</p>
           <p className="text-sm font-medium">{selected.pronunciation[language]}</p>
         </div>
-        <div className="flex shrink-0 gap-2">
+        <div className="flex shrink-0 gap-2 sm:flex-wrap">
           <button
             type="button"
             aria-label={`${t('play')} ${selected.spoken}`}
@@ -114,6 +110,15 @@ export const ConsonantsPage = () => {
             {stepButton(-1, 'previousLetter')}
             {stepButton(1, 'nextLetter')}
           </span>
+          {/* The narrowest phones have no room for it beside the word; there the Write tab leads to the letter. */}
+          <Link
+            to={{ pathname: '/write', search: `?letter=${selected.slug}` }}
+            aria-label={`${t('writeThis')} ${selected.letter}`}
+            className="tile hidden h-14 min-w-14 items-center justify-center gap-2 bg-black/30 px-3 pb-1 font-extrabold focus-visible:outline-white xs:flex sm:w-full"
+          >
+            <PencilIcon className="size-6" />
+            <span className="hidden sm:inline">{t('writeThis')}</span>
+          </Link>
         </div>
       </aside>
       <AudioError show={failed} />

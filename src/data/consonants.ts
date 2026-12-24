@@ -78,3 +78,9 @@ export const consonants: Consonant[] = [
   c('ฬ', 'chula', 'low', 'จุฬา', 'ลอ จุฬา', ['kite', 'lor ju-laa'], ['လေတံခွန်', 'လော ကျုလား']),
   c('ฮ', 'nokhuk', 'low', 'นกฮูก', 'ฮอ นกฮูก', ['owl', 'hor nok-huuk'], ['ဇီးကွက်', 'ဟော နို(က်)ဟု(က်)']),
 ]
+
+export const classes: ConsonantClass[] = ['middle', 'high', 'low']
+export const inClass = (id: ConsonantClass) => consonants.filter((consonant) => consonant.class === id)
+/** The order on the pages, which is also the order of the previous and next buttons. */
+export const ordered = classes.flatMap(inClass)
+export const audioFor = ({ slug }: Consonant) => `audio/consonants/${slug}.mp3`

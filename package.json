@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build --base=/mythai/ && for page in consonants vowels tones lessons 404; do cp dist/index.html dist/$page.html; done",
+    "build": "tsc -b && vite build --base=/mythai/ && for page in consonants vowels write tones lessons 404; do cp dist/index.html dist/$page.html; done",
     "lint": "oxlint",
     "preview": "vite preview --base=/mythai/",
     "deploy": "npm run build && node scripts/check-size.mjs && gh-pages --dist dist --nojekyll --message \"Publish site\""

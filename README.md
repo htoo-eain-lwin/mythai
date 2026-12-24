@@ -1,6 +1,6 @@
 # My Thai
 
-Learn the 44 Thai consonants and 32 vowels with sound and English or Burmese meanings, plus the five tones.
+Learn the 44 Thai consonants and 32 vowels with sound and English or Burmese meanings, plus the five tones. Watch how each consonant is written, trace it with a finger, then write it from memory.
 
 Built with React, Vite and Tailwind CSS.
 
@@ -24,6 +24,14 @@ npm run dev
 Each recording of a class is one file in `src/data/lessons/`, named `<date>_<number>.json`. Files with the same date show as one lesson. The name must start with the lesson's date, because the site lists lessons by file name and downloads a file only when its lesson is opened. That keeps the first visit small however many lessons there are.
 
 Words with `"sure": false` stay off the site. Learned words are saved in the browser together with their lesson, so a review downloads only the lessons it needs.
+
+## Writing
+
+`src/data/strokes.json` holds the pen path of every consonant: where it starts, which way it goes and whether it takes a second line. `uv run scripts/build-strokes.py` makes it from the looped font and the `ORDER` list in that script. To correct a letter, change its line in `ORDER` and run it again; add a file name, such as `sheet.png`, to also draw all the letters with arrows.
+
+The order follows the usual rule: start at the loop and keep the pen down. It was compared with ThaiPod101's "Thai Alphabet Made Easy" lessons, which describe the start or the loop of most letters in words, but no Thai teacher has checked it. The second lines (ญ ฐ ศ ษ ส) are the least certain.
+
+`judge` in `src/lib/writing.ts` compares a drawing with the letter. It catches lines drawn backwards, loops that turn the wrong way and other letters. Letters that differ in one small notch, such as ด and ต or ข and ช, can pass for each other.
 
 ## Space
 

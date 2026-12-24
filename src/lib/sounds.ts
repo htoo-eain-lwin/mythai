@@ -1,4 +1,4 @@
-import { consonants } from '../data/consonants'
+import { audioFor, consonants } from '../data/consonants'
 import { dayOf, loadLesson, topicsOf } from '../data/lessons'
 import { soundsIn, spellTone, toneRules, tones } from '../data/tones'
 import { vowels } from '../data/vowels'
@@ -9,7 +9,8 @@ const groups = ['middle', 'high', 'low'] as const
 const soundsOn = async (path: string, lessonId: string | null): Promise<string[]> => {
   switch (path) {
     case '/consonants':
-      return consonants.map(({ slug }) => `audio/consonants/${slug}.mp3`)
+    case '/write':
+      return consonants.map(audioFor)
     case '/vowels':
       return vowels.flatMap(({ slug, group }) => (group === 'standalone' ? [`audio/vowels/${slug}.mp3`] : groups.map((id) => `audio/vowels/${id}/${slug}.mp3`)))
     case '/tones':
