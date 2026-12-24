@@ -42,6 +42,7 @@
           "reading": "kɛɛ",
           "en": "you (rude, or between close friends)",
           "my": "နင်၊ ညည်း",
+          "audio": "audio/lessons/664b2c024af6.mp3",
           "sure": true,
           "note": {
             "en": "Do not use it with people you do not know well.",
@@ -53,6 +54,7 @@
           "reading": "kɛ̂ɛ",
           "en": "to solve, to fix",
           "my": "ဖြေရှင်းတယ်",
+          "audio": "audio/lessons/a4e88fa703bb.mp3",
           "sure": true,
           "note": {
             "en": "Three tones, three words: แก (kɛɛ) you, แก่ (kɛ̀ɛ) old, แก้ (kɛ̂ɛ) to solve.",
@@ -138,6 +140,7 @@
           "reading": "kâw îi",
           "en": "chair",
           "my": "ထိုင်ခုံ",
+          "audio": "audio/lessons/39ca45f04070.mp3",
           "sure": true,
           "note": {
             "en": "Count chairs with ตัว (tuaa).",
@@ -156,6 +159,7 @@
           "reading": "tó",
           "en": "table, desk",
           "my": "စားပွဲ",
+          "audio": "audio/lessons/03829205b81a.mp3",
           "sure": true
         },
         {
@@ -163,6 +167,7 @@
           "reading": "tó kin khâaw",
           "en": "dining table",
           "my": "ထမင်းစားစားပွဲ",
+          "audio": "audio/lessons/e66cb44e7ea7.mp3",
           "sure": true,
           "note": {
             "en": "Put what you do there after โต๊ะ.",
@@ -181,6 +186,7 @@
           "reading": "tûu",
           "en": "cupboard, cabinet",
           "my": "ဗီရို",
+          "audio": "audio/lessons/c4a558708375.mp3",
           "sure": true
         },
         {
@@ -218,6 +224,7 @@
           "reading": "kâaw",
           "en": "nine",
           "my": "ကိုး (၉)",
+          "audio": "audio/lessons/6d375c8d4d56.mp3",
           "sure": true,
           "note": {
             "en": "เก้าอี้ (chair) starts with the same letters, but there it is said shorter.",
@@ -251,6 +258,7 @@
           "reading": "mây mii",
           "en": "there is none, do not have",
           "my": "မရှိဘူး",
+          "audio": "audio/lessons/82b7cd9adb0b.mp3",
           "sure": true
         },
         {
@@ -265,6 +273,7 @@
           "reading": "lɛ́ɛw kɔ̂",
           "en": "and then, and also",
           "my": "ပြီးတော့",
+          "audio": "audio/lessons/bf97e6a83a69.mp3",
           "sure": true,
           "note": {
             "en": "Goes before the last thing in a list.",
@@ -284,6 +293,7 @@
           "reading": "aa kàat",
           "en": "weather",
           "my": "ရာသီဥတု အခြေအနေ",
+          "audio": "audio/lessons/1cfbadccb80f.mp3",
           "sure": true,
           "note": {
             "en": "Weather is how it is today. A season is ฤดู (rɨ́ duu).",
@@ -295,6 +305,7 @@
           "reading": "aa kàat dii",
           "en": "nice weather",
           "my": "ရာသီဥတု ကောင်းတယ်",
+          "audio": "audio/lessons/0a18c8eaaaf1.mp3",
           "sure": true
         },
         {
@@ -302,6 +313,7 @@
           "reading": "wan níi aa kàat dii máy",
           "en": "Is the weather nice today?",
           "my": "ဒီနေ့ ရာသီဥတု ကောင်းလား",
+          "audio": "audio/lessons/794adb8630fd.mp3",
           "sure": true
         },
         {
@@ -309,6 +321,7 @@
           "reading": "rɔ́ɔn",
           "en": "hot",
           "my": "ပူတယ်",
+          "audio": "audio/lessons/06a82846fd8b.mp3",
           "sure": true
         },
         {
@@ -316,6 +329,7 @@
           "reading": "rɔ́ɔn jà taay",
           "en": "so hot I could die",
           "my": "ပူလိုက်တာ သေတော့မယ်",
+          "audio": "audio/lessons/06a1afb469d3.mp3",
           "sure": true,
           "note": {
             "en": "Casual. ร้อนมาก (rɔ́ɔn mâak) just means very hot.",
@@ -338,6 +352,7 @@
           "reading": "nǎaw",
           "en": "cold (weather)",
           "my": "ချမ်းတယ်၊ အေးတယ်",
+          "audio": "audio/lessons/e5a38e038dfb.mp3",
           "sure": true
         },
         {
@@ -345,6 +360,7 @@
           "reading": "aa kàat nǎaw",
           "en": "cold weather",
           "my": "ရာသီဥတု အေးတယ်",
+          "audio": "audio/lessons/898ea5f584fd.mp3",
           "sure": true,
           "note": {
             "en": "Hot weather is อากาศร้อน (aa kàat rɔ́ɔn).",
@@ -356,6 +372,7 @@
           "reading": "fǒn",
           "en": "rain",
           "my": "မိုး",
+          "audio": "audio/lessons/8edad26cc8f4.mp3",
           "sure": true
         },
         {
@@ -382,6 +399,7 @@
           "reading": "rɨ́ duu",
           "en": "season",
           "my": "ရာသီ",
+          "audio": "audio/lessons/c9e149d071c1.mp3",
           "sure": true
         },
         {
@@ -389,6 +407,7 @@
           "reading": "nâa",
           "en": "season (in speech)",
           "my": "ရာသီ (အပြောသုံး)",
+          "audio": "audio/lessons/c6d432aa6bf2.mp3",
           "sure": true,
           "note": {
             "en": "The same word also means face. In talk, หน้า is used more than ฤดู.",
@@ -428,6 +447,7 @@
           "reading": "rɨ́ duu bay máy phlì",
           "en": "spring",
           "my": "နွေဦးရာသီ",
+          "audio": "audio/lessons/514345a7243f.mp3",
           "sure": true,
           "note": {
             "en": "ใบไม้ (bay máy) = leaf. ผลิ (phlì) = to bud.",
@@ -439,6 +459,7 @@
           "reading": "rɨ́ duu bay máy rûaang",
           "en": "autumn",
           "my": "ဆောင်းဦးရာသီ",
+          "audio": "audio/lessons/d8c9f2de9fa5.mp3",
           "sure": true,
           "note": {
             "en": "The season when leaves fall.",
@@ -450,6 +471,7 @@
           "reading": "rûaang",
           "en": "to fall off, to drop (leaves, hair)",
           "my": "ကြွေတယ်၊ ကျွတ်တယ်",
+          "audio": "audio/lessons/b2daf7ef6637.mp3",
           "sure": true,
           "note": {
             "en": "In fast speech many people say it with an l: lûaang.",
@@ -480,6 +502,7 @@
           "reading": "prà thêet",
           "en": "country",
           "my": "နိုင်ငံ",
+          "audio": "audio/lessons/862f10aa040b.mp3",
           "sure": true
         },
         {
@@ -505,6 +528,7 @@
           "reading": "chûaang",
           "en": "period, time of",
           "my": "ကာလ",
+          "audio": "audio/lessons/c4de0bf3c45c.mp3",
           "sure": true,
           "note": {
             "en": "Put it before a season: ช่วงหน้าหนาว (chûaang nâa nǎaw) = in the cold season.",
