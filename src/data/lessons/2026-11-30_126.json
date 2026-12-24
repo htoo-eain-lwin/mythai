@@ -20,6 +20,7 @@
           "reading": "hǔu",
           "en": "ear",
           "my": "နားရွက်၊ နား",
+          "audio": "audio/lessons/a50a1b8ba69a.mp3",
           "sure": true
         },
         {
@@ -45,6 +46,7 @@
           "reading": "yaa",
           "en": "medicine",
           "my": "ဆေး",
+          "audio": "audio/lessons/9db6d07c01c5.mp3",
           "sure": true
         },
         {
@@ -52,6 +54,7 @@
           "reading": "ruu",
           "en": "hole",
           "my": "အပေါက်၊ တွင်း",
+          "audio": "audio/lessons/162b130b9142.mp3",
           "sure": true
         },
         {
@@ -59,6 +62,7 @@
           "reading": "à ray",
           "en": "what?",
           "my": "ဘာလဲ",
+          "audio": "audio/lessons/b63888f23292.mp3",
           "sure": true,
           "note": {
             "en": "It stays after the verb: มีอะไร = what is there?",
@@ -78,6 +82,7 @@
           "reading": "thǔu",
           "en": "to rub, to scrub",
           "my": "ပွတ်တယ်",
+          "audio": "audio/lessons/a93b606ff416.mp3",
           "sure": true
         },
         {
@@ -96,6 +101,7 @@
           "reading": "tii",
           "en": "to hit",
           "my": "ရိုက်တယ်",
+          "audio": "audio/lessons/c72c91f9edc3.mp3",
           "sure": true
         },
         {
@@ -103,6 +109,7 @@
           "reading": "thee",
           "en": "to pour",
           "my": "လောင်းတယ်",
+          "audio": "audio/lessons/18229552fb7f.mp3",
           "sure": true,
           "note": {
             "en": "เทน้ำ = pour water, เทยา = pour medicine.",
@@ -114,6 +121,7 @@
           "reading": "thaa",
           "en": "to apply, to spread on",
           "my": "လိမ်းတယ်၊ သုတ်တယ်",
+          "audio": "audio/lessons/0dc135a4497e.mp3",
           "sure": true,
           "note": {
             "en": "ทายา = put medicine on the skin.",
@@ -158,6 +166,7 @@
           "reading": "khɔ̌ɔ",
           "en": "to ask for; may I have, may I",
           "my": "တောင်းတယ်၊ ပေးပါ၊ ပါရစေ",
+          "audio": "audio/lessons/7306e1707ee6.mp3",
           "sure": true,
           "note": {
             "en": "With a thing it means please give me. With a verb it means may I. ขอเงิน = ask for money.",
@@ -223,6 +232,7 @@
           "reading": "lɛɛ duu",
           "en": "to look over at",
           "my": "လှမ်းကြည့်တယ်",
+          "audio": "audio/lessons/929c452e9f47.mp3",
           "sure": true,
           "note": {
             "en": "You meet แล (lɛɛ) mostly in stories. แลเห็น (lɛɛ hěn) = to catch sight of.",
@@ -242,6 +252,7 @@
           "reading": "sǐi khǎaw",
           "en": "white",
           "my": "အဖြူရောင်",
+          "audio": "audio/lessons/e84ce625f0d3.mp3",
           "sure": true
         },
         {
@@ -249,6 +260,7 @@
           "reading": "sǐi dam",
           "en": "black",
           "my": "အမည်းရောင်",
+          "audio": "audio/lessons/fa97aeb1a55c.mp3",
           "sure": true,
           "note": {
             "en": "Close your lips at the end for the m sound.",
@@ -260,6 +272,7 @@
           "reading": "sǐi dɛɛng",
           "en": "red",
           "my": "အနီရောင်",
+          "audio": "audio/lessons/7378a4e89ef5.mp3",
           "sure": true
         },
         {
@@ -267,6 +280,7 @@
           "reading": "sǐi khǐaaw",
           "en": "green",
           "my": "အစိမ်းရောင်",
+          "audio": "audio/lessons/eea5e2d3fbf8.mp3",
           "sure": true
         },
         {
@@ -274,6 +288,7 @@
           "reading": "sǐi lɨ̌aang",
           "en": "yellow",
           "my": "အဝါရောင်",
+          "audio": "audio/lessons/0f349402d687.mp3",
           "sure": true
         },
         {
@@ -281,6 +296,7 @@
           "reading": "sǐi fáa",
           "en": "sky blue, light blue",
           "my": "ကောင်းကင်ပြာရောင်",
+          "audio": "audio/lessons/0ba4bed94f67.mp3",
           "sure": true
         },
         {
@@ -288,6 +304,7 @@
           "reading": "sǐi mûaang",
           "en": "purple",
           "my": "ခရမ်းရောင်",
+          "audio": "audio/lessons/bf564a933d76.mp3",
           "sure": true
         }
       ]
@@ -303,6 +320,7 @@
           "reading": "sǐi sôm",
           "en": "orange",
           "my": "လိမ္မော်ရောင်",
+          "audio": "audio/lessons/e842e474277a.mp3",
           "sure": true
         },
         {
@@ -310,6 +328,7 @@
           "reading": "sǐi chom phuu",
           "en": "pink",
           "my": "ပန်းရောင်",
+          "audio": "audio/lessons/9c75ae883580.mp3",
           "sure": true
         },
         {
@@ -317,6 +336,7 @@
           "reading": "sǐi náam ngəən",
           "en": "blue, dark blue",
           "my": "အပြာရင့်ရောင်",
+          "audio": "audio/lessons/80114a0154ca.mp3",
           "sure": true,
           "note": {
             "en": "น้ำ (water) + เงิน (silver). It is deeper than สีฟ้า.",
@@ -339,6 +359,7 @@
           "reading": "sǐi náam taan",
           "en": "brown",
           "my": "အညိုရောင်",
+          "audio": "audio/lessons/98271f13bc7c.mp3",
           "sure": true
         },
         {
@@ -346,6 +367,7 @@
           "reading": "sǐi ngəən",
           "en": "silver",
           "my": "ငွေရောင်",
+          "audio": "audio/lessons/f2de5494b483.mp3",
           "sure": true
         },
         {
@@ -353,6 +375,7 @@
           "reading": "sǐi thɔɔng",
           "en": "gold (colour)",
           "my": "ရွှေရောင်",
+          "audio": "audio/lessons/7f1a5b8874d4.mp3",
           "sure": true
         }
       ]
@@ -368,6 +391,7 @@
           "reading": "khêem",
           "en": "dark, deep (colour)",
           "my": "ရင့်တယ်၊ တောက်တယ် (အရောင်)",
+          "audio": "audio/lessons/eef694100b95.mp3",
           "sure": true,
           "note": {
             "en": "Put it after the colour: สีแดงเข้ม = dark red.",
@@ -379,6 +403,7 @@
           "reading": "ɔ̀ɔn",
           "en": "light, pale (colour)",
           "my": "နုတယ်၊ ဖျော့တယ် (အရောင်)",
+          "audio": "audio/lessons/f873e0fcac73.mp3",
           "sure": true,
           "note": {
             "en": "Put it after the colour: สีฟ้าอ่อน = pale sky blue.",
@@ -390,6 +415,7 @@
           "reading": "sǐi khǐaaw ɔ̀ɔn",
           "en": "light green",
           "my": "အစိမ်းနုရောင်",
+          "audio": "audio/lessons/736a1fe5c79c.mp3",
           "sure": true
         },
         {
@@ -408,6 +434,7 @@
           "reading": "kaang keeng sǐi dam",
           "en": "black trousers",
           "my": "ဘောင်းဘီ အမည်းရောင်",
+          "audio": "audio/lessons/64b60feda256.mp3",
           "sure": true
         }
       ]
@@ -423,6 +450,7 @@
           "reading": "fáa",
           "en": "sky",
           "my": "ကောင်းကင်",
+          "audio": "audio/lessons/e6207c160231.mp3",
           "sure": true
         },
         {
@@ -430,6 +458,7 @@
           "reading": "fay",
           "en": "fire, light, electricity",
           "my": "မီး",
+          "audio": "audio/lessons/482d00f3d3b2.mp3",
           "sure": true,
           "note": {
             "en": "รถไฟ = train, word for word a fire vehicle.",
@@ -441,6 +470,7 @@
           "reading": "rót fay fáa",
           "en": "electric train, sky train (BTS)",
           "my": "မိုးပျံရထား (BTS)",
+          "audio": "audio/lessons/daae0f409266.mp3",
           "sure": true
         },
         {
@@ -448,6 +478,7 @@
           "reading": "sôm",
           "en": "orange (fruit)",
           "my": "လိမ္မော်သီး",
+          "audio": "audio/lessons/171520c9c926.mp3",
           "sure": true
         },
         {
@@ -455,6 +486,7 @@
           "reading": "náam taan",
           "en": "sugar",
           "my": "သကြား",
+          "audio": "audio/lessons/0dd019bb385d.mp3",
           "sure": true,
           "note": {
             "en": "With สี in front it becomes the colour brown.",
@@ -466,6 +498,7 @@
           "reading": "thɔɔng",
           "en": "gold",
           "my": "ရွှေ",
+          "audio": "audio/lessons/e59eb898381e.mp3",
           "sure": true
         },
         {
@@ -484,6 +517,7 @@
           "reading": "khâaw nǐaaw má mûaang",
           "en": "mango with sticky rice",
           "my": "သရက်သီး ကောက်ညှင်း",
+          "audio": "audio/lessons/604549d4e11e.mp3",
           "sure": true,
           "note": {
             "en": "ข้าวเหนียว (khâaw nǐaaw) = sticky rice, มะม่วง (má mûaang) = mango.",
@@ -503,6 +537,7 @@
           "reading": "khun",
           "en": "you (polite)",
           "my": "ခင်ဗျား၊ ရှင်",
+          "audio": "audio/lessons/2f5855175b64.mp3",
           "sure": true
         },
         {
@@ -510,6 +545,7 @@
           "reading": "phǒm",
           "en": "I (men)",
           "my": "ကျွန်တော်",
+          "audio": "audio/lessons/da56ad55c1c6.mp3",
           "sure": true
         },
         {
@@ -517,6 +553,7 @@
           "reading": "chán",
           "en": "I (women)",
           "my": "ကျွန်မ",
+          "audio": "audio/lessons/011539b90db6.mp3",
           "sure": true,
           "note": {
             "en": "Spelled with a rising tone, but usually spoken with a high tone.",
