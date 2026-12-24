@@ -1,9 +1,11 @@
-import { Link, NavLink, Navigate, Route, Routes } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Link, NavLink, Navigate, Route, Routes, useLocation, useSearchParams } from 'react-router-dom'
 import { ConsonantsPage } from './components/ConsonantsPage'
 import { LessonsPage } from './components/LessonsPage'
 import { TonesPage } from './components/TonesPage'
 import { VowelsPage } from './components/VowelsPage'
 import { useLanguage, type Language } from './lib/language'
+import { preloadSounds } from './lib/sounds'
 
 const pages = [
   { path: '/consonants', label: 'consonants' },
@@ -19,6 +21,11 @@ const languages: { id: Language; label: string; short: string }[] = [
 
 const App = () => {
   const { language, setLanguage, t } = useLanguage()
+  const { pathname } = useLocation()
+  const [params] = useSearchParams()
+  const lessonId = params.get('lesson')
+
+  useEffect(() => preloadSounds(pathname, lessonId), [pathname, lessonId])
 
   return (
     <>

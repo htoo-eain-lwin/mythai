@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { soundUrl } from './sounds'
 
 /** Plays files from public/, wherever the site is hosted. Plays one clip at a time: starting another, or leaving the page, stops the current one. */
 export const useAudio = () => {
@@ -16,7 +17,7 @@ export const useAudio = () => {
   const play = useCallback(
     async (src: string) => {
       stop()
-      const audio = new Audio(import.meta.env.BASE_URL + src)
+      const audio = new Audio(soundUrl(src))
       const finish = () => {
         if (current.current === audio) setPlaying(null)
       }
