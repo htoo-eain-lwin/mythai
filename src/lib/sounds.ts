@@ -1,6 +1,6 @@
 import { consonants } from '../data/consonants'
 import { lessons, topicsOf } from '../data/lessons'
-import { soundsIn, toneRules, tones } from '../data/tones'
+import { soundsIn, spellTone, toneRules, tones } from '../data/tones'
 import { vowels } from '../data/vowels'
 
 const groups = ['middle', 'high', 'low'] as const
@@ -15,7 +15,7 @@ const soundsOn = (path: string, lessonId: string | null): string[] => {
     case '/tones':
       return [
         ...tones.flatMap(({ practice, word }) => [practice.slug, word.slug]),
-        ...groups.flatMap((id) => soundsIn(id).flatMap(({ sound }) => tones.map(({ tone }) => `${sound}aa-${tone}`))),
+        ...groups.flatMap((id) => soundsIn(id).flatMap(({ sound, letters: [letter] }) => tones.filter(({ tone }) => spellTone(letter, id, tone)).map(({ tone }) => `${sound}aa-${tone}`))),
         ...groups.flatMap((id) => Object.values(toneRules[id]).map(({ slug }) => slug)),
       ].map((slug) => `audio/tones/${slug}.mp3`)
     case '/lessons': {

@@ -13,7 +13,7 @@ const classes: ConsonantClass[] = ['middle', 'high', 'low']
 
 type Props = { play: (src: string) => void; playing: string | null }
 
-/** Every consonant sound with า in all five tones, always in the same order. Letters that sound the same share a row. */
+/** Every consonant sound with า in the tones its group can make, always in the same order. Letters that sound the same share a row. */
 export const ToneLetters = ({ play, playing }: Props) => {
   const { t } = useLanguage()
   const [selected, setSelected] = useState<ConsonantClass>('middle')
@@ -62,14 +62,22 @@ export const ToneLetters = ({ play, playing }: Props) => {
                 <span className="text-xs text-quiet sm:text-sm">{sound}aa</span>
               </th>
               {tones.map(({ tone }) => {
-                const { thai, borrowed } = spellTone(letter, selected, tone)
+                const thai = spellTone(letter, selected, tone)
+                if (!thai) {
+                  return (
+                    <td key={tone} className="text-2xl text-quiet">
+                      <span aria-hidden="true">–</span>
+                      <span className="sr-only">{t('noTone')}</span>
+                    </td>
+                  )
+                }
                 const src = `audio/tones/${sound}aa-${tone}.mp3#letters`
                 return (
                   <td key={tone} className="h-px p-0">
                     <button
                       type="button"
                       onClick={() => play(src)}
-                      className={`tile group relative flex size-full scroll-mt-36 flex-col items-center justify-center overflow-hidden pt-1 pb-4 ${playing === src ? `animate-pop ${toneColors[tone]}` : borrowed ? 'bg-white ring-2 ring-rule ring-inset' : 'bg-rule/50'}`}
+                      className={`tile group relative flex size-full scroll-mt-36 flex-col items-center justify-center overflow-hidden pt-1 pb-4 ${playing === src ? `animate-pop ${toneColors[tone]}` : 'bg-rule/50'}`}
                     >
                       <span className="sr-only">{t('play')} </span>
                       <span lang="th" className="font-thai text-2xl leading-[1.8] font-bold sm:text-3xl sm:leading-[1.8]">
