@@ -1,0 +1,966 @@
+{
+  "date": "2026-11-08",
+  "title": {
+    "en": "Everyday verbs and counting things",
+    "my": "နေ့စဉ်သုံး ကြိယာများ နဲ့ ပစ္စည်းရေတွက်နည်း"
+  },
+  "summary": {
+    "en": "Common action words, words for rooms, food, clothes and travel, and how to count each kind of thing in Thai.",
+    "my": "အသုံးများတဲ့ ကြိယာတွေ၊ အခန်း၊ အစားအသောက်၊ အဝတ်အစား၊ ခရီးသွား စကားလုံးတွေ နဲ့ ပစ္စည်းအမျိုးအစားအလိုက် ရေတွက်နည်းကို သင်ခဲ့ပါတယ်။"
+  },
+  "groups": [
+    {
+      "title": {
+        "en": "Home, field and animals",
+        "my": "အိမ်၊ လယ်ကွင်း နဲ့ တိရစ္ဆာန်"
+      },
+      "words": [
+        {
+          "thai": "บทที่",
+          "reading": "bòt thîi",
+          "en": "lesson number ...",
+          "my": "သင်ခန်းစာ နံပါတ် ...",
+          "sure": true,
+          "note": {
+            "en": "Put the number after it: บทที่สอง = lesson two.",
+            "my": "နောက်မှာ ဂဏန်းထည့်ပါ။ บทที่สอง = သင်ခန်းစာ နှစ်။"
+          }
+        },
+        {
+          "thai": "ตา",
+          "reading": "taa",
+          "en": "eye; grandfather",
+          "my": "မျက်လုံး၊ အဖိုး",
+          "audio": "audio/lessons/f03eb06044b8.mp3",
+          "sure": true,
+          "note": {
+            "en": "One word, two meanings. As family, it is your mother's father.",
+            "my": "စကားလုံးတစ်လုံးတည်းမှာ အဓိပ္ပာယ်နှစ်မျိုး ရှိပါတယ်။ မိသားစုထဲမှာဆိုရင် အမေ့ဘက်က အဖိုးပါ။"
+          }
+        },
+        {
+          "thai": "อา",
+          "reading": "aa",
+          "en": "uncle or aunt (father's younger brother or sister)",
+          "my": "ဦးလေး၊ အဒေါ် (အဖေ့ရဲ့ ညီ၊ ညီမ)",
+          "sure": true
+        },
+        {
+          "thai": "นา",
+          "reading": "naa",
+          "en": "rice field",
+          "my": "လယ်ကွင်း",
+          "audio": "audio/lessons/0ee11323b035.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ปู",
+          "reading": "puu",
+          "en": "crab",
+          "my": "ဂဏန်း",
+          "audio": "audio/lessons/259418f84302.mp3",
+          "sure": true
+        },
+        {
+          "thai": "บ้าน",
+          "reading": "bâan",
+          "en": "house, home",
+          "my": "အိမ်",
+          "audio": "audio/lessons/e36aa7216630.mp3",
+          "sure": true,
+          "note": {
+            "en": "The owner comes after: บ้านแม่ = mum's house.",
+            "my": "ပိုင်ရှင်ကို နောက်မှာ ထားပါတယ်။ บ้านแม่ = အမေ့အိမ်။"
+          }
+        },
+        {
+          "thai": "เพื่อน",
+          "reading": "phɨ̂aan",
+          "en": "friend",
+          "my": "သူငယ်ချင်း",
+          "audio": "audio/lessons/50f037b5d9d1.mp3",
+          "sure": true,
+          "note": {
+            "en": "This friend = เพื่อนคนนี้. Use คน between the two words.",
+            "my": "ဒီသူငယ်ချင်း = เพื่อนคนนี้။ ကြားထဲမှာ คน ထည့်ပါ။"
+          }
+        },
+        {
+          "thai": "ของ",
+          "reading": "khɔ̌ɔng",
+          "en": "of, belonging to",
+          "my": "ရဲ့",
+          "audio": "audio/lessons/e6346d1ff013.mp3",
+          "sure": true,
+          "note": {
+            "en": "The order is the reverse of Burmese: thing + ของ + owner. In speech ของ is often dropped.",
+            "my": "မြန်မာလိုနဲ့ ပြောင်းပြန်ပါ။ ပစ္စည်း + ของ + ပိုင်ရှင်။ အပြောမှာ ของ ကို ဖြုတ်ပြောတာ များပါတယ်။"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Moving and resting",
+        "my": "သွားလာလှုပ်ရှား နားနေ"
+      },
+      "words": [
+        {
+          "thai": "ไป",
+          "reading": "pay",
+          "en": "to go",
+          "my": "သွားတယ်",
+          "audio": "audio/lessons/ed56a62b357b.mp3",
+          "sure": true
+        },
+        {
+          "thai": "มา",
+          "reading": "maa",
+          "en": "to come",
+          "my": "လာတယ်",
+          "audio": "audio/lessons/648cd43a0584.mp3",
+          "sure": true
+        },
+        {
+          "thai": "เดิน",
+          "reading": "dəən",
+          "en": "to walk",
+          "my": "လမ်းလျှောက်တယ်",
+          "audio": "audio/lessons/abc3015b17ae.mp3",
+          "sure": true,
+          "note": {
+            "en": "เดินไป = walk there, เดินมา = walk here.",
+            "my": "เดินไป = လမ်းလျှောက်သွားတယ်၊ เดินมา = လမ်းလျှောက်လာတယ်။"
+          }
+        },
+        {
+          "thai": "วิ่ง",
+          "reading": "wîng",
+          "en": "to run",
+          "my": "ပြေးတယ်",
+          "audio": "audio/lessons/f682068564a3.mp3",
+          "sure": true
+        },
+        {
+          "thai": "นั่ง",
+          "reading": "nâng",
+          "en": "to sit",
+          "my": "ထိုင်တယ်",
+          "audio": "audio/lessons/271e2119d5c7.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ลุก",
+          "reading": "lúk",
+          "en": "to get up, to stand up",
+          "my": "ထတယ်",
+          "audio": "audio/lessons/8d0a5b80eec2.mp3",
+          "sure": true
+        },
+        {
+          "thai": "อยู่",
+          "reading": "yùu",
+          "en": "to be somewhere, to live, to stay",
+          "my": "နေတယ်၊ ရှိတယ်",
+          "audio": "audio/lessons/906ad03eb0ea.mp3",
+          "sure": true
+        },
+        {
+          "thai": "นอน",
+          "reading": "nɔɔn",
+          "en": "to sleep, to lie down",
+          "my": "အိပ်တယ်",
+          "audio": "audio/lessons/f61e39bed07f.mp3",
+          "sure": true
+        },
+        {
+          "thai": "อาบน้ำ",
+          "reading": "àap náam",
+          "en": "to take a shower or bath",
+          "my": "ရေချိုးတယ်",
+          "audio": "audio/lessons/bf03edf3c5f3.mp3",
+          "sure": true
+        },
+        {
+          "thai": "เล่น",
+          "reading": "lên",
+          "en": "to play",
+          "my": "ကစားတယ်၊ ဆော့တယ်",
+          "audio": "audio/lessons/7e361eaab932.mp3",
+          "sure": true,
+          "note": {
+            "en": "Also for apps: เล่น TikTok = to use TikTok.",
+            "my": "အက်ပ်သုံးတာကိုလည်း ပြောပါတယ်။ เล่น TikTok = TikTok ကြည့်တယ်။"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Eating, buying and doing",
+        "my": "စားသောက် ဝယ်ယူ လုပ်ကိုင်"
+      },
+      "words": [
+        {
+          "thai": "กิน",
+          "reading": "kin",
+          "en": "to eat",
+          "my": "စားတယ်",
+          "audio": "audio/lessons/f75afbf51fc1.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ดื่ม",
+          "reading": "dɨ̀ɨm",
+          "en": "to drink",
+          "my": "သောက်တယ်",
+          "audio": "audio/lessons/b8d93fc1afd9.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ซื้อ",
+          "reading": "sɨ́ɨ",
+          "en": "to buy",
+          "my": "ဝယ်တယ်",
+          "audio": "audio/lessons/bd821deefa34.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ขาย",
+          "reading": "khǎay",
+          "en": "to sell",
+          "my": "ရောင်းတယ်",
+          "audio": "audio/lessons/1e878b5c4074.mp3",
+          "sure": true
+        },
+        {
+          "thai": "เอา",
+          "reading": "aw",
+          "en": "to take, to want",
+          "my": "ယူတယ်",
+          "audio": "audio/lessons/bd47c8ff3ddf.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ได้",
+          "reading": "dây",
+          "en": "to get; can",
+          "my": "ရတယ်",
+          "audio": "audio/lessons/d45e7f861da0.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ให้",
+          "reading": "hây",
+          "en": "to give; to have someone do something",
+          "my": "ပေးတယ်၊ ခိုင်းတယ်",
+          "audio": "audio/lessons/8a50fc91dbaf.mp3",
+          "sure": true
+        },
+        {
+          "thai": "มี",
+          "reading": "mii",
+          "en": "to have, there is",
+          "my": "ရှိတယ်",
+          "sure": true
+        },
+        {
+          "thai": "ทำ",
+          "reading": "tham",
+          "en": "to do, to make",
+          "my": "လုပ်တယ်",
+          "audio": "audio/lessons/012a49a1ab33.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ทำไม่เป็น",
+          "reading": "tham mây pen",
+          "en": "to not know how to do it",
+          "my": "မလုပ်တတ်ဘူး",
+          "audio": "audio/lessons/22076098a356.mp3",
+          "sure": true,
+          "note": {
+            "en": "ทำเป็น = to know how to do it.",
+            "my": "ทำเป็น = လုပ်တတ်တယ်။"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Seeing, speaking and feeling",
+        "my": "ကြည့်၊ ပြော နဲ့ ခံစားချက်"
+      },
+      "words": [
+        {
+          "thai": "เป็น",
+          "reading": "pen",
+          "en": "to be; to know how to",
+          "my": "ဖြစ်တယ်၊ တတ်တယ်",
+          "audio": "audio/lessons/f15d6f0da2ab.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ดู",
+          "reading": "duu",
+          "en": "to look, to watch",
+          "my": "ကြည့်တယ်",
+          "audio": "audio/lessons/27ef78088a1e.mp3",
+          "sure": true
+        },
+        {
+          "thai": "เห็น",
+          "reading": "hěn",
+          "en": "to see",
+          "my": "မြင်တယ်",
+          "audio": "audio/lessons/8b5d1d432e8e.mp3",
+          "sure": true,
+          "note": {
+            "en": "ดู is looking on purpose. เห็น is what your eyes catch.",
+            "my": "ดู က တမင်ကြည့်တာပါ။ เห็น က မျက်စိထဲ မြင်လိုက်တာပါ။"
+          }
+        },
+        {
+          "thai": "ฟัง",
+          "reading": "fang",
+          "en": "to listen",
+          "my": "နားထောင်တယ်",
+          "audio": "audio/lessons/12f4c0dac521.mp3",
+          "sure": true
+        },
+        {
+          "thai": "พูด",
+          "reading": "phûut",
+          "en": "to speak",
+          "my": "ပြောတယ်",
+          "audio": "audio/lessons/5bc9b7819e8b.mp3",
+          "sure": true
+        },
+        {
+          "thai": "รัก",
+          "reading": "rák",
+          "en": "to love",
+          "my": "ချစ်တယ်",
+          "audio": "audio/lessons/f21ddef41523.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ชอบ",
+          "reading": "chɔ̂ɔp",
+          "en": "to like",
+          "my": "ကြိုက်တယ်",
+          "audio": "audio/lessons/109eb055b433.mp3",
+          "sure": true,
+          "note": {
+            "en": "Close your lips at the end for the p sound.",
+            "my": "အဆုံးမှာ p သံအတွက် ပါးစပ်ပိတ်ပါ။"
+          }
+        },
+        {
+          "thai": "เกลียด",
+          "reading": "klìaat",
+          "en": "to hate",
+          "my": "မုန်းတယ်",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Rooms",
+        "my": "အခန်းများ"
+      },
+      "words": [
+        {
+          "thai": "ห้อง",
+          "reading": "hɔ̂ɔng",
+          "en": "room",
+          "my": "အခန်း",
+          "audio": "audio/lessons/90e8bbb9326a.mp3",
+          "sure": true,
+          "note": {
+            "en": "It is also its own counting word: สองห้อง = two rooms.",
+            "my": "အခန်းရေတွက်ရင်လည်း ဒီစကားလုံးကိုပဲ သုံးပါတယ်။ สองห้อง = နှစ်ခန်း။"
+          }
+        },
+        {
+          "thai": "ห้องนอน",
+          "reading": "hɔ̂ɔng nɔɔn",
+          "en": "bedroom",
+          "my": "အိပ်ခန်း",
+          "audio": "audio/lessons/93ed94458bda.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ห้องอาบน้ำ",
+          "reading": "hɔ̂ɔng àap náam",
+          "en": "shower room",
+          "my": "ရေချိုးခန်း",
+          "audio": "audio/lessons/a3daf096b82d.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ห้องพระ",
+          "reading": "hɔ̂ɔng phrá",
+          "en": "prayer room",
+          "my": "ဘုရားခန်း",
+          "audio": "audio/lessons/93cdab73559f.mp3",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Days, nights and months",
+        "my": "နေ့၊ ည နဲ့ လ"
+      },
+      "words": [
+        {
+          "thai": "วัน",
+          "reading": "wan",
+          "en": "day",
+          "my": "ရက်၊ နေ့",
+          "audio": "audio/lessons/3a8f33ed5a3b.mp3",
+          "sure": true,
+          "note": {
+            "en": "Count straight away: สองวัน = two days. คืน, เดือน and ปี work the same way.",
+            "my": "ဂဏန်းနောက်မှာ တန်းထည့်ပါ။ สองวัน = နှစ်ရက်။ คืน၊ เดือน၊ ปี လည်း ဒီအတိုင်းပါပဲ။"
+          }
+        },
+        {
+          "thai": "คืน",
+          "reading": "khɨɨn",
+          "en": "night",
+          "my": "ည",
+          "audio": "audio/lessons/48bce98fed25.mp3",
+          "sure": true
+        },
+        {
+          "thai": "อาทิตย์",
+          "reading": "aa thít",
+          "en": "week",
+          "my": "အပတ်",
+          "audio": "audio/lessons/73a1484b7301.mp3",
+          "sure": true
+        },
+        {
+          "thai": "เดือน",
+          "reading": "dɨaan",
+          "en": "month",
+          "my": "လ",
+          "audio": "audio/lessons/7a3dfb29575d.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ปี",
+          "reading": "pii",
+          "en": "year",
+          "my": "နှစ်",
+          "audio": "audio/lessons/1545840360a6.mp3",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "This, that and questions",
+        "my": "ဒီ၊ ဟို နဲ့ မေးခွန်းများ"
+      },
+      "words": [
+        {
+          "thai": "นี้",
+          "reading": "níi",
+          "en": "this",
+          "my": "ဒီ",
+          "audio": "audio/lessons/a92b237a0efc.mp3",
+          "sure": true,
+          "note": {
+            "en": "It comes after the word: ห้องนี้ = this room.",
+            "my": "စကားလုံးနောက်မှာ ထားရပါတယ်။ ห้องนี้ = ဒီအခန်း။"
+          }
+        },
+        {
+          "thai": "นั้น",
+          "reading": "nán",
+          "en": "that",
+          "my": "ဟို",
+          "audio": "audio/lessons/c27cdeb79c83.mp3",
+          "sure": true,
+          "note": {
+            "en": "ห้องนั้น = that room, วันนั้น = that day.",
+            "my": "ห้องนั้น = ဟိုအခန်း၊ วันนั้น = ဟိုနေ့။"
+          }
+        },
+        {
+          "thai": "อันนี้",
+          "reading": "an níi",
+          "en": "this one",
+          "my": "ဒါလေး၊ ဒီတစ်ခု",
+          "audio": "audio/lessons/c1d4a4751171.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ใคร",
+          "reading": "khray",
+          "en": "who?",
+          "my": "ဘယ်သူလဲ",
+          "audio": "audio/lessons/7763561eb358.mp3",
+          "sure": true,
+          "note": {
+            "en": "คนนี้เป็นใคร = Who is this person?",
+            "my": "คนนี้เป็นใคร = ဒီလူ ဘယ်သူလဲ။"
+          }
+        },
+        {
+          "thai": "คนไทย",
+          "reading": "khon thay",
+          "en": "Thai person",
+          "my": "ထိုင်းလူမျိုး",
+          "audio": "audio/lessons/62156cf4c06a.mp3",
+          "sure": true
+        },
+        {
+          "thai": "เท่าไหร่",
+          "reading": "thâw rày",
+          "en": "how much?",
+          "my": "ဘယ်လောက်လဲ",
+          "audio": "audio/lessons/e8c762951b22.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ละ",
+          "reading": "lá",
+          "en": "per, each",
+          "my": "တစ် ... ကို",
+          "audio": "audio/lessons/1c3d9c33cd75.mp3",
+          "sure": true,
+          "note": {
+            "en": "วันละเท่าไหร่ = how much per day? คืนละเท่าไหร่ = how much per night?",
+            "my": "วันละเท่าไหร่ = တစ်ရက်ကို ဘယ်လောက်လဲ။ คืนละเท่าไหร่ = တစ်ညကို ဘယ်လောက်လဲ။"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Food and animals",
+        "my": "အစားအသောက် နဲ့ တိရစ္ဆာန်"
+      },
+      "words": [
+        {
+          "thai": "ข้าว",
+          "reading": "khâaw",
+          "en": "rice",
+          "my": "ထမင်း",
+          "audio": "audio/lessons/0d256b54d909.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ก๋วยเตี๋ยว",
+          "reading": "kǔaay tǐaaw",
+          "en": "noodle soup, noodles",
+          "my": "ခေါက်ဆွဲ",
+          "sure": true
+        },
+        {
+          "thai": "น้ำ",
+          "reading": "náam",
+          "en": "water",
+          "my": "ရေ",
+          "audio": "audio/lessons/9ebf4d22ac0f.mp3",
+          "sure": true
+        },
+        {
+          "thai": "หมู",
+          "reading": "mǔu",
+          "en": "pig, pork",
+          "my": "ဝက်",
+          "audio": "audio/lessons/69f470e8af93.mp3",
+          "sure": true
+        },
+        {
+          "thai": "เป็ด",
+          "reading": "pèt",
+          "en": "duck",
+          "my": "ဘဲ",
+          "audio": "audio/lessons/cdd1811a2ed6.mp3",
+          "sure": true
+        },
+        {
+          "thai": "หมา",
+          "reading": "mǎa",
+          "en": "dog",
+          "my": "ခွေး",
+          "audio": "audio/lessons/03be241a20d2.mp3",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Clothes, money and things",
+        "my": "အဝတ်အစား၊ ပိုက်ဆံ နဲ့ ပစ္စည်း"
+      },
+      "words": [
+        {
+          "thai": "เสื้อ",
+          "reading": "sɨ̂aa",
+          "en": "shirt, top",
+          "my": "အင်္ကျီ",
+          "audio": "audio/lessons/5352118bf3ce.mp3",
+          "sure": true
+        },
+        {
+          "thai": "กางเกง",
+          "reading": "kaang keeng",
+          "en": "trousers",
+          "my": "ဘောင်းဘီ",
+          "audio": "audio/lessons/01b411118f8e.mp3",
+          "sure": true
+        },
+        {
+          "thai": "เงิน",
+          "reading": "ngəən",
+          "en": "money",
+          "my": "ပိုက်ဆံ၊ ငွေ",
+          "audio": "audio/lessons/27c7e48b235a.mp3",
+          "sure": true
+        },
+        {
+          "thai": "บาท",
+          "reading": "bàat",
+          "en": "baht (Thai money)",
+          "my": "ဘတ်",
+          "audio": "audio/lessons/36346b7102b4.mp3",
+          "sure": true
+        },
+        {
+          "thai": "สิ่งของ",
+          "reading": "sìng khɔ̌ɔng",
+          "en": "things, objects",
+          "my": "ပစ္စည်း၊ အရာဝတ္ထု",
+          "audio": "audio/lessons/0aeaa1eba1aa.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ต่างๆ",
+          "reading": "tàang tàang",
+          "en": "various, all kinds of",
+          "my": "အမျိုးမျိုး",
+          "audio": "audio/lessons/53dc97dcbf14.mp3",
+          "sure": true,
+          "note": {
+            "en": "ๆ means say the word twice.",
+            "my": "ๆ ပါရင် စကားလုံးကို နှစ်ခါပြောရပါတယ်။"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Getting around",
+        "my": "ခရီးသွားလာရေး"
+      },
+      "words": [
+        {
+          "thai": "รถ",
+          "reading": "rót",
+          "en": "car, vehicle",
+          "my": "ကား",
+          "audio": "audio/lessons/369419a7975a.mp3",
+          "sure": true
+        },
+        {
+          "thai": "นั่งรถ",
+          "reading": "nâng rót",
+          "en": "to ride in a car or bus",
+          "my": "ကားစီးတယ်",
+          "audio": "audio/lessons/b71269cfb246.mp3",
+          "sure": true,
+          "note": {
+            "en": "Word for word: sit, car. นั่งรถไป = to go by car.",
+            "my": "တစ်လုံးချင်းဆိုရင် ထိုင်၊ ကား ပါ။ นั่งรถไป = ကားစီးသွားတယ်။"
+          }
+        },
+        {
+          "thai": "รถไฟ",
+          "reading": "rót fay",
+          "en": "train",
+          "my": "ရထား",
+          "audio": "audio/lessons/12d54a889f93.mp3",
+          "sure": true,
+          "note": {
+            "en": "รถ (car) + ไฟ (fire).",
+            "my": "รถ (ကား) + ไฟ (မီး) ပေါင်းထားတာပါ။"
+          }
+        },
+        {
+          "thai": "เครื่องบิน",
+          "reading": "khrɨ̂aang bin",
+          "en": "aeroplane",
+          "my": "လေယာဉ်",
+          "audio": "audio/lessons/8d10b4510d49.mp3",
+          "sure": true,
+          "note": {
+            "en": "เครื่อง (machine) + บิน (to fly).",
+            "my": "เครื่อง (စက်) + บิน (ပျံတယ်) ပေါင်းထားတာပါ။"
+          }
+        },
+        {
+          "thai": "ตั๋ว",
+          "reading": "tǔaa",
+          "en": "ticket",
+          "my": "လက်မှတ်",
+          "audio": "audio/lessons/885ff4ab31ea.mp3",
+          "sure": true,
+          "note": {
+            "en": "Add the transport after it: ตั๋วรถไฟ = train ticket, ตั๋วเครื่องบิน = plane ticket.",
+            "my": "နောက်မှာ စီးမယ့်ယာဉ် ထည့်ပါ။ ตั๋วรถไฟ = ရထားလက်မှတ်၊ ตั๋วเครื่องบิน = လေယာဉ်လက်မှတ်။"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Counting words",
+        "my": "မျိုးပြစကားလုံးများ"
+      },
+      "words": [
+        {
+          "thai": "ลักษณนาม",
+          "reading": "lák sà nà naam",
+          "en": "counting word, classifier",
+          "my": "မျိုးပြနာမ်",
+          "sure": true,
+          "note": {
+            "en": "The order is thing + number + counting word. People use คน, plates จาน, bottles ขวด.",
+            "my": "ပစ္စည်း + ဂဏန်း + မျိုးပြ လို့ စီပါတယ်။ လူကို คน၊ ပန်းကန်ပြားကို จาน၊ ပုလင်းကို ขวด သုံးပါတယ်။"
+          }
+        },
+        {
+          "thai": "ตัว",
+          "reading": "tuaa",
+          "en": "counting word for animals and clothes",
+          "my": "ကောင်၊ ထည်",
+          "audio": "audio/lessons/9eb70cd0fc6f.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ชาม",
+          "reading": "chaam",
+          "en": "bowl; counting word for bowls",
+          "my": "ပန်းကန်လုံး၊ ပွဲ",
+          "audio": "audio/lessons/1bbc1c22f1f1.mp3",
+          "sure": true
+        },
+        {
+          "thai": "แก้ว",
+          "reading": "kɛ̂ɛw",
+          "en": "glass; counting word for drinks",
+          "my": "ဖန်ခွက်၊ ခွက်",
+          "audio": "audio/lessons/9b621855aef8.mp3",
+          "sure": true,
+          "note": {
+            "en": "ขอกาแฟหนึ่งแก้ว = One coffee, please.",
+            "my": "ขอกาแฟหนึ่งแก้ว = ကော်ဖီ တစ်ခွက် ပေးပါ။"
+          }
+        },
+        {
+          "thai": "ใบ",
+          "reading": "bay",
+          "en": "counting word for tickets and sheets",
+          "my": "စောင်၊ ရွက်",
+          "sure": true
+        },
+        {
+          "thai": "อัน",
+          "reading": "an",
+          "en": "counting word for small things",
+          "my": "ခု",
+          "audio": "audio/lessons/497940c1437d.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ที่",
+          "reading": "thîi",
+          "en": "serving, portion (when ordering)",
+          "my": "ပွဲ (မှာတဲ့အခါ)",
+          "audio": "audio/lessons/2bcfc8ec12f0.mp3",
+          "sure": true,
+          "note": {
+            "en": "หนึ่งที่ = one serving, สองที่ = two servings.",
+            "my": "หนึ่งที่ = တစ်ပွဲ၊ สองที่ = နှစ်ပွဲ။"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Counting in practice",
+        "my": "ရေတွက်ကြည့်ရအောင်"
+      },
+      "words": [
+        {
+          "thai": "ห้องนอนสองห้อง",
+          "reading": "hɔ̂ɔng nɔɔn sɔ̌ɔng hɔ̂ɔng",
+          "en": "two bedrooms",
+          "my": "အိပ်ခန်း နှစ်ခန်း",
+          "audio": "audio/lessons/309ad4e00588.mp3",
+          "sure": true
+        },
+        {
+          "thai": "วันหยุดห้าวัน",
+          "reading": "wan yùt hâa wan",
+          "en": "five days off",
+          "my": "အားလပ်ရက် ၅ ရက်",
+          "audio": "audio/lessons/6baa77c6129c.mp3",
+          "sure": true
+        },
+        {
+          "thai": "คนห้าคน",
+          "reading": "khon hâa khon",
+          "en": "five people",
+          "my": "လူ ၅ ယောက်",
+          "audio": "audio/lessons/5d3bf46d598d.mp3",
+          "sure": true,
+          "note": {
+            "en": "Just ห้าคน is fine too.",
+            "my": "ห้าคน လို့ပဲ ပြောလည်း ရပါတယ်။"
+          }
+        },
+        {
+          "thai": "เสื้อสามตัว",
+          "reading": "sɨ̂aa sǎam tuaa",
+          "en": "three shirts",
+          "my": "အင်္ကျီ သုံးထည်",
+          "audio": "audio/lessons/b83b86fc334e.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ปลาห้าตัว",
+          "reading": "plaa hâa tuaa",
+          "en": "five fish",
+          "my": "ငါး ငါးကောင်",
+          "audio": "audio/lessons/27900baec0d4.mp3",
+          "sure": true
+        },
+        {
+          "thai": "เงินสิบบาท",
+          "reading": "ngəən sìp bàat",
+          "en": "ten baht",
+          "my": "ငွေ ၁၀ ဘတ်",
+          "audio": "audio/lessons/1cffcbd8f229.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ข้าวสองจาน",
+          "reading": "khâaw sɔ̌ɔng jaan",
+          "en": "two plates of rice",
+          "my": "ထမင်း နှစ်ပွဲ",
+          "audio": "audio/lessons/1568cceaf760.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ก๋วยเตี๋ยวสามชาม",
+          "reading": "kǔaay tǐaaw sǎam chaam",
+          "en": "three bowls of noodles",
+          "my": "ခေါက်ဆွဲ သုံးပွဲ",
+          "sure": true
+        },
+        {
+          "thai": "หมาหนึ่งตัว",
+          "reading": "mǎa nɨ̀ng tuaa",
+          "en": "one dog",
+          "my": "ခွေး တစ်ကောင်",
+          "audio": "audio/lessons/deb8c8b26c8b.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ตั๋วรถสองใบ",
+          "reading": "tǔaa rót sɔ̌ɔng bay",
+          "en": "two bus tickets",
+          "my": "ကားလက်မှတ် နှစ်စောင်",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Talking about meals",
+        "my": "အစားအသောက်အကြောင်း ပြောမယ်"
+      },
+      "words": [
+        {
+          "thai": "กินข้าวหรือยัง",
+          "reading": "kin khâaw rɨ̌ɨ yang",
+          "en": "Have you eaten yet?",
+          "my": "ထမင်းစားပြီးပြီလား",
+          "audio": "audio/lessons/057458988ab8.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ยังไม่ได้กิน",
+          "reading": "yang mây dây kin",
+          "en": "I have not eaten yet",
+          "my": "မစားရသေးဘူး",
+          "audio": "audio/lessons/e090f195f75a.mp3",
+          "sure": true
+        },
+        {
+          "thai": "วันนี้จะกินอะไร",
+          "reading": "wan níi jà kin à ray",
+          "en": "What will you eat today?",
+          "my": "ဒီနေ့ ဘာစားမလဲ",
+          "sure": true,
+          "note": {
+            "en": "จะ goes before a verb and means will.",
+            "my": "จะ ကို ကြိယာရှေ့မှာ ထားပြီး မယ် လို့ အဓိပ္ပာယ်ရပါတယ်။"
+          }
+        },
+        {
+          "thai": "ซื้อกิน",
+          "reading": "sɨ́ɨ kin",
+          "en": "to buy food (not cook)",
+          "my": "ဝယ်စားတယ်",
+          "audio": "audio/lessons/41417915c113.mp3",
+          "sure": true
+        },
+        {
+          "thai": "อาหารไทย",
+          "reading": "aa hǎan thay",
+          "en": "Thai food",
+          "my": "ထိုင်းအစားအစာ",
+          "audio": "audio/lessons/54d669f0cf2a.mp3",
+          "sure": true
+        },
+        {
+          "thai": "อาหารพม่า",
+          "reading": "aa hǎan phá mâa",
+          "en": "Burmese food",
+          "my": "ဗမာအစားအစာ",
+          "sure": true
+        },
+        {
+          "thai": "แพง",
+          "reading": "phɛɛng",
+          "en": "expensive",
+          "my": "ဈေးကြီးတယ်",
+          "audio": "audio/lessons/0f8da0e4d226.mp3",
+          "sure": true
+        },
+        {
+          "thai": "รอสักครู่",
+          "reading": "rɔɔ sàk khrûu",
+          "en": "Please wait a moment",
+          "my": "ခဏလေး စောင့်ပါ",
+          "audio": "audio/lessons/3f461a7e8851.mp3",
+          "sure": true,
+          "note": {
+            "en": "A polite phrase. Add ครับ or ค่ะ at the end.",
+            "my": "ယဉ်ယဉ်ကျေးကျေး ပြောတဲ့ စကားပါ။ အဆုံးမှာ ครับ ဒါမှမဟုတ် ค่ะ ထည့်ပါ။"
+          }
+        }
+      ]
+    }
+  ]
+}

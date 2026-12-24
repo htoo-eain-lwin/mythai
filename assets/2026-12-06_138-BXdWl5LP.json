@@ -1,0 +1,818 @@
+{
+  "date": "2026-12-06",
+  "title": {
+    "en": "Daily routine, housework and asking how",
+    "my": "နေ့စဉ်လုပ်တာတွေ၊ အိမ်အလုပ် နဲ့ ဘယ်လိုလဲ မေးနည်း"
+  },
+  "summary": {
+    "en": "Words for your day from morning to night, jobs around the house, how to ask \"how\", and how to talk about yesterday and last week.",
+    "my": "မနက်ကနေ ညအထိ လုပ်တာတွေ၊ အိမ်အလုပ်တွေ၊ ဘယ်လိုလဲ မေးနည်း နဲ့ မနေ့က၊ ပြီးခဲ့တဲ့အပတ်က အကြောင်း ပြောနည်းကို သင်ခဲ့ပါတယ်။"
+  },
+  "groups": [
+    {
+      "title": {
+        "en": "Hands, neck and looking",
+        "my": "လက်၊ လည်ပင်း နဲ့ ကြည့်တာ"
+      },
+      "words": [
+        {
+          "thai": "ถือ",
+          "reading": "thɨ̌ɨ",
+          "en": "to hold, to carry in the hand",
+          "my": "ကိုင်တယ်",
+          "audio": "audio/lessons/48ffcc445084.mp3",
+          "sure": true
+        },
+        {
+          "thai": "โบ",
+          "reading": "boo",
+          "en": "ribbon, bow",
+          "my": "ဖဲပြား",
+          "audio": "audio/lessons/4f49ca421e89.mp3",
+          "sure": true,
+          "note": {
+            "en": "Often also spelled โบว์.",
+            "my": "โบว์ လို့လည်း ရေးကြပါတယ်။"
+          }
+        },
+        {
+          "thai": "ชู",
+          "reading": "chuu",
+          "en": "to raise, to hold up",
+          "my": "မြှောက်တယ်",
+          "sure": true
+        },
+        {
+          "thai": "คอ",
+          "reading": "khɔɔ",
+          "en": "neck",
+          "my": "လည်ပင်း",
+          "audio": "audio/lessons/09c3284aac93.mp3",
+          "sure": true,
+          "note": {
+            "en": "Mid tone. ขอ (khɔ̌ɔ) with a rising tone means to ask for.",
+            "my": "အသံတည့်တည့်ပါ။ ขอ (khɔ̌ɔ) လို့ အသံတက်ရင် တောင်းတယ် ဖြစ်သွားပါတယ်။"
+          }
+        },
+        {
+          "thai": "ชูคอ",
+          "reading": "chuu khɔɔ",
+          "en": "to stretch the neck up",
+          "my": "လည်ပင်းထောင်တယ်",
+          "audio": "audio/lessons/35e988c360c1.mp3",
+          "sure": true
+        },
+        {
+          "thai": "จะเอา",
+          "reading": "jà aw",
+          "en": "going to take, want to have",
+          "my": "ယူမလို့၊ လိုချင်တယ်",
+          "sure": true
+        },
+        {
+          "thai": "ดุ",
+          "reading": "dù",
+          "en": "to scold",
+          "my": "ဆူတယ်",
+          "audio": "audio/lessons/d47b936f77ea.mp3",
+          "sure": true,
+          "note": {
+            "en": "Short vowel, low tone. ดู (duu) with a long vowel means to look.",
+            "my": "အသံတိုပါ။ ดู (duu) လို့ အသံရှည်ရင် ကြည့်တယ် ဖြစ်သွားပါတယ်။"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "On the lotus leaf",
+        "my": "ကြာရွက်ပေါ်မှာ"
+      },
+      "words": [
+        {
+          "thai": "ใบบัว",
+          "reading": "bay buaa",
+          "en": "lotus leaf",
+          "my": "ကြာရွက်",
+          "audio": "audio/lessons/21dbacf56145.mp3",
+          "sure": true,
+          "note": {
+            "en": "ใบ (bay) = leaf. บัว (buaa) = lotus.",
+            "my": "ใบ (bay) = အရွက်။ บัว (buaa) = ကြာ။"
+          }
+        },
+        {
+          "thai": "เกาะ",
+          "reading": "kɔ̀",
+          "en": "to cling to; island",
+          "my": "ကုတ်တွယ်တယ်၊ ကျွန်း",
+          "audio": "audio/lessons/ddd86d7962c7.mp3",
+          "sure": true,
+          "note": {
+            "en": "One word, two meanings. As a noun it is an island, as in เกาะสมุย.",
+            "my": "အဓိပ္ပာယ် နှစ်မျိုးရှိပါတယ်။ နာမ်အနေနဲ့ဆို ကျွန်းပါ၊ ဥပမာ เกาะสมุย။"
+          }
+        },
+        {
+          "thai": "ตัวอะไร",
+          "reading": "tuaa à ray",
+          "en": "what animal, what creature",
+          "my": "ဘာကောင်လဲ",
+          "audio": "audio/lessons/4182810930ed.mp3",
+          "sure": true,
+          "note": {
+            "en": "ตัว (tuaa) is the counting word for animals.",
+            "my": "ตัว (tuaa) က အကောင်ရေတွက်တဲ့ စကားလုံးပါ။"
+          }
+        },
+        {
+          "thai": "มัว",
+          "reading": "muaa",
+          "en": "dim, blurry",
+          "my": "မှုန်ဝါးတယ်",
+          "audio": "audio/lessons/9625e946fcfe.mp3",
+          "sure": false,
+          "note": {
+            "en": "The meaning still needs checking. Before another verb, มัว can also mean being too busy doing that thing.",
+            "my": "အဓိပ္ပာယ်ကို ထပ်စစ်ဖို့ လိုပါသေးတယ်။ ကြိယာရှေ့မှာဆို အဲဒါကိုပဲ လုပ်နေမိတယ် လို့လည်း ဆိုလိုနိုင်ပါတယ်။"
+          }
+        },
+        {
+          "thai": "ดูแล",
+          "reading": "duu lɛɛ",
+          "en": "to look after, to take care of",
+          "my": "ကြည့်ရှုစောင့်ရှောက်တယ်၊ ဂရုစိုက်တယ်",
+          "audio": "audio/lessons/1c3508240980.mp3",
+          "sure": true,
+          "note": {
+            "en": "Swap the two parts and แลดู (lɛɛ duu) means to look over at. Example: ดูแลพ่อแม่ = to look after your parents.",
+            "my": "ရှေ့နောက်ပြောင်းရင် แลดู (lɛɛ duu) = လှမ်းကြည့်တယ် ဖြစ်ပါတယ်။ ဥပမာ ดูแลพ่อแม่ = မိဘကို ပြုစုစောင့်ရှောက်တယ်။"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "People and roles",
+        "my": "လူတွေ နဲ့ ရာထူးများ"
+      },
+      "words": [
+        {
+          "thai": "ผู้หญิง",
+          "reading": "phûu yǐng",
+          "en": "woman, girl",
+          "my": "မိန်းကလေး၊ အမျိုးသမီး",
+          "audio": "audio/lessons/9c25634e3a8d.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ผู้ชาย",
+          "reading": "phûu chaay",
+          "en": "man, boy",
+          "my": "ယောက်ျားလေး၊ အမျိုးသား",
+          "audio": "audio/lessons/acab243e1591.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ผู้ใหญ่",
+          "reading": "phûu yày",
+          "en": "adult, elder",
+          "my": "လူကြီး",
+          "audio": "audio/lessons/009e93d21b63.mp3",
+          "sure": true,
+          "note": {
+            "en": "ใหญ่ (yày) = big.",
+            "my": "ใหญ่ (yày) = ကြီးတယ်။"
+          }
+        },
+        {
+          "thai": "ผู้ใหญ่บ้าน",
+          "reading": "phûu yày bâan",
+          "en": "village head",
+          "my": "ရပ်ကွက်လူကြီး၊ သူကြီး",
+          "audio": "audio/lessons/6903c174b089.mp3",
+          "sure": true
+        },
+        {
+          "thai": "จัดการ",
+          "reading": "jàt kaan",
+          "en": "to manage, to arrange",
+          "my": "စီမံတယ်",
+          "audio": "audio/lessons/822854b1abb0.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ผู้จัดการ",
+          "reading": "phûu jàt kaan",
+          "en": "manager",
+          "my": "မန်နေဂျာ",
+          "audio": "audio/lessons/37c69554fedd.mp3",
+          "sure": true,
+          "note": {
+            "en": "ผู้ (phûu) at the front means the person who does it.",
+            "my": "ရှေ့က ผู้ (phûu) က လုပ်တဲ့သူ လို့ ဆိုလိုပါတယ်။"
+          }
+        },
+        {
+          "thai": "หัวหน้า",
+          "reading": "hǔaa nâa",
+          "en": "boss, team leader",
+          "my": "ခေါင်းဆောင်",
+          "audio": "audio/lessons/6d76c23f2f16.mp3",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Asking how",
+        "my": "ဘယ်လိုလဲ မေးနည်း"
+      },
+      "words": [
+        {
+          "thai": "ยังไง",
+          "reading": "yang ngay",
+          "en": "how",
+          "my": "ဘယ်လိုလဲ",
+          "audio": "audio/lessons/f9d4ed97e89a.mp3",
+          "sure": true,
+          "note": {
+            "en": "Goes at the end, after the verb: ไปยังไง = how do you go?",
+            "my": "ကြိယာနောက် စာကြောင်းအဆုံးမှာ ထားပါတယ်။ ไปยังไง = ဘယ်လိုသွားလဲ။"
+          }
+        },
+        {
+          "thai": "ทำยังไง",
+          "reading": "tham yang ngay",
+          "en": "what to do, how to do it",
+          "my": "ဘယ်လိုလုပ်ရလဲ",
+          "audio": "audio/lessons/a29849d07f98.mp3",
+          "sure": true
+        },
+        {
+          "thai": "เป็นยังไงบ้าง",
+          "reading": "pen yang ngay bâang",
+          "en": "how are you, how is it going",
+          "my": "ဘယ်လိုနေလဲ၊ နေကောင်းလား",
+          "audio": "audio/lessons/3fbb7334c54a.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ภาษาไทย",
+          "reading": "phaa sǎa thay",
+          "en": "Thai language",
+          "my": "ထိုင်းစကား၊ ထိုင်းစာ",
+          "audio": "audio/lessons/42e72492ebb9.mp3",
+          "sure": true
+        },
+        {
+          "thai": "อันนี้ภาษาไทยพูดยังไง",
+          "reading": "an níi phaa sǎa thay phûut yang ngay",
+          "en": "how do you say this in Thai?",
+          "my": "ဒါကို ထိုင်းလို ဘယ်လိုပြောလဲ",
+          "audio": "audio/lessons/2a17912fb5b5.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ตลาด",
+          "reading": "tà làat",
+          "en": "market",
+          "my": "ဈေး",
+          "audio": "audio/lessons/90c56fb66f37.mp3",
+          "sure": true,
+          "note": {
+            "en": "ไปตลาดยังไง = how do you get to the market?",
+            "my": "ไปตลาดยังไง = ဈေးကို ဘယ်လိုသွားလဲ။"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Yesterday, last week, tomorrow",
+        "my": "မနေ့က၊ ပြီးခဲ့တဲ့အပတ်၊ မနက်ဖြန်"
+      },
+      "words": [
+        {
+          "thai": "เมื่อวาน",
+          "reading": "mɨ̂aa waan",
+          "en": "yesterday",
+          "my": "မနေ့က",
+          "audio": "audio/lessons/1a824977009d.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ที่แล้ว",
+          "reading": "thîi lɛ́ɛw",
+          "en": "last, ago",
+          "my": "ပြီးခဲ့တဲ့",
+          "audio": "audio/lessons/0dd4451e534d.mp3",
+          "sure": true,
+          "note": {
+            "en": "Put it after the time word: เดือนที่แล้ว = last month.",
+            "my": "အချိန်ပြစကားလုံး နောက်မှာ ထားပါတယ်။ เดือนที่แล้ว = ပြီးခဲ့တဲ့လ။"
+          }
+        },
+        {
+          "thai": "สัปดาห์ที่แล้ว",
+          "reading": "sàp daa thîi lɛ́ɛw",
+          "en": "last week",
+          "my": "ပြီးခဲ့တဲ့အပတ်",
+          "audio": "audio/lessons/70c649c4d32d.mp3",
+          "sure": true,
+          "note": {
+            "en": "สัปดาห์ (sàp daa) = week.",
+            "my": "สัปดาห์ (sàp daa) = ရက်သတ္တပတ်။"
+          }
+        },
+        {
+          "thai": "ปีที่แล้ว",
+          "reading": "pii thîi lɛ́ɛw",
+          "en": "last year",
+          "my": "ပြီးခဲ့တဲ့နှစ်",
+          "audio": "audio/lessons/1b6de8f2d2ea.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ห้าชั่วโมงที่แล้ว",
+          "reading": "hâa chûaa moong thîi lɛ́ɛw",
+          "en": "five hours ago",
+          "my": "လွန်ခဲ့တဲ့ ငါးနာရီက",
+          "sure": true,
+          "note": {
+            "en": "Use ชั่วโมง for a length of time. ห้าโมง is a time on the clock.",
+            "my": "ကြာချိန်ပြောရင် ชั่วโมง သုံးပါ။ ห้าโมง ဆိုရင် နာရီအချိန် ဖြစ်သွားပါတယ်။"
+          }
+        },
+        {
+          "thai": "พรุ่งนี้",
+          "reading": "phrûng níi",
+          "en": "tomorrow",
+          "my": "မနက်ဖြန်",
+          "audio": "audio/lessons/443675820fd3.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ตอนไหน",
+          "reading": "tɔɔn nǎy",
+          "en": "when, at what time",
+          "my": "ဘယ်အချိန်လဲ",
+          "audio": "audio/lessons/f04a45979dec.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ว่าง",
+          "reading": "wâang",
+          "en": "free, not busy",
+          "my": "အားတယ်",
+          "audio": "audio/lessons/732c2516a8cb.mp3",
+          "sure": true,
+          "note": {
+            "en": "พรุ่งนี้ว่างไหม = are you free tomorrow?",
+            "my": "พรุ่งนี้ว่างไหม = မနက်ဖြန် အားလား။"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Talking about what you did",
+        "my": "ဘာလုပ်ခဲ့လဲ ပြောနည်း"
+      },
+      "words": [
+        {
+          "thai": "ทำอะไรบ้าง",
+          "reading": "tham à ray bâang",
+          "en": "what things do you do?",
+          "my": "ဘာတွေ လုပ်လဲ",
+          "audio": "audio/lessons/4bafd653336c.mp3",
+          "sure": true,
+          "note": {
+            "en": "บ้าง (bâang) shows you expect more than one answer.",
+            "my": "บ้าง (bâang) ပါရင် အဖြေ တစ်ခုမက မျှော်လင့်တာပါ။"
+          }
+        },
+        {
+          "thai": "ไปเที่ยว",
+          "reading": "pay thîaaw",
+          "en": "to go on a trip, to visit",
+          "my": "အလည်သွားတယ်",
+          "audio": "audio/lessons/d09a27e21a47.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ได้ไปที่ไหนบ้าง",
+          "reading": "dây pay thîi nǎy bâang",
+          "en": "where did you get to go?",
+          "my": "ဘယ်တွေ သွားခဲ့လဲ",
+          "audio": "audio/lessons/72d3df597407.mp3",
+          "sure": true,
+          "note": {
+            "en": "ได้ (dây) before the verb here shows it already happened.",
+            "my": "ဒီမှာ ကြိယာရှေ့က ได้ (dây) က လုပ်ခဲ့ပြီးတာကို ပြပါတယ်။"
+          }
+        },
+        {
+          "thai": "เลย",
+          "reading": "ləəy",
+          "en": "at all, really (adds force)",
+          "my": "လုံးဝ၊ လေ၊ ကွယ်",
+          "audio": "audio/lessons/f280dff6b7e6.mp3",
+          "sure": true,
+          "note": {
+            "en": "Goes at the end of the sentence.",
+            "my": "စာကြောင်းအဆုံးမှာ ထားပါတယ်။"
+          }
+        },
+        {
+          "thai": "ไม่ได้กินข้าวเลย",
+          "reading": "mây dây kin khâaw ləəy",
+          "en": "didn't eat at all",
+          "my": "ထမင်း လုံးဝ မစားခဲ့ဘူး",
+          "audio": "audio/lessons/f5a28d3e32f1.mp3",
+          "sure": true
+        },
+        {
+          "thai": "กินเหล้า",
+          "reading": "kin lâw",
+          "en": "to drink alcohol",
+          "my": "အရက်သောက်တယ်",
+          "audio": "audio/lessons/2508a332fc75.mp3",
+          "sure": true
+        },
+        {
+          "thai": "เล่นเกม",
+          "reading": "lên keem",
+          "en": "to play games",
+          "my": "ဂိမ်းဆော့တယ်",
+          "audio": "audio/lessons/7dd34ca16d98.mp3",
+          "sure": true
+        },
+        {
+          "thai": "หมดแล้ว",
+          "reading": "mòt lɛ́ɛw",
+          "en": "all gone, finished",
+          "my": "ကုန်သွားပြီ",
+          "audio": "audio/lessons/13efb164659a.mp3",
+          "sure": true,
+          "note": {
+            "en": "Add a verb in front: ขายหมดแล้ว = sold out, กินหมดแล้ว = eaten up.",
+            "my": "ရှေ့မှာ ကြိယာ ထည့်လို့ရပါတယ်။ ขายหมดแล้ว = ရောင်းကုန်ပြီ၊ กินหมดแล้ว = စားကုန်ပြီ။"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Your day",
+        "my": "တစ်နေ့တာ"
+      },
+      "words": [
+        {
+          "thai": "ล้างหน้า",
+          "reading": "láang nâa",
+          "en": "to wash your face",
+          "my": "မျက်နှာသစ်တယ်",
+          "audio": "audio/lessons/bc8f2af4d9b9.mp3",
+          "sure": true
+        },
+        {
+          "thai": "แต่งตัว",
+          "reading": "tɛ̀ng tuaa",
+          "en": "to get dressed",
+          "my": "အဝတ်အစားလဲတယ်",
+          "audio": "audio/lessons/8d9ee154b509.mp3",
+          "sure": false,
+          "note": {
+            "en": "The Thai word still needs checking.",
+            "my": "ထိုင်းစကားလုံးကို ထပ်စစ်ဖို့ လိုပါသေးတယ်။"
+          }
+        },
+        {
+          "thai": "เข้าห้องน้ำ",
+          "reading": "khâw hɔ̂ɔng náam",
+          "en": "to go to the toilet",
+          "my": "အိမ်သာဝင်တယ်",
+          "audio": "audio/lessons/84423448c700.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ขึ้นรถ",
+          "reading": "khɨ̂n rót",
+          "en": "to get on a bus, to get in a car",
+          "my": "ကားပေါ်တက်တယ်",
+          "audio": "audio/lessons/7f3ba5c0e549.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ออกกำลังกาย",
+          "reading": "ɔ̀ɔk kam lang kaay",
+          "en": "to exercise",
+          "my": "လေ့ကျင့်ခန်းလုပ်တယ်",
+          "audio": "audio/lessons/adc03b632f2d.mp3",
+          "sure": true
+        },
+        {
+          "thai": "เล่นโทรศัพท์",
+          "reading": "lên thoo rá sàp",
+          "en": "to use your phone, to be on your phone",
+          "my": "ဖုန်းသုံးတယ်",
+          "audio": "audio/lessons/d6b4378b7a5e.mp3",
+          "sure": true,
+          "note": {
+            "en": "เล่น (lên) = to play. You also say เล่น Facebook.",
+            "my": "เล่น (lên) = ကစားတယ်။ เล่น Facebook လို့လည်း ပြောပါတယ်။"
+          }
+        },
+        {
+          "thai": "อาหารเย็น",
+          "reading": "aa hǎan yen",
+          "en": "dinner",
+          "my": "ညစာ",
+          "audio": "audio/lessons/100b29340468.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ไหว้พระ",
+          "reading": "wây phrá",
+          "en": "to pray to the Buddha",
+          "my": "ဘုရားရှိခိုးတယ်",
+          "sure": true
+        },
+        {
+          "thai": "เข้านอน",
+          "reading": "khâw nɔɔn",
+          "en": "to go to bed",
+          "my": "အိပ်ရာဝင်တယ်",
+          "audio": "audio/lessons/339bad9daea0.mp3",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Work and class",
+        "my": "အလုပ် နဲ့ အတန်း"
+      },
+      "words": [
+        {
+          "thai": "ทำงาน",
+          "reading": "tham ngaan",
+          "en": "to work",
+          "my": "အလုပ်လုပ်တယ်",
+          "audio": "audio/lessons/a2a62e8b3203.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ไปทำงาน",
+          "reading": "pay tham ngaan",
+          "en": "to go to work",
+          "my": "အလုပ်သွားတယ်",
+          "audio": "audio/lessons/80d910936e82.mp3",
+          "sure": true
+        },
+        {
+          "thai": "เข้างาน",
+          "reading": "khâw ngaan",
+          "en": "to start work",
+          "my": "အလုပ်ဝင်တယ်",
+          "audio": "audio/lessons/e54f84dfe66a.mp3",
+          "sure": false,
+          "note": {
+            "en": "The Thai word still needs checking.",
+            "my": "ထိုင်းစကားလုံးကို ထပ်စစ်ဖို့ လိုပါသေးတယ်။"
+          }
+        },
+        {
+          "thai": "เลิกงาน",
+          "reading": "lə̂ək ngaan",
+          "en": "to finish work",
+          "my": "အလုပ်ဆင်းတယ်",
+          "audio": "audio/lessons/7d61f632f0e9.mp3",
+          "sure": true,
+          "note": {
+            "en": "เลิก (lə̂ək) = to finish for the day. It is the opposite of เข้า (khâw) here.",
+            "my": "เลิก (lə̂ək) = ဆင်းတယ်၊ ပြီးတယ်။ ဒီမှာ เข้า (khâw) ရဲ့ ဆန့်ကျင်ဘက်ပါ။"
+          }
+        },
+        {
+          "thai": "เข้าเรียน",
+          "reading": "khâw riian",
+          "en": "to go into class",
+          "my": "ကျောင်းတက်တယ်",
+          "sure": true
+        },
+        {
+          "thai": "เลิกเรียน",
+          "reading": "lə̂ək riian",
+          "en": "to finish class",
+          "my": "ကျောင်းဆင်းတယ်",
+          "audio": "audio/lessons/2246b1ae61d1.mp3",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Books",
+        "my": "စာအုပ်များ"
+      },
+      "words": [
+        {
+          "thai": "หนังสือ",
+          "reading": "nǎng sɨ̌ɨ",
+          "en": "book (for reading)",
+          "my": "ဖတ်စာအုပ်",
+          "audio": "audio/lessons/c400fe56af60.mp3",
+          "sure": true
+        },
+        {
+          "thai": "อ่านหนังสือ",
+          "reading": "àan nǎng sɨ̌ɨ",
+          "en": "to read, to study",
+          "my": "စာဖတ်တယ်၊ စာကျက်တယ်",
+          "audio": "audio/lessons/4be4feaef886.mp3",
+          "sure": true
+        },
+        {
+          "thai": "สมุด",
+          "reading": "sà mùt",
+          "en": "notebook",
+          "my": "ဗလာစာအုပ်",
+          "audio": "audio/lessons/cee33bb6f09e.mp3",
+          "sure": true
+        },
+        {
+          "thai": "เล่ม",
+          "reading": "lêm",
+          "en": "counting word for books",
+          "my": "စာအုပ် ရေတွက်တဲ့စကားလုံး (အုပ်)",
+          "audio": "audio/lessons/1627e89872cb.mp3",
+          "sure": true,
+          "note": {
+            "en": "หนังสือสองเล่ม = two books.",
+            "my": "หนังสือสองเล่ม = စာအုပ် နှစ်အုပ်။"
+          }
+        },
+        {
+          "thai": "ห้องสมุด",
+          "reading": "hɔ̂ɔng sà mùt",
+          "en": "library",
+          "my": "စာကြည့်တိုက်",
+          "audio": "audio/lessons/3cf2a36556fe.mp3",
+          "sure": true,
+          "note": {
+            "en": "The library uses สมุด, not หนังสือ, even though it is full of books to read.",
+            "my": "ဖတ်စာအုပ်တွေ ရှိပေမဲ့ หนังสือ မသုံးဘဲ สมุด ကို သုံးပါတယ်။"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Housework",
+        "my": "အိမ်အလုပ်"
+      },
+      "words": [
+        {
+          "thai": "ทำงานบ้าน",
+          "reading": "tham ngaan bâan",
+          "en": "to do housework",
+          "my": "အိမ်အလုပ်လုပ်တယ်",
+          "audio": "audio/lessons/99c6fc3c8095.mp3",
+          "sure": true,
+          "note": {
+            "en": "ทำการบ้าน (tham kaan bâan) is different: it means to do homework.",
+            "my": "ทำการบ้าน (tham kaan bâan) နဲ့ မတူပါဘူး။ အဲဒါက အိမ်စာလုပ်တယ် ပါ။"
+          }
+        },
+        {
+          "thai": "ทำความสะอาด",
+          "reading": "tham khwaam sà àat",
+          "en": "to clean",
+          "my": "သန့်ရှင်းရေးလုပ်တယ်",
+          "audio": "audio/lessons/bebb7339a49f.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ทำอาหาร / ทำกับข้าว",
+          "reading": "tham aa hǎan / tham kàp khâaw",
+          "en": "to cook",
+          "my": "ဟင်းချက်တယ်",
+          "audio": "audio/lessons/8d217a880721.mp3",
+          "sure": true,
+          "note": {
+            "en": "Both mean the same.",
+            "my": "အဓိပ္ပာယ် အတူတူပါပဲ။"
+          }
+        },
+        {
+          "thai": "ล้างจาน",
+          "reading": "láang jaan",
+          "en": "to wash the dishes",
+          "my": "ပန်းကန်ဆေးတယ်",
+          "audio": "audio/lessons/4f5608ba1784.mp3",
+          "sure": true
+        },
+        {
+          "thai": "กวาดบ้าน",
+          "reading": "kwàat bâan",
+          "en": "to sweep the house",
+          "my": "တံမြက်စည်းလှည်းတယ်",
+          "audio": "audio/lessons/bd4a6a3c6bd5.mp3",
+          "sure": false,
+          "note": {
+            "en": "The meaning still needs checking.",
+            "my": "အဓိပ္ပာယ်ကို ထပ်စစ်ဖို့ လိုပါသေးတယ်။"
+          }
+        },
+        {
+          "thai": "ถูบ้าน",
+          "reading": "thǔu bâan",
+          "en": "to mop the floor",
+          "my": "ကြမ်းတိုက်တယ်",
+          "audio": "audio/lessons/c1ed69178b30.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ล้างห้องน้ำ / ขัดห้องน้ำ",
+          "reading": "láang hɔ̂ɔng náam / khàt hɔ̂ɔng náam",
+          "en": "to clean the toilet / to scrub the toilet",
+          "my": "အိမ်သာဆေးတယ် / အိမ်သာတိုက်တယ်",
+          "audio": "audio/lessons/464d940e76a2.mp3",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Clothes and tidying up",
+        "my": "အဝတ် နဲ့ သိမ်းဆည်းတာ"
+      },
+      "words": [
+        {
+          "thai": "ซักผ้า",
+          "reading": "sák phâa",
+          "en": "to wash clothes",
+          "my": "အဝတ်လျှော်တယ်",
+          "audio": "audio/lessons/75a9d0cab4ff.mp3",
+          "sure": true,
+          "note": {
+            "en": "Use ซัก (sák) for clothes and ล้าง (láang) for dishes and other things.",
+            "my": "အဝတ်ဆို ซัก (sák)၊ ပန်းကန်နဲ့ တခြားပစ္စည်းဆို ล้าง (láang) သုံးပါတယ်။"
+          }
+        },
+        {
+          "thai": "ตากผ้า",
+          "reading": "tàak phâa",
+          "en": "to hang clothes out to dry",
+          "my": "အဝတ်လှန်းတယ်",
+          "audio": "audio/lessons/ff78a7a71de7.mp3",
+          "sure": false,
+          "note": {
+            "en": "The meaning still needs checking.",
+            "my": "အဓိပ္ပာယ်ကို ထပ်စစ်ဖို့ လိုပါသေးတယ်။"
+          }
+        },
+        {
+          "thai": "รีดผ้า",
+          "reading": "rîit phâa",
+          "en": "to iron clothes",
+          "my": "မီးပူတိုက်တယ်",
+          "sure": false,
+          "note": {
+            "en": "The meaning still needs checking.",
+            "my": "အဓိပ္ပာယ်ကို ထပ်စစ်ဖို့ လိုပါသေးတယ်။"
+          }
+        },
+        {
+          "thai": "เก็บ",
+          "reading": "kèp",
+          "en": "to put away, to keep",
+          "my": "သိမ်းဆည်းတယ်",
+          "audio": "audio/lessons/415327bc8144.mp3",
+          "sure": true
+        },
+        {
+          "thai": "เก็บผ้า",
+          "reading": "kèp phâa",
+          "en": "to bring in or put away clothes",
+          "my": "အဝတ်သိမ်းတယ်",
+          "audio": "audio/lessons/3ca10b6cd757.mp3",
+          "sure": true
+        },
+        {
+          "thai": "เก็บเงิน",
+          "reading": "kèp ngəən",
+          "en": "to save money",
+          "my": "ပိုက်ဆံစုတယ်",
+          "sure": false,
+          "note": {
+            "en": "The Thai word still needs checking.",
+            "my": "ထိုင်းစကားလုံးကို ထပ်စစ်ဖို့ လိုပါသေးတယ်။"
+          }
+        }
+      ]
+    }
+  ]
+}
