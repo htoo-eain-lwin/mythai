@@ -2,8 +2,8 @@
 
 @theme {
   --font-sans: 'Montserrat', 'Noto Sans Myanmar', system-ui, sans-serif;
-  /* The looped style is how Thai letters are taught. It also has the ◌ that vowel signs sit on. */
-  --font-thai: 'Noto Sans Thai Looped', 'Thonburi', sans-serif;
+  /* The looped style is how Thai letters are taught. It also has the ◌ that vowel signs sit on, but no Latin. */
+  --font-thai: 'Noto Sans Thai Looped', 'Montserrat', 'Thonburi', sans-serif;
 
   /* Below this is the narrowest phones, 320 to 374 wide. */
   --breakpoint-xs: 23.4rem;

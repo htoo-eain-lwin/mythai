@@ -31,6 +31,8 @@ npm run dev
 
 The logo and the tab icon are the author's name in Thai, ทู, with the letter shapes of the font Mitr (SIL Open Font License).
 
+`src/fonts` holds smaller cuts of two fonts, made with `pyftsubset <file> --unicodes=<codes> --layout-features='*' --no-hinting --flavor=woff2` from the files of `@fontsource/noto-sans-myanmar` (`U+1000-104F,U+200C-200D,U+25CC`) and of `@fontsource/montserrat` (latin-ext, the codes in `fonts.css`). A new accent or a letter of another language that uses the Burmese script has to be added there.
+
 ## Lessons
 
 Each recording of a class is one file in `src/data/lessons/`, named `<date>_<number>.json`. The page does not show the dates: `src/data/topics.ts` gives every word a place in a topic, such as Food or Fruits, and in one of its parts.

@@ -44,17 +44,24 @@ const runLane = async () => {
   lanes--
 }
 
-/** The browser asks for the fonts when it first draws the page. Sounds would share the connection with them and make the text late. */
-const fontsReady = async () => {
+/** The browser asks for the fonts when it first draws the page. Anything else fetched ahead would share the connection with them and make the text late. */
+export const fontsReady = async () => {
   await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve)))
   await document.fonts.ready
 }
 
+/** Few enough that a sound that is tapped before it is here still comes quickly. */
+const mostLanes = 3
+
+/** Set by people who pay for their data. Not every browser has it. */
+const isSavingData = () => (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true
+
 /** Fetches sounds ahead of time, a few at once, so that a tap plays without waiting for the network. */
 export const preload = async (sounds: string[]) => {
+  if (isSavingData()) return
   await fontsReady()
   queue.unshift(...new Set(sounds.filter((src) => !asked.has(src))))
-  for (; lanes < 8 && queue.length > 0; lanes++) void runLane()
+  for (; lanes < mostLanes && queue.length > 0; lanes++) void runLane()
 }
 
 export const preloadPage = (path: string) => preload(soundsOn(path))

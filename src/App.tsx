@@ -7,7 +7,7 @@ import { VowelsPage } from './components/VowelsPage'
 import type { Language } from './data/text'
 import { useLanguage } from './lib/language'
 import { reloadForUpdate } from './lib/reload'
-import { preloadPage } from './lib/sounds'
+import { fontsReady, preloadPage } from './lib/sounds'
 
 const PageFailed = () => {
   const { t } = useLanguage()
@@ -65,7 +65,7 @@ const App = () => {
   const { pathname } = useLocation()
 
   // If this fails, opening the page tries again. A browser that remembers the failure needs the reload above.
-  useEffect(() => void Promise.allSettled([loadWritePage(), loadLessonsPage()]), [])
+  useEffect(() => void fontsReady().then(() => Promise.allSettled([loadWritePage(), loadLessonsPage()])), [])
   useEffect(() => void preloadPage(pathname), [pathname])
 
   const page = pages.find(({ path }) => path === pathname)

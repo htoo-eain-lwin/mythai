@@ -1,0 +1,28 @@
+/*
+ * Smaller cuts of fonts from Fontsource, both under the SIL Open Font License. The README says how they are made.
+ * Burmese without the letters of the other languages that use the script: 57 KB instead of 101 KB.
+ */
+@font-face {
+  font-family: 'Noto Sans Myanmar';
+  font-display: swap;
+  font-weight: 500;
+  src: url('./burmese-500.woff2') format('woff2');
+  unicode-range: U+1000-104F, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: 'Noto Sans Myanmar';
+  font-display: swap;
+  font-weight: 800;
+  src: url('./burmese-800.woff2') format('woff2');
+  unicode-range: U+1000-104F, U+200C-200D, U+25CC;
+}
+
+/* The letters of the readings that English does not have. It has to come after Montserrat, to be used instead of its 30 KB file. */
+@font-face {
+  font-family: 'Montserrat';
+  font-display: swap;
+  font-weight: 500;
+  src: url('./tone-marks-500.woff2') format('woff2');
+  unicode-range: U+011A-011B, U+01CD-01D4, U+0254, U+0259, U+025B, U+0268;
+}

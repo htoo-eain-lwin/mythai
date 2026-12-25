@@ -12,7 +12,6 @@
   },
   "dependencies": {
     "@fontsource/montserrat": "^5.3.1",
-    "@fontsource/noto-sans-myanmar": "^5.3.1",
     "@fontsource/noto-sans-thai-looped": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
