@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, type To } from 'react-router-dom'
 import type { Card } from '../data/lessons'
 import { useLanguage } from '../lib/language'
+import { focus } from '../lib/focus'
 import { answersFor, shuffled } from '../lib/quiz'
 import { ArrowIcon, CheckIcon, CrossIcon } from './Icons'
 import { NextBar, Speaker, WordList, type Sound } from './LessonParts'
@@ -10,9 +11,6 @@ import { Reading } from './Reading'
 import { ThaiText } from './ThaiText'
 
 const answerColors = ['bg-red', 'bg-blue', 'bg-purple', 'bg-pink']
-
-/** The button that was pressed is gone, so the keyboard and a screen reader go on from here. */
-const focus = (node: HTMLElement | null) => node?.focus({ preventScroll: true })
 
 type QuestionProps = {
   card: Card
@@ -90,6 +88,7 @@ const Question = ({ card, nearby, isHeard, sound, onNext }: QuestionProps) => {
       <NextBar>
         <p role="status" className="text-center font-extrabold">
           {chosen && t(isRight ? 'verdictRight' : 'quizWrong')}
+          {chosen && !isRight && <span className="sr-only"> {card.meaning[language]}</span>}
         </p>
         {chosen && (
           <button type="button" onClick={() => onNext(isRight)} className="tile action bg-yellow">
@@ -157,17 +156,18 @@ export const Quiz = ({ cards, nearby, sound, next }: Props) => {
               {t('firstTry')} {digits(cards.length - missed.length)}/{digits(cards.length)}
             </p>
           </div>
+          {/* On a wide screen both buttons stand above the words, with the next quiz first. */}
+          <button type="button" onClick={restart} className="tile action bg-rule sm:order-1 sm:w-80">
+            {t('oneMoreTime')}
+          </button>
           {missed.length > 0 && (
-            <section>
+            <section className="sm:order-2">
               <h3 className="sub-title mt-3">{t('missedWords')}</h3>
               <WordList cards={cards.filter(({ thai }) => missed.includes(thai))} sound={sound} />
             </section>
           )}
-          <button type="button" onClick={restart} className="tile action bg-rule sm:w-80">
-            {t('oneMoreTime')}
-          </button>
           <NextBar>
-            {/* The next quiz replaces this one in the history, so it has to be scrolled to its top here. */}
+            {/* It replaces this quiz in the history, so the page it opens has to be scrolled to its top here. */}
             <Link to={next.to} replace onClick={() => window.scrollTo(0, 0)} className="tile action bg-yellow sm:w-80">
               <span>
                 {next.hint && <span className="block text-sm font-medium">{next.hint}</span>}

@@ -1,4 +1,5 @@
 import type { ConsonantClass } from './consonants'
+import type { Language } from './text'
 import type { Tone } from './tones'
 
 export type VowelGroup = 'short' | 'long' | 'extra' | 'standalone'
@@ -66,3 +67,6 @@ export const vowelAudio = ({ slug, group }: Vowel, letters: ConsonantClass) => (
 
 /** Puts a consonant into a vowel pattern: withConsonant('เ-ีย', 'ก') is 'เกีย'. */
 export const withConsonant = (pattern: string, consonant: string) => pattern.replace('-', consonant)
+
+/** How a vowel sounds, in letters the learner can read. */
+export const vowelSound = ({ sound, soundMy }: Vowel, language: Language) => (language === 'my' && soundMy) || sound

@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { classes, consonants, inClass, letterAudio, ordered, type Consonant } from '../data/consonants'
 import { classColors } from '../lib/colors'
@@ -11,17 +10,12 @@ import { PageTitle } from './PageTitle'
 export const ConsonantsPage = () => {
   const { language, t, digits } = useLanguage()
   const { play, playing, failed } = useAudio()
-  const [params] = useSearchParams()
-  const requested = classes.find((id) => id === params.get('class'))
-  const [selected, setSelected] = useState(() => (requested ? inClass(requested)[0] : ordered[0]))
-
-  // The tones page links straight to one class.
-  useEffect(() => {
-    if (requested) document.getElementById(`class-${requested}`)?.scrollIntoView()
-  }, [requested])
+  // In the address, so that coming back from the Write page shows the same letter.
+  const [params, setParams] = useSearchParams()
+  const selected = ordered.find(({ slug }) => slug === params.get('letter')) ?? ordered[0]
 
   const choose = (consonant: Consonant) => {
-    setSelected(consonant)
+    setParams({ letter: consonant.slug }, { replace: true })
     play(letterAudio(consonant))
   }
   const step = (by: number) => choose(ordered[(ordered.indexOf(selected) + by + ordered.length) % ordered.length])
@@ -38,7 +32,7 @@ export const ConsonantsPage = () => {
       <div>
         <PageTitle label="consonants" count={consonants.length} />
         {classes.map((id) => (
-          <section key={id} id={`class-${id}`} aria-labelledby={`class-${id}-name`} className="mb-10 first-of-type:mt-4">
+          <section key={id} aria-labelledby={`class-${id}-name`} className="mb-10 first-of-type:mt-4">
             <h2 id={`class-${id}-name`} className={`section-title ${classColors[id].text}`}>
               {t(id)} <span className="text-base font-medium text-quiet">
                 {digits(inClass(id).length)} {t('letterCount')}

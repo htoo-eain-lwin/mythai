@@ -41,13 +41,16 @@ type Props = {
   onDraw?: (phase: 'start' | 'move', points: Point[]) => void
 }
 
-/** The square a letter is drawn in, with the two lines it sits between. */
+/** The frame a letter is drawn in, with the two lines it sits between. As wide as the page, so on a short screen it is wider than it is high, with the letter in the middle. */
 export const LetterCanvas = ({ label, lines, children, onDraw }: Props) => {
   const draw = (phase: 'start' | 'move', event: PointerEvent<SVGSVGElement>) => {
     const box = event.currentTarget.getBoundingClientRect()
+    const scale = Math.min(box.width, box.height) / boxSize
+    const left = box.left + (box.width - boxSize * scale) / 2
+    const top = box.top + (box.height - boxSize * scale) / 2
     // Several movements can arrive as one event, which would cut the corners of a fast line.
     const all = phase === 'move' ? (event.nativeEvent.getCoalescedEvents?.() ?? []) : []
-    const points = (all.length > 0 ? all : [event.nativeEvent]).map(({ clientX, clientY }): Point => [((clientX - box.left) / box.width) * boxSize, ((clientY - box.top) / box.height) * boxSize])
+    const points = (all.length > 0 ? all : [event.nativeEvent]).map(({ clientX, clientY }): Point => [(clientX - left) / scale, (clientY - top) / scale])
     onDraw?.(phase, points)
   }
 
@@ -56,7 +59,7 @@ export const LetterCanvas = ({ label, lines, children, onDraw }: Props) => {
       viewBox={`0 0 ${boxSize} ${boxSize}`}
       role="img"
       aria-label={label}
-      className={`mx-auto block aspect-square w-full max-w-(--square) rounded-md ring-2 ring-rule ring-inset select-none [-webkit-touch-callout:none] ${onDraw ? 'cursor-crosshair touch-none' : ''}`}
+      className={`block aspect-square max-h-(--square) w-full rounded-md ring-2 ring-rule ring-inset select-none [-webkit-touch-callout:none] ${onDraw ? 'cursor-crosshair touch-none' : ''}`}
       onPointerDown={(event) => {
         // A second finger, or the side of the hand, does not draw.
         if (!onDraw || !event.isPrimary || event.button !== 0) return

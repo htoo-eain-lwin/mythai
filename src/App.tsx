@@ -70,7 +70,8 @@ const App = () => {
 
   const page = pages.find(({ path }) => path === pathname)
   const title = page ? `${t(page.label)} · My Thai` : 'My Thai'
-  useEffect(() => {
+  // Before the effects of the page, because a lesson has a title of its own.
+  useLayoutEffect(() => {
     document.title = title
   }, [title])
 
@@ -105,7 +106,7 @@ const App = () => {
                 key={path}
                 to={path}
                 className={({ isActive }) =>
-                  `flex flex-1 flex-col items-center justify-center rounded-lg text-xs font-extrabold transition-colors sm:h-12 sm:flex-auto sm:flex-row sm:rounded-b-none sm:px-2 sm:text-sm md:px-4 lg:px-6 lg:text-base ${isActive ? 'bg-white text-purple' : 'hover:bg-white/15'}`
+                  `flex flex-1 flex-col items-center justify-center rounded-lg text-xs font-extrabold transition-colors max-sm:px-0.5 sm:h-12 sm:flex-auto sm:flex-row sm:rounded-b-none sm:px-2 sm:text-sm md:px-4 lg:px-6 lg:text-base ${isActive ? 'bg-white text-purple' : 'hover:bg-white/15'}`
                 }
               >
                 <span aria-hidden="true" className="grid h-6 place-items-center font-thai text-xl leading-none sm:hidden">

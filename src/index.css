@@ -23,12 +23,12 @@
   --color-yellow: #ffc00a;
   --color-pink: #d01c8b;
 
-  /* On the consonant and vowel pages a colour means a letter class... */
+  /* On the Consonants and Write pages a colour means a letter class... */
   --color-middle: var(--color-blue);
   --color-high: var(--color-red);
   --color-low: var(--color-purple);
 
-  /* ...and on the tones page it means a tone. */
+  /* ...and everywhere else a tone. */
   --color-tone-mid: var(--color-blue);
   --color-tone-low: var(--color-purple);
   --color-tone-falling: var(--color-red);
@@ -68,7 +68,7 @@
 
 /* The kinds of text and button that every page shares: the title of a page, of a section or a screen within a page, and of a part. */
 @utility page-title {
-  @apply text-3xl font-extrabold sm:text-4xl sm:leading-[1.6];
+  @apply text-3xl leading-[1.6] font-extrabold sm:text-4xl sm:leading-[1.6];
 }
 
 @utility section-title {
@@ -104,8 +104,8 @@
     /* What stays in view at the top and the bottom, for what sticks next to it. On a phone the tabs are at the bottom and the header scrolls away. */
     --header: 0rem;
     --tabs: calc(3.75rem + env(safe-area-inset-bottom));
-    /* The width of the square to write in. It shrinks on a short screen, so that the buttons below it stay in view: a finger on it draws and cannot scroll. */
-    --square: max(14rem, 100svh - 22rem - var(--tabs));
+    /* The height of the frame to write in. It shrinks on a short screen, so that the buttons below it stay in view: a finger on it draws and cannot scroll. */
+    --square: max(14rem, 100svh - 21rem - var(--tabs));
     scrollbar-gutter: stable;
     /* Keeps what the keyboard lands on clear of the header, and of the bars at the bottom on a phone. */
     scroll-padding-block: calc(var(--header) + 1rem) calc(var(--tabs) + 8rem);
@@ -141,8 +141,7 @@
   }
 
   p,
-  li,
-  dd {
+  li {
     text-wrap: pretty;
   }
 

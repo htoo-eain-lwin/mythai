@@ -14,7 +14,7 @@ export const text = {
     steps: 'Steps',
     stepWatch: 'Watch',
     stepTrace: 'Trace',
-    stepWrite: 'Write',
+    stepWrite: 'By heart',
     watchHint: 'Start at the dot and keep the pen down until the end.',
     watchHintTwo: 'This letter takes two lines. Dot 2 is where the second one starts.',
     watchAgain: 'Watch again',

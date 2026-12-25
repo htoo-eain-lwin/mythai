@@ -4,15 +4,15 @@ import { tones } from '../data/tones'
 import { toneColors } from '../lib/colors'
 import { useLanguage } from '../lib/language'
 import type { useAudio } from '../lib/useAudio'
-import { SpeakerIcon } from './Icons'
 import { Reading } from './Reading'
+import { SpeakerButton } from './SpeakerButton'
 import { ThaiText } from './ThaiText'
 
 export type Sound = Pick<ReturnType<typeof useAudio>, 'play' | 'playing' | 'failed'>
 
 /** What to do next. On a phone it is always at the bottom of the screen, within reach of the thumb. */
 export const NextBar = ({ children }: { children: ReactNode }) => (
-  <div className="sticky bottom-(--tabs) z-10 -mx-4 mt-auto grid gap-2 bg-white px-4 pt-2 pb-4 shadow-[0_-0.5rem_0.5rem_white,0_2px_white] sm:mx-0 sm:mt-0 sm:px-0">{children}</div>
+  <div className="sticky bottom-(--tabs) z-10 -mx-4 mt-auto grid gap-2 bg-white px-4 pt-2 pb-4 shadow-[0_-0.5rem_0.5rem_white,0_2px_white] sm:static sm:mx-0 sm:mt-0 sm:px-0 sm:shadow-none">{children}</div>
 )
 
 export const ToneKey = () => {
@@ -29,21 +29,8 @@ export const ToneKey = () => {
 }
 
 /** Nameless when the label must not give the word away. */
-export const Speaker = ({ card, sound, isNameless = false }: { card: Card; sound: Sound; isNameless?: boolean }) => {
-  const { t } = useLanguage()
-  const { audio } = card
-  if (!audio) return null
-  return (
-    <button
-      type="button"
-      aria-label={isNameless ? t('play') : `${t('play')} ${card.thai}`}
-      onClick={() => sound.play(audio)}
-      className={`tile icon-button ${sound.playing === audio ? 'animate-pop bg-ink text-white' : 'bg-rule text-ink'}`}
-    >
-      <SpeakerIcon className="size-6" />
-    </button>
-  )
-}
+export const Speaker = ({ card: { audio, thai }, sound, isNameless = false }: { card: Card; sound: Sound; isNameless?: boolean }) =>
+  audio && <SpeakerButton name={isNameless ? undefined : thai} isPlaying={sound.playing === audio} onPlay={() => sound.play(audio)} />
 
 const Meaning = ({ card }: { card: Card }) => {
   const { language } = useLanguage()

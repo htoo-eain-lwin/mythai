@@ -5,7 +5,8 @@ import { classColors } from '../lib/colors'
 import { useLanguage } from '../lib/language'
 import { useAudio } from '../lib/useAudio'
 import { AudioError } from './AudioError'
-import { ArrowIcon, SpeakerIcon } from './Icons'
+import { ArrowIcon } from './Icons'
+import { SpeakerButton } from './SpeakerButton'
 import { Tabs } from './Tabs'
 import { MemoryStep, TraceStep, WatchStep } from './WriteSteps'
 
@@ -63,18 +64,11 @@ const WritePage = () => {
           <div className="flex items-center gap-2">
             <h1 className="page-title min-w-0 grow">
               {t('write')}{' '}
-              <span lang="th" className={`font-thai font-bold ${color.text}`}>
+              <span lang="th" className={`font-thai leading-none font-bold ${color.text}`}>
                 {isHidden ? '?' : letter.letter}
               </span>
             </h1>
-            <button
-              type="button"
-              aria-label={isHidden ? t('play') : `${t('play')} ${letter.spoken}`}
-              onClick={sayLetter}
-              className={`tile icon-button ${playing === letterAudio(letter) ? 'animate-pop bg-ink text-white' : 'bg-rule text-ink'}`}
-            >
-              <SpeakerIcon className="size-6" />
-            </button>
+            <SpeakerButton name={isHidden ? undefined : letter.spoken} isPlaying={playing === letterAudio(letter)} onPlay={sayLetter} />
             <button type="button" aria-label={t('nextLetter')} onClick={() => choose(nextLetter)} className="tile icon-button bg-rule">
               <ArrowIcon className="size-6" />
             </button>
@@ -84,7 +78,7 @@ const WritePage = () => {
             {!isHidden && (
               <span lang="th" className="font-thai">
                 {' '}
-                {letter.word}
+                {letter.spoken}
               </span>
             )}{' '}
             · {letter.pronunciation[language]}
@@ -117,20 +111,24 @@ const WritePage = () => {
           {t('letters')}
         </h2>
         {classes.map((id) => (
-          <ul key={id} aria-label={t(id)} className="mb-6 grid grid-cols-6 gap-2 min-[26rem]:grid-cols-8 lg:grid-cols-7 xl:grid-cols-8">
-            {inClass(id).map((consonant) => (
-              <li key={consonant.slug}>
-                <button
-                  type="button"
-                  lang="th"
-                  aria-current={consonant === letter || undefined}
-                  onClick={() => choose(consonant)}
-                  className={`tile w-full pb-1 font-thai text-2xl leading-[1.9] font-bold lg:pb-2 lg:text-3xl lg:leading-[1.9] ${consonant === letter ? 'bg-yellow text-ink' : classColors[id].block}`}
-                >
-                  {consonant.letter}
-                </button>
-              </li>
-            ))}
+          <ul key={id} aria-label={t(id)} className="mb-6 grid grid-cols-6 gap-2 min-[26rem]:grid-cols-8 lg:grid-cols-7">
+            {inClass(id).map((consonant) => {
+              // Not marked while it has to come from memory.
+              const isCurrent = consonant === letter && !isHidden
+              return (
+                <li key={consonant.slug}>
+                  <button
+                    type="button"
+                    lang="th"
+                    aria-current={isCurrent || undefined}
+                    onClick={() => choose(consonant)}
+                    className={`tile w-full pb-1 font-thai text-2xl leading-[1.9] font-bold lg:pb-2 lg:text-3xl lg:leading-[1.9] ${isCurrent ? 'bg-yellow text-ink' : classColors[id].block}`}
+                  >
+                    {consonant.letter}
+                  </button>
+                </li>
+              )
+            })}
           </ul>
         ))}
       </section>

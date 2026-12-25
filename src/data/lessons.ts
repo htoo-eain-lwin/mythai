@@ -31,7 +31,7 @@ export type Card = {
 }
 
 /** A few words that belong together, small enough to learn in one go. */
-export type Section = { title: Both; cards: Card[] }
+type Section = { title: Both; cards: Card[] }
 export type Topic = { id: string; title: Both; emoji: string; sections: Section[] }
 
 // The files are named by date. This whole module is only downloaded for the Lessons page.
@@ -71,8 +71,8 @@ const topicOf = ({ id, title, emoji, sections, clockAfter }: TopicPlan): Topic =
   return { id, title, emoji, sections: filled(clockAfter === undefined ? own : own.toSpliced(clockAfter, 0, ...clock)) }
 }
 
-/** Words of a new lesson that have no place in a topic yet. */
 const placed = new Set(plan.flatMap(({ topics }) => topics.flatMap(({ sections }) => sections.flatMap(({ words }) => words))))
+/** Words of a new lesson that have no place in a topic yet. */
 const unplaced = filled(recorded.map(({ title, cards }) => ({ title, cards: cards.filter(({ thai }) => !placed.has(thai)) })))
 const newWords: Topic = { id: 'new', title: { en: 'New words', my: 'စကားလုံးအသစ်များ' }, emoji: '✨', sections: unplaced }
 
@@ -86,5 +86,5 @@ export const topics = shelves.flatMap((shelf) => shelf.topics)
 export const cardsOf = ({ sections }: Topic) => sections.flatMap(({ cards }) => cards)
 export const allCards = topics.flatMap(cardsOf)
 
-/** Where the topics are, or a topic, one of its sections or a review. Sections count from one. */
+/** Where the topics are, or a topic, one of its sections or its quiz. Sections count from one. */
 export const lessonLink = (screen: Record<string, string> = {}) => ({ pathname: '/lessons', search: `${new URLSearchParams(screen)}` })

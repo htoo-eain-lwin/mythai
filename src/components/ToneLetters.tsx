@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { classes, letterName, type ConsonantClass } from '../data/consonants'
+import { classes, letterName, sampleLetter, type ConsonantClass } from '../data/consonants'
 import { letterSounds, spellSyllable, syllableAudio, vowelRows } from '../data/syllables'
 import { commonLetters, tones, type Tone } from '../data/tones'
-import { withConsonant, type Vowel } from '../data/vowels'
+import { vowelSound, withConsonant, type Vowel } from '../data/vowels'
 import { toneColors } from '../lib/colors'
 import { useLanguage } from '../lib/language'
 import { preload } from '../lib/sounds'
@@ -19,7 +19,7 @@ export const ToneLetters = ({ play, playing }: Props) => {
   const { language, t } = useLanguage()
   const [group, setGroup] = useState<ConsonantClass>('middle')
   /** Each group keeps its own letter, so going back to a group shows what was open there. */
-  const [letters, setLetters] = useState<Record<ConsonantClass, string>>({ middle: 'ก', high: 'ข', low: 'ค' })
+  const [letters, setLetters] = useState(sampleLetter)
   const letter = letters[group]
 
   useEffect(() => void preload(letterSounds(letter, group)), [letter, group])
@@ -110,7 +110,7 @@ export const ToneLetters = ({ play, playing }: Props) => {
                   <span lang="th" className="block font-thai text-base leading-[2] font-bold whitespace-nowrap xs:text-lg xs:leading-[1.8] text-ink sm:text-2xl sm:leading-[1.8]">
                     {withConsonant(vowel.pattern, '◌')}
                   </span>
-                  {(language === 'my' && vowel.soundMy) || vowel.sound}
+                  {vowelSound(vowel, language)}
                 </th>
                 {tones.map(({ tone }) => (
                   <td key={tone} className="h-px p-0">

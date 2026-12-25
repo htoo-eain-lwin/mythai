@@ -159,7 +159,7 @@ export const TraceStep = ({ letter, onNext, onDone }: Props & { onDone: () => vo
 /** A drawing shorter than this is a slip of the finger. */
 const leastLength = 300
 
-export const MemoryStep = ({ letter, onNext, onVerdict, onRetry }: Props & { onVerdict: (isRight: boolean) => void; onRetry: () => void }) => {
+export const MemoryStep = ({ letter, onNext, onVerdict, onRetry }: Props & { onVerdict: () => void; onRetry: () => void }) => {
   const { t } = useLanguage()
   const { lines, strokes } = shapes[letter]
   const [drawn, setDrawn] = useState<Stroke[]>([])
@@ -174,7 +174,7 @@ export const MemoryStep = ({ letter, onNext, onVerdict, onRetry }: Props & { onV
       letter,
     )
     setVerdict(result)
-    onVerdict(result.result === 'right')
+    onVerdict()
   }
   const clear = () => {
     setDrawn([])

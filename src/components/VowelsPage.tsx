@@ -1,7 +1,7 @@
 import { useSearchParams } from 'react-router-dom'
-import { classes, sampleLetter, type ConsonantClass } from '../data/consonants'
-import type { Tone } from '../data/tones'
-import { groupTones, vowelAudio, vowels, withConsonant, type Vowel, type VowelGroup } from '../data/vowels'
+import { classes, sampleLetter } from '../data/consonants'
+import { soundOf, type Tone } from '../data/tones'
+import { groupTones, vowelAudio, vowels, vowelSound, withConsonant, type Vowel, type VowelGroup } from '../data/vowels'
 import { toneColors } from '../lib/colors'
 import { useLanguage } from '../lib/language'
 import { useAudio } from '../lib/useAudio'
@@ -11,8 +11,6 @@ import { SyllableTile } from './SyllableTile'
 import { Tabs } from './Tabs'
 import { ThaiText } from './ThaiText'
 
-/** How the sample letter of each group sounds. */
-const sampleSound: Record<ConsonantClass, string> = { middle: 'k', high: 'kh', low: 'kh' }
 const lengths = ['short', 'long'] as const
 const inGroup = (id: VowelGroup) => vowels.filter((vowel) => vowel.group === id)
 /** Both lists are in the same order, so each short vowel lines up with its long partner. */
@@ -28,8 +26,6 @@ export const VowelsPage = () => {
   const selected = classes.find((id) => id === params.get('group')) ?? 'middle'
   const toneOf = (group: keyof typeof groupTones) => groupTones[group][selected]
 
-  const soundOf = (vowel: Vowel) => (language === 'my' && vowel.soundMy) || vowel.sound
-
   const tile = (vowel: Vowel, thai: string, reading: string, color?: string) => {
     const src = vowelAudio(vowel, selected)
     return (
@@ -44,7 +40,7 @@ export const VowelsPage = () => {
     )
   }
   const syllable = (vowel: Vowel, tone: Tone) =>
-    tile(vowel, withConsonant(vowel.pattern, sampleLetter[selected]), sampleSound[selected] + vowel.sound, toneColors[tone])
+    tile(vowel, withConsonant(vowel.pattern, sampleLetter[selected]), soundOf(sampleLetter[selected]) + vowel.sound, toneColors[tone])
 
   return (
     <>
@@ -97,7 +93,7 @@ export const VowelsPage = () => {
                           <span lang="th" className="block font-thai text-xl leading-[1.8] font-bold whitespace-nowrap text-ink xs:text-2xl xs:leading-[1.8]">
                             {withConsonant(pair[length].pattern, '◌')}
                           </span>
-                          {soundOf(pair[length])}
+                          {vowelSound(pair[length], language)}
                         </span>
                       ))}
                     </span>

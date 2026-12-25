@@ -22,7 +22,8 @@ export const useAudio = () => {
         if (current.current === audio) setPlaying(null)
       }
       current.current = audio
-      audio.addEventListener('ended', finish)
+      // A phone call pauses it, and a lost connection breaks it off.
+      for (const event of ['ended', 'pause', 'error']) audio.addEventListener(event, finish)
       setFailed(false)
       setPlaying(src)
       try {
