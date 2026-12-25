@@ -1,4 +1,5 @@
 import { classes, sampleLetter, type ConsonantClass } from './consonants'
+import recordings from './recorded.json'
 import { marks, soundOf, toneAudio, tones, type Tone } from './tones'
 import { groupTones, vowelAudio, vowels, type Vowel, type VowelGroup } from './vowels'
 
@@ -27,20 +28,14 @@ export const spellSyllable = (letter: string, group: ConsonantClass, vowel: Vowe
   return mark === undefined ? undefined : vowel.pattern.replace(/-([\u0E31\u0E34-\u0E39]?)/, `${letter}$1${mark}`)
 }
 
-/** The recordings in public/audio/tones that are neither with า nor on the Vowels page. A new one is played once it is listed here. */
-// prettier-ignore
-const recorded = new Set([
-  'ao-mid', 'boo-mid', 'bpai-mid', 'bpii-mid', 'bpuu-low', 'bpuu-mid', 'cheuu-falling', 'dtii-mid', 'dto-high', 'dtuu-falling',
-  'dtuua-mid', 'du-low', 'duu-mid', 'fai-mid', 'hai-falling', 'huu-rising', 'jooe-mid', 'kaae-falling', 'kaae-low', 'khaae-falling',
-  'khuu-falling', 'kii-low', 'la-high', 'lae-high', 'maae-falling', 'mai-falling', 'nii-high', 'phaaw-falling', 'rao-mid', 'ruu-mid',
-  'sai-low', 'seuu-high', 'seuua-falling', 'sii-rising', 'tham-mid', 'thee-mid', 'theuu-rising', 'thii-falling', 'thuu-rising',
-])
+/** Every clip in public/audio/tones. The build makes the list from the folder. */
+const recorded = new Set<string>(recordings)
 
 /** The recording of a syllable, or nothing when it has none yet. Letters that sound the same share it. */
 export const syllableAudio = (letter: string, vowel: Vowel, tone: Tone) => {
   const sound = soundOf(letter)
   const slug = `${sound}${vowel.sound}-${tone}`
-  if (vowel.sound === 'aa' || recorded.has(slug)) return toneAudio(slug)
+  if (recorded.has(slug)) return toneAudio(slug)
   if (vowel.group === 'standalone') return undefined
   // The Vowels page has every vowel with ก, ข and ค, each in the tone it has without a mark.
   const { group } = vowel
