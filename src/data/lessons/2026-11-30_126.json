@@ -28,6 +28,7 @@
           "reading": "mɨɨ",
           "en": "hand",
           "my": "လက်",
+          "audio": "audio/lessons/1a72ba4e70a0.mp3",
           "sure": true
         },
         {
@@ -35,6 +36,7 @@
           "reading": "jay",
           "en": "heart, mind",
           "my": "စိတ်",
+          "audio": "audio/lessons/c41dc5594e3a.mp3",
           "sure": true,
           "note": {
             "en": "ในใจ (nay jay) = in the heart, in the mind.",
@@ -134,6 +136,7 @@
           "reading": "kaw",
           "en": "to scratch",
           "my": "ကုတ်တယ်",
+          "audio": "audio/lessons/0abfe256ce6e.mp3",
           "sure": true
         },
         {
@@ -141,6 +144,7 @@
           "reading": "kam mɨɨ",
           "en": "to close your hand, to make a fist",
           "my": "လက်သီးဆုပ်တယ်",
+          "audio": "audio/lessons/2f8e3711f59a.mp3",
           "sure": true,
           "note": {
             "en": "กำ (kam) = to hold tight in the hand.",
@@ -152,6 +156,7 @@
           "reading": "bɛɛ mɨɨ",
           "en": "to open your hand, palm up",
           "my": "လက်ဖြန့်တယ်",
+          "audio": "audio/lessons/deefd55bca3c.mp3",
           "sure": true
         }
       ]
@@ -199,6 +204,7 @@
           "reading": "jà",
           "en": "will, going to",
           "my": "မယ်",
+          "audio": "audio/lessons/98d70203a39b.mp3",
           "sure": true,
           "note": {
             "en": "It goes before the verb: จะตี = will hit.",
@@ -210,6 +216,7 @@
           "reading": "nay",
           "en": "in, inside",
           "my": "ထဲမှာ",
+          "audio": "audio/lessons/d3d10e27a61b.mp3",
           "sure": true,
           "note": {
             "en": "Thai puts it first: ในบ้าน = in the house, ในห้อง = in the room.",
@@ -513,6 +520,7 @@
           "reading": "bàt chom phuu",
           "en": "pink card",
           "my": "ပန်းရောင်ကတ် (ပင့်ကတ်)",
+          "audio": "audio/lessons/d484bb8697de.mp3",
           "sure": true,
           "note": {
             "en": "Also said บัตรสีชมพู.",
@@ -604,6 +612,7 @@
           "reading": "chɔ̂ɔp pay thîi nǎy mâak thîi sùt",
           "en": "Where do you like going most?",
           "my": "ဘယ်သွားရတာ အကြိုက်ဆုံးလဲ",
+          "audio": "audio/lessons/89a15e0a22a5.mp3",
           "sure": true,
           "note": {
             "en": "ที่ไหน (thîi nǎy) = where.",
@@ -759,6 +768,7 @@
           "reading": "pay khâang nɔ̂ɔk",
           "en": "to go outside, to go out",
           "my": "အပြင်သွားတယ်",
+          "audio": "audio/lessons/62728fc4609e.mp3",
           "sure": true
         },
         {
@@ -774,6 +784,7 @@
           "reading": "mii riian",
           "en": "to have a class",
           "my": "အတန်းရှိတယ်",
+          "audio": "audio/lessons/d1f8ab04cf8d.mp3",
           "sure": true
         }
       ]
@@ -809,6 +820,7 @@
           "reading": "aa hǎan thîaang",
           "en": "lunch",
           "my": "နေ့လယ်စာ",
+          "audio": "audio/lessons/6279e3d14ac8.mp3",
           "sure": false,
           "note": {
             "en": "The meaning still needs checking.",
@@ -820,6 +832,7 @@
           "reading": "bà mìi",
           "en": "egg noodles",
           "my": "ဂျုံခေါက်ဆွဲ",
+          "audio": "audio/lessons/51a25742f156.mp3",
           "sure": true
         },
         {
@@ -855,6 +868,7 @@
           "reading": "yam",
           "en": "to mix into a spicy salad",
           "my": "သုပ်တယ်၊ အသုပ်",
+          "audio": "audio/lessons/3da9def08e90.mp3",
           "sure": true,
           "note": {
             "en": "ยำ goes in front: ยำบะหมี่ = noodle salad.",

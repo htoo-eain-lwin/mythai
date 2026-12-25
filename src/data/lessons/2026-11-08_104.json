@@ -20,6 +20,7 @@
           "reading": "bòt thîi",
           "en": "lesson number ...",
           "my": "သင်ခန်းစာ နံပါတ် ...",
+          "audio": "audio/lessons/1b8aef1151b5.mp3",
           "sure": true,
           "note": {
             "en": "Put the number after it: บทที่สอง = lesson two.",
@@ -43,6 +44,7 @@
           "reading": "aa",
           "en": "uncle or aunt (father's younger brother or sister)",
           "my": "ဦးလေး၊ အဒေါ် (အဖေ့ရဲ့ ညီ၊ ညီမ)",
+          "audio": "audio/lessons/950f583fdecd.mp3",
           "sure": true
         },
         {
@@ -262,6 +264,7 @@
           "reading": "mii",
           "en": "to have, there is",
           "my": "ရှိတယ်",
+          "audio": "audio/lessons/a4de91a636e2.mp3",
           "sure": true
         },
         {
@@ -361,6 +364,7 @@
           "reading": "klìaat",
           "en": "to hate",
           "my": "မုန်းတယ်",
+          "audio": "audio/lessons/839f623922b5.mp3",
           "sure": true
         }
       ]
@@ -560,6 +564,7 @@
           "reading": "kǔaay tǐaaw",
           "en": "noodle soup, noodles",
           "my": "ခေါက်ဆွဲ",
+          "audio": "audio/lessons/d5eef841dcfb.mp3",
           "sure": true
         },
         {
@@ -731,6 +736,7 @@
           "reading": "lák sà nà naam",
           "en": "counting word, classifier",
           "my": "မျိုးပြနာမ်",
+          "audio": "audio/lessons/e4767224aef0.mp3",
           "sure": true,
           "note": {
             "en": "The order is thing + number + counting word. People use คน, plates จาน, bottles ขวด.",
@@ -770,6 +776,7 @@
           "reading": "bay",
           "en": "counting word for tickets and sheets",
           "my": "စောင်၊ ရွက်",
+          "audio": "audio/lessons/3eb4492ba4f5.mp3",
           "sure": true
         },
         {
@@ -865,6 +872,7 @@
           "reading": "kǔaay tǐaaw sǎam chaam",
           "en": "three bowls of noodles",
           "my": "ခေါက်ဆွဲ သုံးပွဲ",
+          "audio": "audio/lessons/9d890cd385a5.mp3",
           "sure": true
         },
         {
@@ -880,6 +888,7 @@
           "reading": "tǔaa rót sɔ̌ɔng bay",
           "en": "two bus tickets",
           "my": "ကားလက်မှတ် နှစ်စောင်",
+          "audio": "audio/lessons/fdbc747d3085.mp3",
           "sure": true
         }
       ]
@@ -911,6 +920,7 @@
           "reading": "wan níi jà kin à ray",
           "en": "What will you eat today?",
           "my": "ဒီနေ့ ဘာစားမလဲ",
+          "audio": "audio/lessons/0f53d01fcf5e.mp3",
           "sure": true,
           "note": {
             "en": "จะ goes before a verb and means will.",
@@ -938,6 +948,7 @@
           "reading": "aa hǎan phá mâa",
           "en": "Burmese food",
           "my": "ဗမာအစားအစာ",
+          "audio": "audio/lessons/11d308581005.mp3",
           "sure": true
         },
         {

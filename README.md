@@ -51,21 +51,18 @@ GitHub Pages allows 1 GB per site. `npm run deploy` prints how much is used, war
 
 - `public/audio/consonants/<slug>.mp3` says the letter's Thai name and its word, such as "กอ ไก่".
 - `public/audio/vowels/<middle|high|low>/<slug>.mp3` says one syllable of the vowel table, such as กะ, ขะ or คะ. The four standalone vowels sit directly in `public/audio/vowels`.
-- `public/audio/tones/<slug>.mp3` says the ten syllables at the top of the Tones page. The five ก clips are cut from one take of "กา, ก่า, ก้า, ก๊า, ก๋า", because the voice says ก๊า alone with the wrong tone.
+- `public/audio/syllables/<sound><vowel>-<tone>.mp3`, such as `daa-mid.mp3`, says one syllable for the Tones page. Letters that sound the same share it, and the ten syllables at the top of the page use the same clips.
 
-The letter table on the Tones page spells the 27 everyday letters, one for each sound of a group, with the 12 long vowels and am, ai and ao, in every tone they can take: 1,520 syllables. The rare letters, such as ฒ and ฃ, are only on the Consonants page. Its clips are `public/audio/syllables/<sound><vowel>-<tone>.mp3`, such as `daa-mid.mp3`; letters that sound the same share them. The page fetches ahead only those of the chosen letter.
+The letter table on the Tones page spells the 27 everyday letters, one for each sound of a group, with the 12 long vowels and am, ai and ao, in every tone they can take: 1,520 syllables. The rare letters, such as ฒ and ฃ, are only on the Consonants page. The page fetches ahead only those of the chosen letter.
 
-The table has a voice of its own, Microsoft's male Thai voice (Niwat), because Premwadee will not say many syllables that are not real words. Each sound and vowel is one recording, the take that a speech recogniser understood best. The five tones were then put on it by changing its pitch, because the voice alone lets a mid tone fall almost like a low one. No Thai speaker has checked them. The recogniser is weak on lone syllables, above all those that start with ป, ม, ง, ฝ or ฟ.
+All sounds of the site are one synthetic voice: Niwat, Microsoft's male Thai voice, through the unofficial `edge-tts` client. Check Microsoft's terms before any commercial use. He was chosen because he says every syllable, also those that are not real words. No Thai speaker has checked the sounds.
 
-น้ำ, เก้า, ได้, ไม้, ใต้, เช้า and เท้า are said with a longer vowel than their spelling shows, so theirs were made from a long syllable (ด้าย for ได้).
+- **Letter table:** each sound and vowel is one recording, the take that a speech recogniser understood best. Its mid, low, falling and rising tones were put on it by changing the pitch, because the voice alone lets a mid tone fall almost like a low one. Their shapes come from recordings of a female voice. High tones are his own, untouched, except 30 that he hardly raises: those follow the pitch of his ค้า.
+- **น้ำ, เก้า, ได้, ไม้, ใต้, เช้า and เท้า** are said with a longer vowel than their spelling shows. เก้า, ได้ and ใต้ were made from a long syllable (ดาย for ได้); the others are his own.
+- **Vowels:** the long ones, am, ai and ao are clips of the letter table. The short ones are recordings of their own.
+- **Consonants:** the letter's name comes from the letter table, followed by a recording of its word.
+- **Lessons:** recordings of the whole word or sentence. A word of one syllable took the pitch of its tone, unless it is high or ends short.
+
+The recogniser is weak on lone syllables, above all those that start with ป, ม, ง, ฝ or ฟ. To replace a clip, save a recording under the same file name.
 
 The tone lines are the simple textbook shapes, not measurements (`src/components/ToneCurve.tsx`). They are drawn in time with the voice, so a new recording needs its start and length in `src/data/tones.ts`.
-
-The clips are synthetic: Microsoft's Thai neural voices (Premwadee, and Niwat in the letter table), through the unofficial `edge-tts` client. Check Microsoft's terms before any commercial use.
-
-Some clips were edited, because the voice got them wrong or would not say them:
-
-- Ten consonants (ก ฎ ฏ ผ ษ ฑ ณ ย ว ฮ) join a separately recorded name and word. The voice reads ผอ as an abbreviation, for example, so its name is พอ with a rising tone.
-- About a third of the vowel syllables had their tone or length corrected, or were made from a syllable with the same sounds and another tone (ขู from คู).
-
-They were checked with a Thai speech recogniser and pitch measurements, not by a native speaker. The เ-อะ and เ-อ rows and ขู are the least certain: the recogniser confuses them with nearby vowels. To replace a clip, save a recording under the same file name.

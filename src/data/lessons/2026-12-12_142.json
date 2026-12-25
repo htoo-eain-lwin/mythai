@@ -32,6 +32,7 @@
           "reading": "yang mây kɛ̀ɛ",
           "en": "not old yet",
           "my": "မအိုသေးဘူး",
+          "audio": "audio/lessons/0d83424bc837.mp3",
           "sure": false,
           "note": {
             "en": "The Thai word still needs checking.",
@@ -79,6 +80,7 @@
           "reading": "pâa",
           "en": "aunt (older than your father or mother)",
           "my": "ကြီးတော်၊ အဒေါ်ကြီး",
+          "audio": "audio/lessons/3805d733e76d.mp3",
           "sure": false,
           "note": {
             "en": "The meaning still needs checking.",
@@ -98,6 +100,7 @@
           "reading": "dàa",
           "en": "to scold, to swear at",
           "my": "ဆဲတယ်",
+          "audio": "audio/lessons/b620c7650ae6.mp3",
           "sure": true
         },
         {
@@ -105,6 +108,7 @@
           "reading": "yàa maa dàa chán ná",
           "en": "Don't you scold me!",
           "my": "ငါ့ကို လာမဆဲနဲ့နော်",
+          "audio": "audio/lessons/07c9be38b21d.mp3",
           "sure": true,
           "note": {
             "en": "อย่า (yàa) = don't. A man can say ผม (phǒm) in place of ฉัน.",
@@ -116,6 +120,7 @@
           "reading": "bâa",
           "en": "crazy, mad",
           "my": "ရူးတယ်",
+          "audio": "audio/lessons/cb728459ad8b.mp3",
           "sure": true
         },
         {
@@ -123,6 +128,7 @@
           "reading": "bâa pay lɛ́ɛw",
           "en": "gone crazy",
           "my": "ရူးသွားပြီ",
+          "audio": "audio/lessons/3cf8f133fc90.mp3",
           "sure": false,
           "note": {
             "en": "The Thai word still needs checking. Often a joke, not real madness.",
@@ -154,6 +160,7 @@
           "reading": "nâng kâw îi",
           "en": "to sit on a chair",
           "my": "ထိုင်ခုံမှာ ထိုင်တယ်",
+          "audio": "audio/lessons/82382fc3a5ce.mp3",
           "sure": true
         },
         {
@@ -197,6 +204,7 @@
           "reading": "tûu sɨ̂aa phâa",
           "en": "wardrobe",
           "my": "အဝတ်ဗီရို",
+          "audio": "audio/lessons/bf105c8eb6ee.mp3",
           "sure": false,
           "note": {
             "en": "The Thai word still needs checking. เสื้อผ้า (sɨ̂aa phâa) = clothes.",
@@ -208,6 +216,7 @@
           "reading": "tûu yen",
           "en": "fridge",
           "my": "ရေခဲသေတ္တာ",
+          "audio": "audio/lessons/f903c39df610.mp3",
           "sure": false,
           "note": {
             "en": "The Thai word still needs checking. เย็น (yen) = cold. So it is a cold cupboard.",
@@ -347,6 +356,7 @@
           "reading": "kaa fɛɛ rɔ́ɔn",
           "en": "hot coffee",
           "my": "ကော်ဖီအပူ",
+          "audio": "audio/lessons/db1d38d09c4a.mp3",
           "sure": false,
           "note": {
             "en": "The Thai word still needs checking.",
@@ -386,6 +396,7 @@
           "reading": "fǒn tòk",
           "en": "it is raining",
           "my": "မိုးရွာတယ်",
+          "audio": "audio/lessons/cbcf58fbd795.mp3",
           "sure": false,
           "note": {
             "en": "The Thai word still needs checking.",
@@ -425,6 +436,7 @@
           "reading": "mii kìi rɨ́ duu",
           "en": "How many seasons are there?",
           "my": "ရာသီ ဘယ်နှစ်ခု ရှိလဲ",
+          "audio": "audio/lessons/bd8eef66a072.mp3",
           "sure": true
         },
         {
@@ -448,6 +460,7 @@
           "reading": "rɨ́ duu nǎaw / nâa nǎaw",
           "en": "winter, cold season",
           "my": "ဆောင်းရာသီ",
+          "audio": "audio/lessons/3f104827e080.mp3",
           "sure": true
         },
         {
@@ -491,6 +504,7 @@
           "reading": "phǒm rûaang",
           "en": "hair falls out",
           "my": "ဆံပင်ကျွတ်တယ်",
+          "audio": "audio/lessons/d63b35726b92.mp3",
           "sure": false,
           "note": {
             "en": "The Thai word still needs checking. Here ผม means hair.",
@@ -518,6 +532,7 @@
           "reading": "prà thêet phá mâa",
           "en": "Myanmar",
           "my": "မြန်မာနိုင်ငံ",
+          "audio": "audio/lessons/604233fb5925.mp3",
           "sure": true
         },
         {

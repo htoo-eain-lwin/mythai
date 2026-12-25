@@ -20,6 +20,7 @@
           "reading": "cháy",
           "en": "to use",
           "my": "သုံးတယ်",
+          "audio": "audio/lessons/7805bfadb1f1.mp3",
           "sure": true
         },
         {
@@ -75,6 +76,7 @@
           "reading": "khɔ̌ɔng khray",
           "en": "whose?",
           "my": "ဘယ်သူ့ဟာလဲ",
+          "audio": "audio/lessons/985f18819d45.mp3",
           "sure": true,
           "note": {
             "en": "อันนี้ของใคร = whose is this?",
@@ -454,6 +456,7 @@
           "reading": "yang mây chuaa",
           "en": "not sure yet",
           "my": "မသေချာသေးဘူး",
+          "audio": "audio/lessons/51920cb20d8c.mp3",
           "sure": false,
           "note": {
             "en": "The Thai word still needs checking.",
@@ -465,6 +468,7 @@
           "reading": "jà pay lɛ́ɛw",
           "en": "about to go, leaving now",
           "my": "သွားတော့မယ်",
+          "audio": "audio/lessons/9f73ebd6bfaa.mp3",
           "sure": true,
           "note": {
             "en": "จะ + verb + แล้ว = about to do it now.",
@@ -724,6 +728,7 @@
           "reading": "sà ròong",
           "en": "sarong (men)",
           "my": "ပုဆိုး",
+          "audio": "audio/lessons/81726871415a.mp3",
           "sure": true
         },
         {
@@ -759,6 +764,7 @@
           "reading": "thǔng phâa",
           "en": "cloth bag",
           "my": "အဝတ်နဲ့လုပ်တဲ့ အိတ်",
+          "audio": "audio/lessons/b355f530781e.mp3",
           "sure": true,
           "note": {
             "en": "ถุง (thǔng) = bag, ผ้า (phâa) = cloth. Turned around, ผ้าถุง is a wrap skirt.",
@@ -894,6 +900,7 @@
           "reading": "chán",
           "en": "floor, layer",
           "my": "အထပ်",
+          "audio": "audio/lessons/a19cc69397ed.mp3",
           "sure": true
         },
         {
@@ -901,6 +908,7 @@
           "reading": "kìi chán",
           "en": "how many floors?",
           "my": "ဘယ်နှစ်ထပ် ရှိလဲ",
+          "audio": "audio/lessons/3c1476c4bb4c.mp3",
           "sure": true
         },
         {
@@ -908,6 +916,7 @@
           "reading": "yùu chán nǎy",
           "en": "which floor are you on?",
           "my": "ဘယ်နှစ်ထပ်မှာ နေလဲ",
+          "audio": "audio/lessons/bd71b1b14a40.mp3",
           "sure": true
         }
       ]
@@ -947,6 +956,7 @@
           "reading": "thâa",
           "en": "if",
           "my": "အကယ်၍၊ ...ရင်",
+          "audio": "audio/lessons/60f42c6f25e4.mp3",
           "sure": true,
           "note": {
             "en": "It starts the sentence: ถ้าว่าง = if you are free.",
@@ -958,6 +968,7 @@
           "reading": "yàa",
           "en": "do not",
           "my": "မ...နဲ့",
+          "audio": "audio/lessons/2f89ea66330e.mp3",
           "sure": true,
           "note": {
             "en": "It goes before the verb: อย่ากิน = do not eat it.",
