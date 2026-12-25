@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useLayoutEffect, type ComponentType } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import { ConsonantsPage } from './components/ConsonantsPage'
-import { BookIcon, PencilIcon, ToneIcon } from './components/Icons'
+import { BookIcon, GlobeIcon, PencilIcon, ToneIcon } from './components/Icons'
 import { TonesPage } from './components/TonesPage'
 import { VowelsPage } from './components/VowelsPage'
 import type { Language } from './data/text'
@@ -54,13 +54,12 @@ const pages = [
   { path: '/write', label: 'write', icon: <PencilIcon className="size-5" /> },
 ] as const
 
-const languages: { id: Language; flag: string; name: string }[] = [
-  { id: 'en', flag: '🇬🇧', name: 'English' },
-  { id: 'my', flag: '🇲🇲', name: 'မြန်မာ' },
-]
+/** Each language by its own name, so that whoever reads it can find it. */
+const languageNames: Record<Language, string> = { en: 'English', my: 'မြန်မာ' }
 
 const App = () => {
   const { language, setLanguage, t } = useLanguage()
+  const other = language === 'en' ? 'my' : 'en'
   const { pathname } = useLocation()
 
   // If this fails, opening the page tries again. A browser that remembers the failure needs the reload above.
@@ -80,22 +79,16 @@ const App = () => {
           <Link to="/" aria-label="My Thai" className="flex h-12 items-center px-2">
             <img src={`${import.meta.env.BASE_URL}images/logo.svg`} alt="" width={100} height={100} className="size-10 sm:size-12" />
           </Link>
-          <div role="group" aria-label={t('language')} className="mr-2 ml-auto flex rounded-md bg-black/25 p-0.5 sm:order-last sm:mr-0">
-            {languages.map(({ id, flag, name }) => (
-              <button
-                key={id}
-                type="button"
-                lang={id}
-                aria-label={name}
-                title={name}
-                aria-pressed={id === language}
-                onClick={() => setLanguage(id)}
-                className="flex h-10 items-center rounded px-3 text-2xl leading-none transition-colors hover:bg-white/10 aria-pressed:bg-white aria-pressed:text-purple"
-              >
-                {flag}
-              </button>
-            ))}
-          </div>
+          {/* There are only two languages, so the button names the other one. */}
+          <button
+            type="button"
+            aria-label={`${t('language')}: ${languageNames[other]}`}
+            onClick={() => setLanguage(other)}
+            className="ml-auto flex h-11 items-center gap-2 rounded-lg px-3 text-sm font-extrabold transition-colors hover:bg-white/15 sm:order-last"
+          >
+            <GlobeIcon />
+            <span lang={other}>{languageNames[other]}</span>
+          </button>
           {/* On a phone the tabs are a bar at the bottom, like in an app. Elsewhere the open tab is white and touches the page, so it reads as part of it. */}
           <nav className="fixed inset-x-0 bottom-0 z-20 flex h-(--tabs) gap-0.5 bg-purple px-1 pt-1 pb-[calc(0.25rem+env(safe-area-inset-bottom))] sm:static sm:h-full sm:items-end sm:gap-1 sm:p-0">
             {pages.map(({ path, label, icon }) => (

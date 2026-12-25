@@ -52,3 +52,10 @@ export const BookIcon = ({ className = 'size-5' }: Props) => (
     <path d="M12 6.500C10 5 7 4.500 3 4.500V18.500c4 0 7 .5 9 2 2-1.500 5-2 9-2V4.500c-4 0-7 .5-9 2zM12 6.500v14" />
   </svg>
 )
+
+export const GlobeIcon = ({ className = 'size-5' }: Props) => (
+  <svg viewBox="0 0 24 24" className={`shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18" />
+  </svg>
+)
