@@ -29,6 +29,8 @@ npm run dev
 
 `npm run lint` has to pass without warnings.
 
+The logo and the tab icon are the author's name in Thai, ทู, with the letter shapes of the font Mitr (SIL Open Font License).
+
 ## Lessons
 
 Each recording of a class is one file in `src/data/lessons/`, named `<date>_<number>.json`. The page does not show the dates: `src/data/topics.ts` gives every word a place in a topic, such as Food or Fruits, and in one of its parts.

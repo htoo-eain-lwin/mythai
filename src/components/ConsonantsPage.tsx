@@ -69,7 +69,7 @@ export const ConsonantsPage = () => {
 
       {/* Beside the chart on a wide screen; on a phone, a bar that stays at the bottom while the chart scrolls. */}
       <aside
-        className={`tile sticky bottom-0 z-10 -mx-4 mt-6 flex items-center gap-3 px-4 pt-2 pb-4 max-sm:-mb-20 max-sm:rounded-none max-sm:border-t-4 max-sm:border-white sm:top-22 sm:bottom-auto sm:mx-0 sm:mt-0 sm:block sm:self-start sm:p-4 sm:pb-6 lg:p-6 lg:pb-8 ${classColors[selected.class].block}`}
+        className={`tile sticky bottom-(--tabs) z-10 -mx-4 mt-6 flex items-center gap-3 px-4 pt-2 pb-4 max-sm:-mb-20 max-sm:rounded-none max-sm:border-t-4 max-sm:border-white sm:top-22 sm:bottom-auto sm:mx-0 sm:mt-0 sm:block sm:self-start sm:p-4 sm:pb-6 lg:p-6 lg:pb-8 ${classColors[selected.class].block}`}
       >
         {/* The margins make room for the tails of ฎ ฏ ฐ, which hang below the line. */}
         <div className="relative w-18 shrink-0 sm:-mt-5 sm:mb-6 sm:w-auto lg:-mt-10 lg:mb-9">

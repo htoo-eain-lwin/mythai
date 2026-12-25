@@ -23,7 +23,7 @@ type ScreenProps = {
 const Screen = ({ title, back, isSticky = false, children }: ScreenProps) => {
   const { t } = useLanguage()
   return (
-    <div className="-mb-20 flex max-w-2xl flex-col gap-3 max-sm:min-h-[calc(100svh-7rem)]">
+    <div className="-mb-20 flex max-w-2xl flex-col gap-3 max-sm:min-h-[calc(100svh-4rem-var(--tabs))]">
       <div className={`flex items-center gap-3 bg-white ${isSticky ? 'sticky top-(--header) z-10 -mt-2 py-2' : ''}`}>
         <Link to={back} aria-label={t('back')} className="tile grid size-12 shrink-0 place-items-center bg-rule pb-1">
           <ArrowIcon className="size-6 rotate-180" />

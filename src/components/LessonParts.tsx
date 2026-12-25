@@ -11,7 +11,7 @@ export type Sound = Pick<ReturnType<typeof useAudio>, 'play' | 'playing' | 'fail
 
 /** What to do next. On a phone it is always at the bottom of the screen, within reach of the thumb. */
 export const NextBar = ({ children }: { children: ReactNode }) => (
-  <div className="sticky bottom-0 z-10 -mx-4 mt-auto grid gap-2 bg-white px-4 pt-2 pb-4 shadow-[0_-0.5rem_0.5rem_white,0_2px_white] sm:mx-0 sm:mt-0 sm:px-0">{children}</div>
+  <div className="sticky bottom-(--tabs) z-10 -mx-4 mt-auto grid gap-2 bg-white px-4 pt-2 pb-4 shadow-[0_-0.5rem_0.5rem_white,0_2px_white] sm:mx-0 sm:mt-0 sm:px-0">{children}</div>
 )
 
 export const ToneKey = () => {

@@ -39,3 +39,16 @@ export const CheckIcon = ({ className = 'size-5' }: Props) => (
     <path d="M4 13l5 5L20 6" />
   </svg>
 )
+
+/** A voice that rises, falls and rises again. */
+export const ToneIcon = ({ className = 'size-5' }: Props) => (
+  <svg viewBox="0 0 24 24" className={`shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
+    <path d="M2.500 14c2.500-9 6-9 9.500-2s7 7 9.500-2" />
+  </svg>
+)
+
+export const BookIcon = ({ className = 'size-5' }: Props) => (
+  <svg viewBox="0 0 24 24" className={`shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
+    <path d="M12 6.500C10 5 7 4.500 3 4.500V18.500c4 0 7 .5 9 2 2-1.500 5-2 9-2V4.500c-4 0-7 .5-9 2zM12 6.500v14" />
+  </svg>
+)

@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useLayoutEffect, type ComponentType } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import { ConsonantsPage } from './components/ConsonantsPage'
+import { BookIcon, PencilIcon, ToneIcon } from './components/Icons'
 import { TonesPage } from './components/TonesPage'
 import { VowelsPage } from './components/VowelsPage'
 import type { Language } from './data/text'
@@ -46,11 +47,11 @@ const ScrollToTop = () => {
 }
 
 const pages = [
-  { path: '/consonants', label: 'consonants' },
-  { path: '/vowels', label: 'vowels' },
-  { path: '/write', label: 'write' },
-  { path: '/tones', label: 'tones' },
-  { path: '/lessons', label: 'lessons' },
+  { path: '/consonants', label: 'consonants', icon: 'ก' },
+  { path: '/vowels', label: 'vowels', icon: 'ไ' },
+  { path: '/lessons', label: 'lessons', icon: <BookIcon /> },
+  { path: '/tones', label: 'tones', icon: <ToneIcon /> },
+  { path: '/write', label: 'write', icon: <PencilIcon className="size-5" /> },
 ] as const
 
 const languages: { id: Language; flag: string; name: string }[] = [
@@ -74,11 +75,10 @@ const App = () => {
 
   return (
     <>
-      {/* On a phone the first row scrolls away and only the tabs stay. The shadow covers the sliver above the bar that shows at a fractional scroll position. */}
-      <header className="sticky -top-12 z-20 bg-purple text-white shadow-[0_-2px_var(--color-purple)] sm:top-0 [&_:focus-visible]:-outline-offset-2 [&_:focus-visible]:outline-current">
+      <header className="z-20 bg-purple px-[env(safe-area-inset-left)] text-white sm:sticky sm:top-0 [&_:focus-visible]:-outline-offset-2 [&_:focus-visible]:outline-current">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center px-2 sm:h-16 sm:flex-nowrap sm:gap-4 sm:px-6 lg:gap-6">
           <Link to="/" aria-label="My Thai" className="flex h-12 items-center px-2">
-            <img src={`${import.meta.env.BASE_URL}images/logo.svg`} alt="" width={491} height={741} className="h-10 w-auto sm:h-13" />
+            <img src={`${import.meta.env.BASE_URL}images/logo.svg`} alt="" width={100} height={100} className="size-10 sm:size-12" />
           </Link>
           <div role="group" aria-label={t('language')} className="mr-2 ml-auto flex rounded-md bg-black/25 p-0.5 sm:order-last sm:mr-0">
             {languages.map(({ id, flag, name }) => (
@@ -96,23 +96,26 @@ const App = () => {
               </button>
             ))}
           </div>
-          {/* The open tab is white and touches the page, so it reads as part of it. */}
-          <nav className="flex h-12 w-full items-end sm:h-full sm:w-auto sm:gap-1">
-            {pages.map(({ path, label }) => (
+          {/* On a phone the tabs are a bar at the bottom, like in an app. Elsewhere the open tab is white and touches the page, so it reads as part of it. */}
+          <nav className="fixed inset-x-0 bottom-0 z-20 flex h-(--tabs) gap-0.5 bg-purple px-1 pt-1 pb-[calc(0.25rem+env(safe-area-inset-bottom))] sm:static sm:h-full sm:items-end sm:gap-1 sm:p-0">
+            {pages.map(({ path, label, icon }) => (
               <NavLink
                 key={path}
                 to={path}
                 className={({ isActive }) =>
-                  `flex h-11 flex-auto items-center justify-center rounded-t-lg px-1 text-xs xs:text-sm font-extrabold transition-colors sm:h-12 sm:px-2 md:px-4 lg:px-6 lg:text-base ${isActive ? 'bg-white text-purple' : 'hover:bg-white/15'}`
+                  `flex flex-1 flex-col items-center justify-center rounded-lg text-xs font-extrabold transition-colors sm:h-12 sm:flex-auto sm:flex-row sm:rounded-b-none sm:px-2 sm:text-sm md:px-4 lg:px-6 lg:text-base ${isActive ? 'bg-white text-purple' : 'hover:bg-white/15'}`
                 }
               >
-                {t(label)}
+                <span aria-hidden="true" className="grid h-6 place-items-center font-thai text-xl leading-none sm:hidden">
+                  {icon}
+                </span>
+                <span className="leading-6 whitespace-nowrap sm:leading-[inherit]">{t(label)}</span>
               </NavLink>
             ))}
           </nav>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-4 pt-4 pb-20 sm:px-6 sm:pt-8">
+      <main className="mx-auto mb-(--tabs) max-w-6xl px-4 pt-4 pb-20 sm:px-[max(1.5rem,env(safe-area-inset-left))] sm:pt-8">
         {/* Before the pages, so that a page can still choose its own starting place. */}
         <ScrollToTop />
         <Suspense fallback={<p className="animate-late text-quiet">{t('loading')}</p>}>

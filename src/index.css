@@ -73,16 +73,18 @@
 
 @layer base {
   html {
-    /* The height of the header that stays in view, for what sticks below it. */
-    --header: 3rem;
+    /* What stays in view at the top and the bottom, for what sticks next to it. On a phone the tabs are at the bottom and the header scrolls away. */
+    --header: 0rem;
+    --tabs: calc(3.75rem + env(safe-area-inset-bottom));
     scrollbar-gutter: stable;
-    /* Keeps what the keyboard lands on clear of the header, and of the bar at the bottom on a phone. */
-    scroll-padding-block: 5rem 8rem;
+    /* Keeps what the keyboard lands on clear of the header, and of the bars at the bottom on a phone. */
+    scroll-padding-block: calc(var(--header) + 1rem) calc(var(--tabs) + 8rem);
   }
 
   @media (width >= 40rem) {
     html {
       --header: 4rem;
+      --tabs: 0rem;
     }
   }
 

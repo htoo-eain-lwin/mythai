@@ -34,7 +34,7 @@ export const LessonTopic = ({ topic, asked, sound }: Props) => {
           open={index === first}
           // The browser's Back button then returns to the part that was open.
           onToggle={({ currentTarget }) => currentTarget.open && navigate(lessonLink({ topic: topic.id, section: `${index + 1}` }), { replace: true })}
-          className="group scroll-mt-[calc(var(--header)-1rem)]"
+          className="group scroll-mt-12"
         >
           <summary className="tile flex min-h-14 list-none items-center gap-3 bg-rule px-4 pt-2 pb-3 [&::-webkit-details-marker]:hidden">
             <ChevronIcon className="size-5 transition-transform group-open:rotate-90" />
