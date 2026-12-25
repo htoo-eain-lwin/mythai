@@ -78,8 +78,8 @@ const App = () => {
       <header className="sticky -top-12 z-20 bg-purple text-white shadow-[0_-2px_var(--color-purple)] sm:top-0 [&_:focus-visible]:-outline-offset-2 [&_:focus-visible]:outline-current">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center px-2 sm:h-16 sm:flex-nowrap sm:gap-4 sm:px-6 lg:gap-6">
           <Link to="/" aria-label="My Thai" className="flex h-12 items-center px-2">
-            {/* On white, because its dark blue is lost on the purple. */}
-            <img src={`${import.meta.env.BASE_URL}images/logo.webp`} alt="" width={122} height={224} className="h-11 w-auto rounded-md bg-white px-1.5 py-0.5 sm:h-14" />
+            {/* Its white edge is part of the picture, because the dark blue is lost on the purple. */}
+            <img src={`${import.meta.env.BASE_URL}images/logo.webp`} alt="" width={128} height={224} className="h-12 w-auto py-px sm:h-16" />
           </Link>
           <div role="group" aria-label={t('language')} className="mr-2 ml-auto flex rounded-md bg-black/25 p-0.5 sm:order-last sm:mr-0">
             {languages.map(({ id, flag, name }) => (
