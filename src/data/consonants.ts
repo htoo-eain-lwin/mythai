@@ -88,3 +88,9 @@ export const inClass = (id: ConsonantClass) => consonants.filter((consonant) => 
 /** The order on the pages, which is also the order of the previous and next buttons. */
 export const ordered = classes.flatMap(inClass)
 export const letterAudio = ({ slug }: Consonant) => `audio/consonants/${slug}.mp3`
+
+/** How to say the letter alone, without its word: กอ is gor or ကော. */
+export const letterName = (letter: string): Both => {
+  const { en, my } = consonants.find((consonant) => consonant.letter === letter)!.pronunciation
+  return { en: en.split(' ')[0], my: my.split(' ')[0] }
+}

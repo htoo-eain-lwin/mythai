@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { classes, type ConsonantClass } from '../data/consonants'
+import { classes, letterName, type ConsonantClass } from '../data/consonants'
 import { letterSounds, spellSyllable, syllableAudio, vowelRows } from '../data/syllables'
 import { commonLetters, tones, type Tone } from '../data/tones'
 import { withConsonant, type Vowel } from '../data/vowels'
@@ -13,8 +13,6 @@ import { ThaiText } from './ThaiText'
 import { ToneCurve } from './ToneCurve'
 
 type Props = { play: (src: string) => void; playing: string | null }
-
-const cell = 'flex size-full flex-col items-center justify-center overflow-hidden rounded-md pt-1 pb-4'
 
 /** One letter with the long vowels and am, ai, ao, in the tones its group can make. The tones are always in the same order. */
 export const ToneLetters = ({ play, playing }: Props) => {
@@ -39,19 +37,18 @@ export const ToneLetters = ({ play, playing }: Props) => {
         </span>
       )
     }
-    const spelled = (
-      <span lang="th" className="font-thai text-base leading-[2] font-bold whitespace-nowrap xs:text-xl xs:leading-[1.8] sm:text-3xl sm:leading-[1.8]">
-        {thai}
-      </span>
-    )
-    const audio = syllableAudio(letter, vowel, tone)
-    if (!audio) return <span className={cell}>{spelled}</span>
-    // The vowel keeps ใ and ไ apart, which can share a recording.
-    const src = `${audio}#${vowel.slug}`
+    // The vowel keeps ใ and ไ apart, which share a recording.
+    const src = `${syllableAudio(letter, vowel, tone)}#${vowel.slug}`
     return (
-      <button type="button" onClick={() => play(src)} className={`tile group relative scroll-mt-36 ${cell} ${playing === src ? 'animate-pop bg-ink text-white' : 'bg-rule/50'}`}>
+      <button
+        type="button"
+        onClick={() => play(src)}
+        className={`tile group relative flex size-full scroll-mt-36 flex-col items-center justify-center overflow-hidden rounded-md pt-1 pb-4 ${playing === src ? 'animate-pop bg-ink text-white' : 'bg-rule/50'}`}
+      >
         <span className="sr-only">{t('play')} </span>
-        {spelled}
+        <span lang="th" className="font-thai text-base leading-[2] font-bold whitespace-nowrap xs:text-xl xs:leading-[1.8] sm:text-3xl sm:leading-[1.8]">
+          {thai}
+        </span>
         <SpeakerIcon />
         <span className={`absolute inset-x-0 bottom-0 h-1.5 transition-[height] group-hover:h-3 ${toneColors[tone]}`} />
       </button>
@@ -74,12 +71,14 @@ export const ToneLetters = ({ play, playing }: Props) => {
           <button
             key={id}
             type="button"
-            lang="th"
             aria-pressed={id === letter}
             onClick={() => setLetters({ ...letters, [group]: id })}
-            className="tile bg-rule pt-0.5 pb-2 text-center font-thai text-2xl leading-[1.6] font-bold aria-pressed:bg-ink aria-pressed:text-white"
+            className="tile bg-rule pt-0.5 pb-3 text-center aria-pressed:bg-ink aria-pressed:text-white"
           >
-            {id}
+            <span lang="th" className="block font-thai text-2xl leading-[1.6] font-bold">
+              {id}
+            </span>
+            <span className="block text-sm">{letterName(id)[language]}</span>
           </button>
         ))}
       </div>

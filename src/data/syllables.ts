@@ -1,7 +1,6 @@
-import { classes, sampleLetter, type ConsonantClass } from './consonants'
-import recordings from './recorded.json'
-import { soundOf, toneAudio, tones, type Tone } from './tones'
-import { groupTones, vowelAudio, vowels, type Vowel } from './vowels'
+import { type ConsonantClass } from './consonants'
+import { soundOf, tones, type Tone } from './tones'
+import { vowels, type Vowel } from './vowels'
 
 /** The vowels of the table, in its order. The short ones are only on the Vowels page. */
 export const vowelRows = (['long', 'extra'] as const).map((group) => ({ group, vowels: vowels.filter((vowel) => vowel.group === group) }))
@@ -22,21 +21,9 @@ export const spellSyllable = (letter: string, group: ConsonantClass, vowel: Vowe
   return mark === undefined ? undefined : vowel.pattern.replace(/-([\u0E31\u0E34-\u0E39]?)/, `${letter}$1${mark}`)
 }
 
-/** Every clip in public/audio/tones. The build makes the list from the folder. */
-const recorded = new Set<string>(recordings)
-
-/** The recording of a syllable, or nothing when it has none yet. Letters that sound the same share it. */
-export const syllableAudio = (letter: string, vowel: Vowel, tone: Tone) => {
-  const sound = soundOf(letter)
-  const slug = `${sound}${vowel.sound}-${tone}`
-  if (recorded.has(slug)) return toneAudio(slug)
-  if (vowel.group === 'standalone') return undefined
-  // The Vowels page has every vowel with ก, ข and ค, each in the tone it has without a mark.
-  const { group } = vowel
-  const sample = classes.find((id) => soundOf(sampleLetter[id]) === sound && groupTones[group][id] === tone)
-  return sample && vowelAudio(vowel, sample)
-}
+/** The recording of a syllable. Letters that sound the same share it, and so do ใ and ไ. */
+export const syllableAudio = (letter: string, vowel: Vowel, tone: Tone) => `audio/syllables/${soundOf(letter)}${vowel.sound}-${tone}.mp3`
 
 /** Every recording in the table of one letter. */
 export const letterSounds = (letter: string, group: ConsonantClass) =>
-  vowelRows.flatMap((row) => row.vowels.flatMap((vowel) => tones.flatMap(({ tone }) => (spellSyllable(letter, group, vowel, tone) && syllableAudio(letter, vowel, tone)) || [])))
+  vowelRows.flatMap((row) => row.vowels.flatMap((vowel) => tones.flatMap(({ tone }) => (spellSyllable(letter, group, vowel, tone) ? syllableAudio(letter, vowel, tone) : []))))
