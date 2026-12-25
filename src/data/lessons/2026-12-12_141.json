@@ -35,8 +35,8 @@
           "audio": "audio/lessons/d73fba748e7c.mp3",
           "sure": true,
           "note": {
-            "en": "It goes before the verb: ไม่ไป = not go.",
-            "my": "ကြိယာရဲ့ ရှေ့မှာ ထားပါတယ်။ ไม่ไป = မသွားဘူး။"
+            "en": "It goes before the verb: ไม่ไป (mây pay) = not go.",
+            "my": "ကြိယာရဲ့ ရှေ့မှာ ထားပါတယ်။ ไม่ไป (mây pay) = မသွားဘူး။"
           }
         },
         {
@@ -47,8 +47,8 @@
           "audio": "audio/lessons/551bc1b5fb32.mp3",
           "sure": true,
           "note": {
-            "en": "ไม่อยากไป = do not want to go.",
-            "my": "ไม่อยากไป = မသွားချင်ဘူး။"
+            "en": "ไม่อยากไป (mây yàak pay) = do not want to go.",
+            "my": "ไม่อยากไป (mây yàak pay) = မသွားချင်ဘူး။"
           }
         },
         {
@@ -59,8 +59,8 @@
           "audio": "audio/lessons/a9f1f8136ca1.mp3",
           "sure": true,
           "note": {
-            "en": "Put ไหม at the end to ask. Change the verb: อยากไปไหม = do you want to go?",
-            "my": "မေးချင်ရင် အဆုံးမှာ ไหม ထည့်ပါ။ ကြိယာ ပြောင်းလို့ ရပါတယ်။ อยากไปไหม = သွားချင်လား။"
+            "en": "Put ไหม (máy) at the end to ask. Change the verb: อยากไปไหม (yàak pay máy) = do you want to go?",
+            "my": "မေးချင်ရင် အဆုံးမှာ ไหม (máy) ထည့်ပါ။ ကြိယာ ပြောင်းလို့ ရပါတယ်။ อยากไปไหม (yàak pay máy) = သွားချင်လား။"
           }
         },
         {
@@ -79,8 +79,8 @@
           "audio": "audio/lessons/b3c0af2851e2.mp3",
           "sure": true,
           "note": {
-            "en": "With ไม่, อะไร means anything.",
-            "my": "ไม่ နဲ့ တွဲရင် อะไร က ဘာမှ လို့ အဓိပ္ပာယ်ရပါတယ်။"
+            "en": "With ไม่ (mây), อะไร (à ray) means anything.",
+            "my": "ไม่ (mây) နဲ့ တွဲရင် อะไร (à ray) က ဘာမှ လို့ အဓိပ္ပာယ်ရပါတယ်။"
           }
         }
       ]
@@ -101,7 +101,7 @@
         },
         {
           "thai": "ไม่ควรพูดแบบนี้",
-          "reading": "mây khuaan phûut bɛ̀ɛp níi",
+          "reading": "mây khuuan phûut bɛ̀ɛp níi",
           "en": "should not talk like this",
           "my": "ဒီလို မပြောသင့်ဘူး",
           "audio": "audio/lessons/c070c40073e6.mp3",
@@ -169,19 +169,19 @@
         },
         {
           "thai": "กินได้แล้ว",
-          "reading": "kin dây lɛ́ɛw",
+          "reading": "kin dâay lɛ́ɛw",
           "en": "you can eat now",
           "my": "စားလို့ ရပြီ",
           "audio": "audio/lessons/8381ca293871.mp3",
           "sure": true,
           "note": {
-            "en": "Verb + ได้แล้ว = it is OK to do it now.",
-            "my": "ကြိယာ + ได้แล้ว = လုပ်လို့ ရပြီ။"
+            "en": "Verb + ได้แล้ว (dâay lɛ́ɛw) = it is OK to do it now.",
+            "my": "ကြိယာ + ได้แล้ว (dâay lɛ́ɛw) = လုပ်လို့ ရပြီ။"
           }
         },
         {
           "thai": "ไปได้แล้ว",
-          "reading": "pay dây lɛ́ɛw",
+          "reading": "pay dâay lɛ́ɛw",
           "en": "you can go now",
           "my": "သွားလို့ ရပြီ",
           "audio": "audio/lessons/b588259f3ca4.mp3",
@@ -197,26 +197,26 @@
         },
         {
           "thai": "ได้ไปตลาด",
-          "reading": "dây pay tà làat",
+          "reading": "dâay pay tà làat",
           "en": "got to go to the market",
           "my": "ဈေးသွားခဲ့ရတယ်",
           "audio": "audio/lessons/2cbced9fd912.mp3",
           "sure": true,
           "note": {
-            "en": "ได้ before the verb: it happened. ได้ after the verb: can.",
-            "my": "ได้ က ကြိယာရှေ့မှာဆို ...ခဲ့ရတယ်၊ ကြိယာနောက်မှာဆို ...လို့ရတယ် ပါ။"
+            "en": "ได้ (dâay) before the verb: it happened. ได้ (dâay) after the verb: can.",
+            "my": "ได้ (dâay) က ကြိယာရှေ့မှာဆို ...ခဲ့ရတယ်၊ ကြိယာနောက်မှာဆို ...လို့ရတယ် ပါ။"
           }
         },
         {
           "thai": "ไม่ได้ไป",
-          "reading": "mây dây pay",
+          "reading": "mây dâay pay",
           "en": "did not go",
           "my": "မသွားခဲ့ဘူး",
           "audio": "audio/lessons/0eab0e11190a.mp3",
           "sure": true,
           "note": {
-            "en": "Do not add แล้ว at the end. ไม่ได้พูด = did not say it.",
-            "my": "အဆုံးမှာ แล้ว မထည့်ပါနဲ့။ ไม่ได้พูด = မပြောခဲ့ဘူး။"
+            "en": "Do not add แล้ว (lɛ́ɛw) at the end. ไม่ได้พูด (mây dâay phûut) = did not say it.",
+            "my": "အဆုံးမှာ แล้ว (lɛ́ɛw) မထည့်ပါနဲ့။ ไม่ได้พูด (mây dâay phûut) = မပြောခဲ့ဘူး။"
           }
         }
       ]
@@ -273,7 +273,7 @@
         },
         {
           "thai": "ตอนเที่ยง",
-          "reading": "tɔɔn thîaang",
+          "reading": "tɔɔn thîiang",
           "en": "at midday",
           "my": "နေ့လယ်ပိုင်း",
           "audio": "audio/lessons/532734b7caa2.mp3",

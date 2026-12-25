@@ -25,7 +25,7 @@ npm run dev
 
 - `src/data/` holds what is taught, and where each sound file is. `src/data/text.ts` holds every other text on the pages, in both languages.
 - `src/components/` has one `...Page.tsx` file per tab, and the parts they are made of.
-- `src/lib/` holds the rest: sound, saved progress, colours, and how a drawn letter is judged.
+- `src/lib/` holds the rest: sound, search, the quiz, colours, and how a drawn letter is judged.
 
 `npm run lint` has to pass without warnings.
 
@@ -35,9 +35,13 @@ Each recording of a class is one file in `src/data/lessons/`, named `<date>_<num
 
 After adding a lesson, put its new words in `src/data/topics.ts`, spelled as in the lesson file. Until then they show under "New words" at the top of the page. Keep a part to about ten words, because it is learned in one go. A word belongs in one part only.
 
-Words with `"sure": false` stay off the site. They can have a place in a topic already, and appear there once they are confirmed. Learned words are saved in the browser by their Thai spelling, so moving a word to another topic keeps its progress.
+Words with `"sure": false` stay off the site. They can have a place in a topic already, and appear there once they are confirmed.
 
 All words together are one download of about 45 KB, fetched after the first page has loaded. The sounds of a topic are fetched when it is opened.
+
+Each part ends in a quiz (`src/components/Quiz.tsx`). Its wrong answers come from the same topic, and words that share a meaning are never offered together (`src/lib/quiz.ts`).
+
+Nothing about a learner is saved, only the chosen language. Progress would be lost with the browser's data, so it waits for a database.
 
 ## Writing
 

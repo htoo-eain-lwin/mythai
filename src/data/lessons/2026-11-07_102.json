@@ -75,8 +75,8 @@
           "audio": "audio/lessons/035a53ab6b49.mp3",
           "sure": true,
           "note": {
-            "en": "Short spoken form of มหาวิทยาลัย.",
-            "my": "มหาวิทยาลัย ကို အပြောမှာ အတိုခေါ်တာပါ။"
+            "en": "Short spoken form of มหาวิทยาลัย (má hǎa wít thá yaa lay).",
+            "my": "มหาวิทยาลัย (má hǎa wít thá yaa lay) ကို အပြောမှာ အတိုခေါ်တာပါ။"
           }
         },
         {
@@ -111,13 +111,13 @@
           "audio": "audio/lessons/0ff21b9cd6a6.mp3",
           "sure": true,
           "note": {
-            "en": "Add what it sells: ร้านกาแฟ is a coffee shop, ร้านอาหาร is a restaurant.",
-            "my": "နောက်မှာ ရောင်းတဲ့ပစ္စည်း ထည့်ပါ။ ร้านกาแฟ = ကော်ဖီဆိုင်၊ ร้านอาหาร = စားသောက်ဆိုင်။"
+            "en": "Add what it sells: ร้านกาแฟ (ráan kaa fɛɛ) is a coffee shop, ร้านอาหาร (ráan aa hǎan) is a restaurant.",
+            "my": "နောက်မှာ ရောင်းတဲ့ပစ္စည်း ထည့်ပါ။ ร้านกาแฟ (ráan kaa fɛɛ) = ကော်ဖီဆိုင်၊ ร้านอาหาร (ráan aa hǎan) = စားသောက်ဆိုင်။"
           }
         },
         {
           "thai": "ห้องน้ำ",
-          "reading": "hɔ̂ng náam",
+          "reading": "hɔ̂ɔng náam",
           "en": "bathroom, toilet",
           "my": "အိမ်သာ",
           "audio": "audio/lessons/089cf102a2fc.mp3",
@@ -175,8 +175,8 @@
           "audio": "audio/lessons/33c48feec796.mp3",
           "sure": true,
           "note": {
-            "en": "Example: ไปเล่นแบดมินตัน = to go and play badminton.",
-            "my": "ဥပမာ ไปเล่นแบดมินตัน = ဘတ်မင်တန် သွားကစားတယ်။"
+            "en": "Example: ไปเล่นแบดมินตัน (pay lên bɛ̀t min tân) = to go and play badminton.",
+            "my": "ဥပမာ ไปเล่นแบดมินตัน (pay lên bɛ̀t min tân) = ဘတ်မင်တန် သွားကစားတယ်။"
           }
         }
       ]
@@ -211,8 +211,8 @@
           "audio": "audio/lessons/d0ea986e4117.mp3",
           "sure": true,
           "note": {
-            "en": "Monday to Friday = วันจันทร์ถึงวันศุกร์",
-            "my": "တနင်္လာကနေ သောကြာအထိ = วันจันทร์ถึงวันศุกร์"
+            "en": "Monday to Friday = วันจันทร์ถึงวันศุกร์ (wan jan thɨ̌ng wan sùk)",
+            "my": "တနင်္လာကနေ သောကြာအထိ = วันจันทร์ถึงวันศุกร์ (wan jan thɨ̌ng wan sùk)"
           }
         },
         {
@@ -265,14 +265,14 @@
         },
         {
           "thai": "กี่ชั่วโมง",
-          "reading": "kìi chûa moong",
+          "reading": "kìi chûua moong",
           "en": "how many hours?",
           "my": "ဘယ်နှနာရီကြာလဲ",
           "audio": "audio/lessons/c461c9d3b5f9.mp3",
           "sure": true,
           "note": {
-            "en": "Asks how long. Do not mix it up with กี่โมง.",
-            "my": "ဘယ်လောက်ကြာလဲ မေးတာပါ။ กี่โมง နဲ့ မရောပါနဲ့။"
+            "en": "Asks how long. Do not mix it up with กี่โมง (kìi moong).",
+            "my": "ဘယ်လောက်ကြာလဲ မေးတာပါ။ กี่โมง (kìi moong) နဲ့ မရောပါနဲ့။"
           }
         },
         {
@@ -299,8 +299,8 @@
           "audio": "audio/lessons/dae1c3ab25ee.mp3",
           "sure": true,
           "note": {
-            "en": "It goes in front: แค่วันนี้ = only today, แค่ 15 นาที = only 15 minutes.",
-            "my": "ရှေ့မှာ ထားရပါတယ်။ แค่วันนี้ = ဒီနေ့ပဲ၊ แค่ 15 นาที = ၁၅ မိနစ်ပဲ။"
+            "en": "It goes in front: แค่วันนี้ (khɛ̂ɛ wan níi) = only today, แค่ 15 นาที (khɛ̂ɛ sìp hâa naa thii) = only 15 minutes.",
+            "my": "ရှေ့မှာ ထားရပါတယ်။ แค่วันนี้ (khɛ̂ɛ wan níi) = ဒီနေ့ပဲ၊ แค่ 15 นาที (khɛ̂ɛ sìp hâa naa thii) = ၁၅ မိနစ်ပဲ။"
           }
         },
         {
@@ -512,14 +512,16 @@
     "tips": [
       {
         "thai": "ตีหนึ่ง 15 นาที",
-        "en": "1:15. Add the minutes, then นาที.",
-        "my": "၁ နာရီ ၁၅ မိနစ်။ မိနစ်ဂဏန်းနောက်မှာ นาที ထည့်ပါ။",
+        "reading": "tii nɨ̀ng sìp hâa naa thii",
+        "en": "1:15. Add the minutes, then นาที (naa thii).",
+        "my": "၁ နာရီ ၁၅ မိနစ်။ မိနစ်ဂဏန်းနောက်မှာ นาที (naa thii) ထည့်ပါ။",
         "audio": "audio/lessons/41874eb9f8f7.mp3"
       },
       {
         "thai": "สิบโมงครึ่ง",
-        "en": "10:30. Say ครึ่ง (half) instead of 30 minutes.",
-        "my": "၁၀ နာရီခွဲ။ မိနစ် ၃၀ အစား ครึ่ง လို့ ပြောလို့ရပါတယ်။",
+        "reading": "sìp moong khrɨ̂ng",
+        "en": "10:30. Say ครึ่ง (khrɨ̂ng, half) instead of 30 minutes.",
+        "my": "၁၀ နာရီခွဲ။ မိနစ် ၃၀ အစား ครึ่ง (khrɨ̂ng) လို့ ပြောလို့ရပါတယ်။",
         "audio": "audio/lessons/470223aa3246.mp3"
       }
     ]

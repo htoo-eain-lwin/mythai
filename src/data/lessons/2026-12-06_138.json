@@ -31,8 +31,8 @@
           "audio": "audio/lessons/4f49ca421e89.mp3",
           "sure": true,
           "note": {
-            "en": "Often also spelled โบว์.",
-            "my": "โบว์ လို့လည်း ရေးကြပါတယ်။"
+            "en": "Often also spelled โบว์ (boo).",
+            "my": "โบว์ (boo) လို့လည်း ရေးကြပါတယ်။"
           }
         },
         {
@@ -93,14 +93,14 @@
       "words": [
         {
           "thai": "ใบบัว",
-          "reading": "bay buaa",
+          "reading": "bay buua",
           "en": "lotus leaf",
           "my": "ကြာရွက်",
           "audio": "audio/lessons/21dbacf56145.mp3",
           "sure": true,
           "note": {
-            "en": "ใบ (bay) = leaf. บัว (buaa) = lotus.",
-            "my": "ใบ (bay) = အရွက်။ บัว (buaa) = ကြာ။"
+            "en": "ใบ (bay) = leaf. บัว (buua) = lotus.",
+            "my": "ใบ (bay) = အရွက်။ บัว (buua) = ကြာ။"
           }
         },
         {
@@ -111,25 +111,25 @@
           "audio": "audio/lessons/ddd86d7962c7.mp3",
           "sure": true,
           "note": {
-            "en": "One word, two meanings. As a noun it is an island, as in เกาะสมุย.",
-            "my": "အဓိပ္ပာယ် နှစ်မျိုးရှိပါတယ်။ နာမ်အနေနဲ့ဆို ကျွန်းပါ၊ ဥပမာ เกาะสมุย။"
+            "en": "One word, two meanings. As a noun it is an island, as in เกาะสมุย (kɔ̀ sà mǔy).",
+            "my": "အဓိပ္ပာယ် နှစ်မျိုးရှိပါတယ်။ နာမ်အနေနဲ့ဆို ကျွန်းပါ၊ ဥပမာ เกาะสมุย (kɔ̀ sà mǔy)။"
           }
         },
         {
           "thai": "ตัวอะไร",
-          "reading": "tuaa à ray",
+          "reading": "tuua à ray",
           "en": "what animal, what creature",
           "my": "ဘာကောင်လဲ",
           "audio": "audio/lessons/4182810930ed.mp3",
           "sure": true,
           "note": {
-            "en": "ตัว (tuaa) is the counting word for animals.",
-            "my": "ตัว (tuaa) က အကောင်ရေတွက်တဲ့ စကားလုံးပါ။"
+            "en": "ตัว (tuua) is the counting word for animals.",
+            "my": "ตัว (tuua) က အကောင်ရေတွက်တဲ့ စကားလုံးပါ။"
           }
         },
         {
           "thai": "มัว",
-          "reading": "muaa",
+          "reading": "muua",
           "en": "dim, blurry",
           "my": "မှုန်ဝါးတယ်",
           "audio": "audio/lessons/9625e946fcfe.mp3",
@@ -147,8 +147,8 @@
           "audio": "audio/lessons/1c3508240980.mp3",
           "sure": true,
           "note": {
-            "en": "Swap the two parts and แลดู (lɛɛ duu) means to look over at. Example: ดูแลพ่อแม่ = to look after your parents.",
-            "my": "ရှေ့နောက်ပြောင်းရင် แลดู (lɛɛ duu) = လှမ်းကြည့်တယ် ဖြစ်ပါတယ်။ ဥပမာ ดูแลพ่อแม่ = မိဘကို ပြုစုစောင့်ရှောက်တယ်။"
+            "en": "Swap the two parts and แลดู (lɛɛ duu) means to look over at. Example: ดูแลพ่อแม่ (duu lɛɛ phɔ̂ɔ mɛ̂ɛ) = to look after your parents.",
+            "my": "ရှေ့နောက်ပြောင်းရင် แลดู (lɛɛ duu) = လှမ်းကြည့်တယ် ဖြစ်ပါတယ်။ ဥပမာ ดูแลพ่อแม่ (duu lɛɛ phɔ̂ɔ mɛ̂ɛ) = မိဘကို ပြုစုစောင့်ရှောက်တယ်။"
           }
         }
       ]
@@ -217,7 +217,7 @@
         },
         {
           "thai": "หัวหน้า",
-          "reading": "hǔaa nâa",
+          "reading": "hǔua nâa",
           "en": "boss, team leader",
           "my": "ခေါင်းဆောင်",
           "audio": "audio/lessons/6d76c23f2f16.mp3",
@@ -239,8 +239,8 @@
           "audio": "audio/lessons/f9d4ed97e89a.mp3",
           "sure": true,
           "note": {
-            "en": "Goes at the end, after the verb: ไปยังไง = how do you go?",
-            "my": "ကြိယာနောက် စာကြောင်းအဆုံးမှာ ထားပါတယ်။ ไปยังไง = ဘယ်လိုသွားလဲ။"
+            "en": "Goes at the end, after the verb: ไปยังไง (pay yang ngay) = how do you go?",
+            "my": "ကြိယာနောက် စာကြောင်းအဆုံးမှာ ထားပါတယ်။ ไปยังไง (pay yang ngay) = ဘယ်လိုသွားလဲ။"
           }
         },
         {
@@ -283,8 +283,8 @@
           "audio": "audio/lessons/90c56fb66f37.mp3",
           "sure": true,
           "note": {
-            "en": "ไปตลาดยังไง = how do you get to the market?",
-            "my": "ไปตลาดยังไง = ဈေးကို ဘယ်လိုသွားလဲ။"
+            "en": "ไปตลาดยังไง (pay tà làat yang ngay) = how do you get to the market?",
+            "my": "ไปตลาดยังไง (pay tà làat yang ngay) = ဈေးကို ဘယ်လိုသွားလဲ။"
           }
         }
       ]
@@ -297,7 +297,7 @@
       "words": [
         {
           "thai": "เมื่อวาน",
-          "reading": "mɨ̂aa waan",
+          "reading": "mɨ̂ɨa waan",
           "en": "yesterday",
           "my": "မနေ့က",
           "audio": "audio/lessons/1a824977009d.mp3",
@@ -311,8 +311,8 @@
           "audio": "audio/lessons/0dd4451e534d.mp3",
           "sure": true,
           "note": {
-            "en": "Put it after the time word: เดือนที่แล้ว = last month.",
-            "my": "အချိန်ပြစကားလုံး နောက်မှာ ထားပါတယ်။ เดือนที่แล้ว = ပြီးခဲ့တဲ့လ။"
+            "en": "Put it after the time word: เดือนที่แล้ว (dɨɨan thîi lɛ́ɛw) = last month.",
+            "my": "အချိန်ပြစကားလုံး နောက်မှာ ထားပါတယ်။ เดือนที่แล้ว (dɨɨan thîi lɛ́ɛw) = ပြီးခဲ့တဲ့လ။"
           }
         },
         {
@@ -337,14 +337,14 @@
         },
         {
           "thai": "ห้าชั่วโมงที่แล้ว",
-          "reading": "hâa chûaa moong thîi lɛ́ɛw",
+          "reading": "hâa chûua moong thîi lɛ́ɛw",
           "en": "five hours ago",
           "my": "လွန်ခဲ့တဲ့ ငါးနာရီက",
           "audio": "audio/lessons/d67227040ae3.mp3",
           "sure": true,
           "note": {
-            "en": "Use ชั่วโมง for a length of time. ห้าโมง is a time on the clock.",
-            "my": "ကြာချိန်ပြောရင် ชั่วโมง သုံးပါ။ ห้าโมง ဆိုရင် နာရီအချိန် ဖြစ်သွားပါတယ်။"
+            "en": "Use ชั่วโมง (chûua moong) for a length of time. ห้าโมง (hâa moong) is a time on the clock.",
+            "my": "ကြာချိန်ပြောရင် ชั่วโมง (chûua moong) သုံးပါ။ ห้าโมง (hâa moong) ဆိုရင် နာရီအချိန် ဖြစ်သွားပါတယ်။"
           }
         },
         {
@@ -371,8 +371,8 @@
           "audio": "audio/lessons/732c2516a8cb.mp3",
           "sure": true,
           "note": {
-            "en": "พรุ่งนี้ว่างไหม = are you free tomorrow?",
-            "my": "พรุ่งนี้ว่างไหม = မနက်ဖြန် အားလား။"
+            "en": "พรุ่งนี้ว่างไหม (phrûng níi wâang máy) = are you free tomorrow?",
+            "my": "พรุ่งนี้ว่างไหม (phrûng níi wâang máy) = မနက်ဖြန် အားလား။"
           }
         }
       ]
@@ -397,7 +397,7 @@
         },
         {
           "thai": "ไปเที่ยว",
-          "reading": "pay thîaaw",
+          "reading": "pay thîiaw",
           "en": "to go on a trip, to visit",
           "my": "အလည်သွားတယ်",
           "audio": "audio/lessons/d09a27e21a47.mp3",
@@ -405,14 +405,14 @@
         },
         {
           "thai": "ได้ไปที่ไหนบ้าง",
-          "reading": "dây pay thîi nǎy bâang",
+          "reading": "dâay pay thîi nǎy bâang",
           "en": "where did you get to go?",
           "my": "ဘယ်တွေ သွားခဲ့လဲ",
           "audio": "audio/lessons/72d3df597407.mp3",
           "sure": true,
           "note": {
-            "en": "ได้ (dây) before the verb here shows it already happened.",
-            "my": "ဒီမှာ ကြိယာရှေ့က ได้ (dây) က လုပ်ခဲ့ပြီးတာကို ပြပါတယ်။"
+            "en": "ได้ (dâay) before the verb here shows it already happened.",
+            "my": "ဒီမှာ ကြိယာရှေ့က ได้ (dâay) က လုပ်ခဲ့ပြီးတာကို ပြပါတယ်။"
           }
         },
         {
@@ -429,7 +429,7 @@
         },
         {
           "thai": "ไม่ได้กินข้าวเลย",
-          "reading": "mây dây kin khâaw ləəy",
+          "reading": "mây dâay kin khâaw ləəy",
           "en": "didn't eat at all",
           "my": "ထမင်း လုံးဝ မစားခဲ့ဘူး",
           "audio": "audio/lessons/f5a28d3e32f1.mp3",
@@ -459,8 +459,8 @@
           "audio": "audio/lessons/13efb164659a.mp3",
           "sure": true,
           "note": {
-            "en": "Add a verb in front: ขายหมดแล้ว = sold out, กินหมดแล้ว = eaten up.",
-            "my": "ရှေ့မှာ ကြိယာ ထည့်လို့ရပါတယ်။ ขายหมดแล้ว = ရောင်းကုန်ပြီ၊ กินหมดแล้ว = စားကုန်ပြီ။"
+            "en": "Add a verb in front: ขายหมดแล้ว (khǎay mòt lɛ́ɛw) = sold out, กินหมดแล้ว (kin mòt lɛ́ɛw) = eaten up.",
+            "my": "ရှေ့မှာ ကြိယာ ထည့်လို့ရပါတယ်။ ขายหมดแล้ว (khǎay mòt lɛ́ɛw) = ရောင်းကုန်ပြီ၊ กินหมดแล้ว (kin mòt lɛ́ɛw) = စားကုန်ပြီ။"
           }
         }
       ]
@@ -481,7 +481,7 @@
         },
         {
           "thai": "แต่งตัว",
-          "reading": "tɛ̀ng tuaa",
+          "reading": "tɛ̀ng tuua",
           "en": "to get dressed",
           "my": "အဝတ်အစားလဲတယ်",
           "audio": "audio/lessons/8d9ee154b509.mp3",
@@ -523,8 +523,8 @@
           "audio": "audio/lessons/d6b4378b7a5e.mp3",
           "sure": true,
           "note": {
-            "en": "เล่น (lên) = to play. You also say เล่น Facebook.",
-            "my": "เล่น (lên) = ကစားတယ်။ เล่น Facebook လို့လည်း ပြောပါတယ်။"
+            "en": "เล่น (lên) = to play. You also say เล่น (lên) Facebook.",
+            "my": "เล่น (lên) = ကစားတယ်။ เล่น (lên) Facebook လို့လည်း ပြောပါတယ်။"
           }
         },
         {
@@ -655,8 +655,8 @@
           "audio": "audio/lessons/1627e89872cb.mp3",
           "sure": true,
           "note": {
-            "en": "หนังสือสองเล่ม = two books.",
-            "my": "หนังสือสองเล่ม = စာအုပ် နှစ်အုပ်။"
+            "en": "หนังสือสองเล่ม (nǎng sɨ̌ɨ sɔ̌ɔng lêm) = two books.",
+            "my": "หนังสือสองเล่ม (nǎng sɨ̌ɨ sɔ̌ɔng lêm) = စာအုပ် နှစ်အုပ်။"
           }
         },
         {
@@ -667,8 +667,8 @@
           "audio": "audio/lessons/3cf2a36556fe.mp3",
           "sure": true,
           "note": {
-            "en": "The library uses สมุด, not หนังสือ, even though it is full of books to read.",
-            "my": "ဖတ်စာအုပ်တွေ ရှိပေမဲ့ หนังสือ မသုံးဘဲ สมุด ကို သုံးပါတယ်။"
+            "en": "The library uses สมุด (sà mùt), not หนังสือ (nǎng sɨ̌ɨ), even though it is full of books to read.",
+            "my": "ဖတ်စာအုပ်တွေ ရှိပေမဲ့ หนังสือ (nǎng sɨ̌ɨ) မသုံးဘဲ สมุด (sà mùt) ကို သုံးပါတယ်။"
           }
         }
       ]
@@ -809,7 +809,7 @@
         },
         {
           "thai": "เก็บเงิน",
-          "reading": "kèp ngəən",
+          "reading": "kèp ngən",
           "en": "to save money",
           "my": "ပိုက်ဆံစုတယ်",
           "audio": "audio/lessons/3a61e4dc7028.mp3",

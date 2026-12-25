@@ -28,6 +28,12 @@ export const ChevronIcon = ({ className = 'size-5' }: Props) => (
   </svg>
 )
 
+export const CrossIcon = ({ className = 'size-5' }: Props) => (
+  <svg viewBox="0 0 24 24" className={`shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="4" aria-hidden="true">
+    <path d="M5 5l14 14M19 5L5 19" />
+  </svg>
+)
+
 export const CheckIcon = ({ className = 'size-5' }: Props) => (
   <svg viewBox="0 0 24 24" className={`shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="4" aria-hidden="true">
     <path d="M4 13l5 5L20 6" />

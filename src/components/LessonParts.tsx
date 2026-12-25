@@ -7,7 +7,7 @@ import type { useAudio } from '../lib/useAudio'
 import { SpeakerIcon } from './Icons'
 import { ThaiText } from './ThaiText'
 
-export type Sound = Pick<ReturnType<typeof useAudio>, 'play' | 'playing'>
+export type Sound = Pick<ReturnType<typeof useAudio>, 'play' | 'playing' | 'failed'>
 
 /** What to do next. On a phone it is always at the bottom of the screen, within reach of the thumb. */
 export const NextBar = ({ children }: { children: ReactNode }) => (
@@ -41,14 +41,15 @@ export const Reading = ({ text }: { text: string }) => (
   </span>
 )
 
-export const Speaker = ({ card, sound }: { card: Card; sound: Sound }) => {
+/** Nameless when the label must not give the word away. */
+export const Speaker = ({ card, sound, isNameless = false }: { card: Card; sound: Sound; isNameless?: boolean }) => {
   const { t } = useLanguage()
   const { audio } = card
   if (!audio) return null
   return (
     <button
       type="button"
-      aria-label={`${t('play')} ${card.thai}`}
+      aria-label={isNameless ? t('play') : `${t('play')} ${card.thai}`}
       onClick={() => sound.play(audio)}
       className={`tile grid size-11 shrink-0 place-items-center pb-1 ${sound.playing === audio ? 'animate-pop bg-yellow text-ink' : 'bg-rule text-ink'}`}
     >
@@ -57,11 +58,11 @@ export const Speaker = ({ card, sound }: { card: Card; sound: Sound }) => {
   )
 }
 
-export const Meaning = ({ card, large = false }: { card: Card; large?: boolean }) => {
+const Meaning = ({ card }: { card: Card }) => {
   const { language } = useLanguage()
   return (
     <div>
-      <p className={large ? 'text-2xl font-extrabold text-balance' : 'text-lg'}>
+      <p className="text-lg">
         <ThaiText text={card.meaning[language]} />
       </p>
       {card.note && (

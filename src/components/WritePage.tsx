@@ -1,12 +1,11 @@
 import { useLayoutEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { classes, consonants, inClass, letterAudio, ordered, type Consonant } from '../data/consonants'
+import { classes, inClass, letterAudio, ordered, type Consonant } from '../data/consonants'
 import { classColors } from '../lib/colors'
 import { useLanguage } from '../lib/language'
 import { useAudio } from '../lib/useAudio'
-import { useWritten } from '../lib/written'
 import { AudioError } from './AudioError'
-import { CheckIcon, SpeakerIcon } from './Icons'
+import { SpeakerIcon } from './Icons'
 import { Tabs } from './Tabs'
 import { MemoryStep, TraceStep, WatchStep } from './WriteSteps'
 
@@ -28,9 +27,8 @@ const scrollToStart = () => {
 const focusTab = (step: Step) => document.getElementById(`tab-${step}`)?.focus({ preventScroll: true })
 
 const WritePage = () => {
-  const { language, t, digits } = useLanguage()
+  const { language, t } = useLanguage()
   const { play, playing, failed } = useAudio()
-  const { written, addWritten } = useWritten()
   const [params, setParams] = useSearchParams()
   const letter = ordered.find(({ slug }) => slug === params.get('letter')) ?? ordered[0]
   /** Where the learner is with a letter. `isChecked` is about writing it from memory: until then the page does not show it. */
@@ -98,9 +96,8 @@ const WritePage = () => {
                 focusTab('watch')
               }}
               onRetry={() => setIsChecked(false)}
-              onVerdict={(isRight) => {
+              onVerdict={() => {
                 setIsChecked(true)
-                if (isRight) addWritten(letter.slug)
                 sayLetter()
               }}
             />
@@ -109,38 +106,24 @@ const WritePage = () => {
       </div>
 
       <section aria-labelledby="letters" className="pt-8 lg:pt-0">
-        <h2 id="letters" className="section-title">
+        <h2 id="letters" className="section-title mb-3">
           {t('letters')}
         </h2>
-        <p className="mt-1 mb-3 text-sm text-quiet">
-          {t('written')}: <span className="tabular-nums">
-            {digits(ordered.filter(({ slug }) => written.includes(slug)).length)} / {digits(consonants.length)}
-          </span>
-        </p>
         {classes.map((id) => (
           <ul key={id} aria-label={t(id)} className="mb-5 grid grid-cols-6 gap-1.5 min-[26rem]:grid-cols-8 lg:grid-cols-9">
-            {inClass(id).map((consonant) => {
-              const isWritten = written.includes(consonant.slug)
-              return (
-                <li key={consonant.slug} className="relative">
-                  <button
-                    type="button"
-                    lang="th"
-                    aria-current={consonant === letter || undefined}
-                    onClick={() => choose(consonant)}
-                    className={`tile w-full pb-1 font-thai text-2xl leading-[1.9] font-bold ${consonant === letter ? 'bg-yellow text-ink' : classColors[id].block}`}
-                  >
-                    {consonant.letter}
-                    {isWritten && <span className="sr-only"> ({t('written')})</span>}
-                  </button>
-                  {isWritten && (
-                    <span className="pointer-events-none absolute -top-1 -right-1 rounded-full bg-white p-0.5 text-ink ring-2 ring-ink">
-                      <CheckIcon className="size-4" />
-                    </span>
-                  )}
-                </li>
-              )
-            })}
+            {inClass(id).map((consonant) => (
+              <li key={consonant.slug}>
+                <button
+                  type="button"
+                  lang="th"
+                  aria-current={consonant === letter || undefined}
+                  onClick={() => choose(consonant)}
+                  className={`tile w-full pb-1 font-thai text-2xl leading-[1.9] font-bold ${consonant === letter ? 'bg-yellow text-ink' : classColors[id].block}`}
+                >
+                  {consonant.letter}
+                </button>
+              </li>
+            ))}
           </ul>
         ))}
       </section>

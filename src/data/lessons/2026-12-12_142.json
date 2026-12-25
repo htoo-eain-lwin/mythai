@@ -111,8 +111,8 @@
           "audio": "audio/lessons/07c9be38b21d.mp3",
           "sure": true,
           "note": {
-            "en": "อย่า (yàa) = don't. A man can say ผม (phǒm) in place of ฉัน.",
-            "my": "อย่า (yàa) = မ...နဲ့။ ယောက်ျားလေးဆိုရင် ฉัน နေရာမှာ ผม (phǒm) လို့ ပြောနိုင်ပါတယ်။"
+            "en": "อย่า (yàa) = don't. A man can say ผม (phǒm) in place of ฉัน (chán).",
+            "my": "อย่า (yàa) = မ...နဲ့။ ယောက်ျားလေးဆိုရင် ฉัน (chán) နေရာမှာ ผม (phǒm) လို့ ပြောနိုင်ပါတယ်။"
           }
         },
         {
@@ -151,8 +151,8 @@
           "audio": "audio/lessons/39ca45f04070.mp3",
           "sure": true,
           "note": {
-            "en": "Count chairs with ตัว (tuaa).",
-            "my": "ထိုင်ခုံကို ตัว (tuaa) နဲ့ ရေတွက်ပါတယ်။"
+            "en": "Count chairs with ตัว (tuua).",
+            "my": "ထိုင်ခုံကို ตัว (tuua) နဲ့ ရေတွက်ပါတယ်။"
           }
         },
         {
@@ -179,8 +179,8 @@
           "audio": "audio/lessons/e66cb44e7ea7.mp3",
           "sure": true,
           "note": {
-            "en": "Put what you do there after โต๊ะ.",
-            "my": "โต๊ะ နောက်မှာ အဲဒီစားပွဲမှာ လုပ်တဲ့အရာကို ထည့်ပါ။"
+            "en": "Put what you do there after โต๊ะ (tó).",
+            "my": "โต๊ะ (tó) နောက်မှာ အဲဒီစားပွဲမှာ လုပ်တဲ့အရာကို ထည့်ပါ။"
           }
         },
         {
@@ -201,14 +201,14 @@
         },
         {
           "thai": "ตู้เสื้อผ้า",
-          "reading": "tûu sɨ̂aa phâa",
+          "reading": "tûu sɨ̂ɨa phâa",
           "en": "wardrobe",
           "my": "အဝတ်ဗီရို",
           "audio": "audio/lessons/bf105c8eb6ee.mp3",
           "sure": false,
           "note": {
-            "en": "The Thai word still needs checking. เสื้อผ้า (sɨ̂aa phâa) = clothes.",
-            "my": "ထိုင်းစကားလုံးကို ထပ်စစ်ဖို့ လိုပါသေးတယ်။ เสื้อผ้า (sɨ̂aa phâa) = အဝတ်အစား။"
+            "en": "The Thai word still needs checking. เสื้อผ้า (sɨ̂ɨa phâa) = clothes.",
+            "my": "ထိုင်းစကားလုံးကို ထပ်စစ်ဖို့ လိုပါသေးတယ်။ เสื้อผ้า (sɨ̂ɨa phâa) = အဝတ်အစား။"
           }
         },
         {
@@ -239,32 +239,32 @@
           "audio": "audio/lessons/6d375c8d4d56.mp3",
           "sure": true,
           "note": {
-            "en": "เก้าอี้ (chair) starts with the same letters, but there it is said shorter.",
-            "my": "เก้าอี้ (ထိုင်ခုံ) ရဲ့ ရှေ့ပိုင်းနဲ့ စာလုံးပေါင်း တူပါတယ်။ အဲဒီမှာတော့ အသံပိုတိုပါတယ်။"
+            "en": "เก้าอี้ (kâw îi, chair) starts with the same letters, but there it is said shorter.",
+            "my": "เก้าอี้ (kâw îi, ထိုင်ခုံ) ရဲ့ ရှေ့ပိုင်းနဲ့ စာလုံးပေါင်း တူပါတယ်။ အဲဒီမှာတော့ အသံပိုတိုပါတယ်။"
           }
         },
         {
           "thai": "กี่ตัว",
-          "reading": "kìi tuaa",
+          "reading": "kìi tuua",
           "en": "how many (animals, clothes, chairs)",
           "my": "ဘယ်နှစ်ကောင်၊ ဘယ်နှစ်ထည်၊ ဘယ်နှစ်လုံး",
           "audio": "audio/lessons/88db16a4a49a.mp3",
           "sure": true,
           "note": {
-            "en": "ตัว counts animals, shirts, tables and chairs.",
-            "my": "ตัว ကို တိရစ္ဆာန်၊ အင်္ကျီ၊ စားပွဲ၊ ထိုင်ခုံတွေ ရေတွက်ရင် သုံးပါတယ်။"
+            "en": "ตัว (tuua) counts animals, shirts, tables and chairs.",
+            "my": "ตัว (tuua) ကို တိရစ္ဆာန်၊ အင်္ကျီ၊ စားပွဲ၊ ထိုင်ခုံတွေ ရေတွက်ရင် သုံးပါတယ်။"
           }
         },
         {
           "thai": "ตั๋วรถไฟ",
-          "reading": "tǔaa rót fay",
+          "reading": "tǔua rót fay",
           "en": "train ticket",
           "my": "ရထားလက်မှတ်",
           "audio": "audio/lessons/24ef2086722a.mp3",
           "sure": true,
           "note": {
-            "en": "Do not mix up ตั๋ว (tǔaa) ticket and ตัว (tuaa) body.",
-            "my": "ตั๋ว (tǔaa) = လက်မှတ် နဲ့ ตัว (tuaa) = ကိုယ်၊ ကောင် ကို မရောပါနဲ့။"
+            "en": "Do not mix up ตั๋ว (tǔua) ticket and ตัว (tuua) body.",
+            "my": "ตั๋ว (tǔua) = လက်မှတ် နဲ့ ตัว (tuua) = ကိုယ်၊ ကောင် ကို မရောပါနဲ့။"
           }
         },
         {
@@ -427,8 +427,8 @@
           "audio": "audio/lessons/c6d432aa6bf2.mp3",
           "sure": true,
           "note": {
-            "en": "The same word also means face. In talk, หน้า is used more than ฤดู.",
-            "my": "မျက်နှာ လို့လည်း အဓိပ္ပာယ်ရပါတယ်။ စကားပြောရင် ฤดู ထက် หน้า ကို ပိုသုံးကြပါတယ်။"
+            "en": "The same word also means face. In talk, หน้า is used more than ฤดู (rɨ́ duu).",
+            "my": "မျက်နှာ လို့လည်း အဓိပ္ပာယ်ရပါတယ်။ စကားပြောရင် ฤดู (rɨ́ duu) ထက် หน้า ကို ပိုသုံးကြပါတယ်။"
           }
         },
         {
@@ -465,19 +465,19 @@
         },
         {
           "thai": "ฤดูใบไม้ผลิ",
-          "reading": "rɨ́ duu bay máy phlì",
+          "reading": "rɨ́ duu bay máay phlì",
           "en": "spring",
           "my": "နွေဦးရာသီ",
           "audio": "audio/lessons/514345a7243f.mp3",
           "sure": true,
           "note": {
-            "en": "ใบไม้ (bay máy) = leaf. ผลิ (phlì) = to bud.",
-            "my": "ใบไม้ (bay máy) = သစ်ရွက်။ ผลิ (phlì) = အရွက်သစ် ဖူးတယ်။"
+            "en": "ใบไม้ (bay máay) = leaf. ผลิ (phlì) = to bud.",
+            "my": "ใบไม้ (bay máay) = သစ်ရွက်။ ผลิ (phlì) = အရွက်သစ် ဖူးတယ်။"
           }
         },
         {
           "thai": "ฤดูใบไม้ร่วง",
-          "reading": "rɨ́ duu bay máy rûaang",
+          "reading": "rɨ́ duu bay máay rûuang",
           "en": "autumn",
           "my": "ဆောင်းဦးရာသီ",
           "audio": "audio/lessons/d8c9f2de9fa5.mp3",
@@ -489,26 +489,26 @@
         },
         {
           "thai": "ร่วง",
-          "reading": "rûaang",
+          "reading": "rûuang",
           "en": "to fall off, to drop (leaves, hair)",
           "my": "ကြွေတယ်၊ ကျွတ်တယ်",
           "audio": "audio/lessons/b2daf7ef6637.mp3",
           "sure": true,
           "note": {
-            "en": "In fast speech many people say it with an l: lûaang.",
-            "my": "မြန်မြန်ပြောရင် l သံနဲ့ lûaang လို့ ပြောကြတာ များပါတယ်။"
+            "en": "In fast speech many people say it with an l: lûuang.",
+            "my": "မြန်မြန်ပြောရင် l သံနဲ့ lûuang လို့ ပြောကြတာ များပါတယ်။"
           }
         },
         {
           "thai": "ผมร่วง",
-          "reading": "phǒm rûaang",
+          "reading": "phǒm rûuang",
           "en": "hair falls out",
           "my": "ဆံပင်ကျွတ်တယ်",
           "audio": "audio/lessons/d63b35726b92.mp3",
           "sure": false,
           "note": {
-            "en": "The Thai word still needs checking. Here ผม means hair.",
-            "my": "ထိုင်းစကားလုံးကို ထပ်စစ်ဖို့ လိုပါသေးတယ်။ ဒီမှာ ผม က ဆံပင် ပါ။"
+            "en": "The Thai word still needs checking. Here ผม (phǒm) means hair.",
+            "my": "ထိုင်းစကားလုံးကို ထပ်စစ်ဖို့ လိုပါသေးတယ်။ ဒီမှာ ผม (phǒm) က ဆံပင် ပါ။"
           }
         }
       ]
@@ -543,20 +543,20 @@
           "audio": "audio/lessons/5ae7c2460edb.mp3",
           "sure": true,
           "note": {
-            "en": "For my country, change คุณ to ผม or ฉัน.",
-            "my": "ကျွန်တော့်နိုင်ငံ၊ ကျွန်မနိုင်ငံ ဆိုရင် คุณ နေရာမှာ ผม ဒါမှမဟုတ် ฉัน ထည့်ပါ။"
+            "en": "For my country, change คุณ (khun) to ผม (phǒm) or ฉัน (chán).",
+            "my": "ကျွန်တော့်နိုင်ငံ၊ ကျွန်မနိုင်ငံ ဆိုရင် คุณ (khun) နေရာမှာ ผม (phǒm) ဒါမှမဟုတ် ฉัน (chán) ထည့်ပါ။"
           }
         },
         {
           "thai": "ช่วง",
-          "reading": "chûaang",
+          "reading": "chûuang",
           "en": "period, time of",
           "my": "ကာလ",
           "audio": "audio/lessons/c4de0bf3c45c.mp3",
           "sure": true,
           "note": {
-            "en": "Put it before a season: ช่วงหน้าหนาว (chûaang nâa nǎaw) = in the cold season.",
-            "my": "ရာသီရဲ့ ရှေ့မှာ ထည့်ပါ။ ช่วงหน้าหนาว (chûaang nâa nǎaw) = ဆောင်းရာသီ ကာလ။"
+            "en": "Put it before a season: ช่วงหน้าหนาว (chûuang nâa nǎaw) = in the cold season.",
+            "my": "ရာသီရဲ့ ရှေ့မှာ ထည့်ပါ။ ช่วงหน้าหนาว (chûuang nâa nǎaw) = ဆောင်းရာသီ ကာလ။"
           }
         }
       ]

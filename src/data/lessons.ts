@@ -16,7 +16,7 @@ type Lesson = {
   groups: { title: Both; words: LessonWord[] }[]
   clock?: {
     parts: { name: Both; rows: { time: string; thai: string; reading: string; audio?: string }[] }[]
-    tips: (Both & { thai: string; audio?: string })[]
+    tips: (Both & { thai: string; reading: string; audio?: string })[]
   }
 }
 
@@ -52,7 +52,11 @@ const clock: Section[] = lessons.flatMap(({ clock: found }) =>
         })),
         {
           title: { en: 'Minutes and half past', my: 'မိနစ် နဲ့ နာရီခွဲ' },
-          cards: found.tips.map(({ thai, audio, en, my }) => ({ thai, audio, meaning: { en, my } })),
+          cards: found.tips.map(({ thai, reading, audio, en, my }) => {
+            // A tip starts with the time and goes on to explain it.
+            const [[time, note], [timeMy, noteMy]] = [en.split(/\. (.*)/), my.split(/။ (.*)/)]
+            return { thai, reading, audio, meaning: { en: time, my: timeMy }, note: { en: note, my: noteMy } }
+          }),
         },
       ]
     : [],

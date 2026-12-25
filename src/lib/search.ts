@@ -1,6 +1,6 @@
 import { allCards, type Card } from '../data/lessons'
 
-/** The way a reading is typed on an ordinary keyboard: "mây dây" is found by "may day" and by "mai dai". */
+/** The way a reading is typed on an ordinary keyboard: "mây dâay" is found by "may day" and by "mai dai". */
 const plain = (reading: string) =>
   reading
     .toLowerCase()

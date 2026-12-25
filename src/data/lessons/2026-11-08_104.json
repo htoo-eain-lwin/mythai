@@ -23,8 +23,8 @@
           "audio": "audio/lessons/1b8aef1151b5.mp3",
           "sure": true,
           "note": {
-            "en": "Put the number after it: บทที่สอง = lesson two.",
-            "my": "နောက်မှာ ဂဏန်းထည့်ပါ။ บทที่สอง = သင်ခန်းစာ နှစ်။"
+            "en": "Put the number after it: บทที่สอง (bòt thîi sɔ̌ɔng) = lesson two.",
+            "my": "နောက်မှာ ဂဏန်းထည့်ပါ။ บทที่สอง (bòt thîi sɔ̌ɔng) = သင်ခန်းစာ နှစ်။"
           }
         },
         {
@@ -71,20 +71,20 @@
           "audio": "audio/lessons/e36aa7216630.mp3",
           "sure": true,
           "note": {
-            "en": "The owner comes after: บ้านแม่ = mum's house.",
-            "my": "ပိုင်ရှင်ကို နောက်မှာ ထားပါတယ်။ บ้านแม่ = အမေ့အိမ်။"
+            "en": "The owner comes after: บ้านแม่ (bâan mɛ̂ɛ) = mum's house.",
+            "my": "ပိုင်ရှင်ကို နောက်မှာ ထားပါတယ်။ บ้านแม่ (bâan mɛ̂ɛ) = အမေ့အိမ်။"
           }
         },
         {
           "thai": "เพื่อน",
-          "reading": "phɨ̂aan",
+          "reading": "phɨ̂ɨan",
           "en": "friend",
           "my": "သူငယ်ချင်း",
           "audio": "audio/lessons/50f037b5d9d1.mp3",
           "sure": true,
           "note": {
-            "en": "This friend = เพื่อนคนนี้. Use คน between the two words.",
-            "my": "ဒီသူငယ်ချင်း = เพื่อนคนนี้။ ကြားထဲမှာ คน ထည့်ပါ။"
+            "en": "This friend = เพื่อนคนนี้ (phɨ̂ɨan khon níi). Use คน (khon) between the two words.",
+            "my": "ဒီသူငယ်ချင်း = เพื่อนคนนี้ (phɨ̂ɨan khon níi)။ ကြားထဲမှာ คน (khon) ထည့်ပါ။"
           }
         },
         {
@@ -131,8 +131,8 @@
           "audio": "audio/lessons/abc3015b17ae.mp3",
           "sure": true,
           "note": {
-            "en": "เดินไป = walk there, เดินมา = walk here.",
-            "my": "เดินไป = လမ်းလျှောက်သွားတယ်၊ เดินมา = လမ်းလျှောက်လာတယ်။"
+            "en": "เดินไป (dəən pay) = walk there, เดินมา (dəən maa) = walk here.",
+            "my": "เดินไป (dəən pay) = လမ်းလျှောက်သွားတယ်၊ เดินมา (dəən maa) = လမ်းလျှောက်လာတယ်။"
           }
         },
         {
@@ -245,7 +245,7 @@
         },
         {
           "thai": "ได้",
-          "reading": "dây",
+          "reading": "dâay",
           "en": "to get; can",
           "my": "ရတယ်",
           "audio": "audio/lessons/d45e7f861da0.mp3",
@@ -283,8 +283,8 @@
           "audio": "audio/lessons/22076098a356.mp3",
           "sure": true,
           "note": {
-            "en": "ทำเป็น = to know how to do it.",
-            "my": "ทำเป็น = လုပ်တတ်တယ်။"
+            "en": "ทำเป็น (tham pen) = to know how to do it.",
+            "my": "ทำเป็น (tham pen) = လုပ်တတ်တယ်။"
           }
         }
       ]
@@ -319,8 +319,8 @@
           "audio": "audio/lessons/8b5d1d432e8e.mp3",
           "sure": true,
           "note": {
-            "en": "ดู is looking on purpose. เห็น is what your eyes catch.",
-            "my": "ดู က တမင်ကြည့်တာပါ။ เห็น က မျက်စိထဲ မြင်လိုက်တာပါ။"
+            "en": "ดู (duu) is looking on purpose. เห็น is what your eyes catch.",
+            "my": "ดู (duu) က တမင်ကြည့်တာပါ။ เห็น က မျက်စိထဲ မြင်လိုက်တာပါ။"
           }
         },
         {
@@ -361,7 +361,7 @@
         },
         {
           "thai": "เกลียด",
-          "reading": "klìaat",
+          "reading": "klìiat",
           "en": "to hate",
           "my": "မုန်းတယ်",
           "audio": "audio/lessons/839f623922b5.mp3",
@@ -383,8 +383,8 @@
           "audio": "audio/lessons/90e8bbb9326a.mp3",
           "sure": true,
           "note": {
-            "en": "It is also its own counting word: สองห้อง = two rooms.",
-            "my": "အခန်းရေတွက်ရင်လည်း ဒီစကားလုံးကိုပဲ သုံးပါတယ်။ สองห้อง = နှစ်ခန်း။"
+            "en": "It is also its own counting word: สองห้อง (sɔ̌ɔng hɔ̂ɔng) = two rooms.",
+            "my": "အခန်းရေတွက်ရင်လည်း ဒီစကားလုံးကိုပဲ သုံးပါတယ်။ สองห้อง (sɔ̌ɔng hɔ̂ɔng) = နှစ်ခန်း။"
           }
         },
         {
@@ -427,8 +427,8 @@
           "audio": "audio/lessons/3a8f33ed5a3b.mp3",
           "sure": true,
           "note": {
-            "en": "Count straight away: สองวัน = two days. คืน, เดือน and ปี work the same way.",
-            "my": "ဂဏန်းနောက်မှာ တန်းထည့်ပါ။ สองวัน = နှစ်ရက်။ คืน၊ เดือน၊ ปี လည်း ဒီအတိုင်းပါပဲ။"
+            "en": "Count straight away: สองวัน (sɔ̌ɔng wan) = two days. คืน (khɨɨn), เดือน (dɨɨan) and ปี (pii) work the same way.",
+            "my": "ဂဏန်းနောက်မှာ တန်းထည့်ပါ။ สองวัน (sɔ̌ɔng wan) = နှစ်ရက်။ คืน (khɨɨn)၊ เดือน (dɨɨan)၊ ปี (pii) လည်း ဒီအတိုင်းပါပဲ။"
           }
         },
         {
@@ -449,7 +449,7 @@
         },
         {
           "thai": "เดือน",
-          "reading": "dɨaan",
+          "reading": "dɨɨan",
           "en": "month",
           "my": "လ",
           "audio": "audio/lessons/7a3dfb29575d.mp3",
@@ -479,8 +479,8 @@
           "audio": "audio/lessons/a92b237a0efc.mp3",
           "sure": true,
           "note": {
-            "en": "It comes after the word: ห้องนี้ = this room.",
-            "my": "စကားလုံးနောက်မှာ ထားရပါတယ်။ ห้องนี้ = ဒီအခန်း။"
+            "en": "It comes after the word: ห้องนี้ (hɔ̂ɔng níi) = this room.",
+            "my": "စကားလုံးနောက်မှာ ထားရပါတယ်။ ห้องนี้ (hɔ̂ɔng níi) = ဒီအခန်း။"
           }
         },
         {
@@ -491,8 +491,8 @@
           "audio": "audio/lessons/c27cdeb79c83.mp3",
           "sure": true,
           "note": {
-            "en": "ห้องนั้น = that room, วันนั้น = that day.",
-            "my": "ห้องนั้น = ဟိုအခန်း၊ วันนั้น = ဟိုနေ့။"
+            "en": "ห้องนั้น (hɔ̂ɔng nán) = that room, วันนั้น (wan nán) = that day.",
+            "my": "ห้องนั้น (hɔ̂ɔng nán) = ဟိုအခန်း၊ วันนั้น (wan nán) = ဟိုနေ့။"
           }
         },
         {
@@ -511,8 +511,8 @@
           "audio": "audio/lessons/7763561eb358.mp3",
           "sure": true,
           "note": {
-            "en": "คนนี้เป็นใคร = Who is this person?",
-            "my": "คนนี้เป็นใคร = ဒီလူ ဘယ်သူလဲ။"
+            "en": "คนนี้เป็นใคร (khon níi pen khray) = Who is this person?",
+            "my": "คนนี้เป็นใคร (khon níi pen khray) = ဒီလူ ဘယ်သူလဲ။"
           }
         },
         {
@@ -539,8 +539,8 @@
           "audio": "audio/lessons/1c3d9c33cd75.mp3",
           "sure": true,
           "note": {
-            "en": "วันละเท่าไหร่ = how much per day? คืนละเท่าไหร่ = how much per night?",
-            "my": "วันละเท่าไหร่ = တစ်ရက်ကို ဘယ်လောက်လဲ။ คืนละเท่าไหร่ = တစ်ညကို ဘယ်လောက်လဲ။"
+            "en": "วันละเท่าไหร่ (wan lá thâw rày) = how much per day? คืนละเท่าไหร่ (khɨɨn lá thâw rày) = how much per night?",
+            "my": "วันละเท่าไหร่ (wan lá thâw rày) = တစ်ရက်ကို ဘယ်လောက်လဲ။ คืนละเท่าไหร่ (khɨɨn lá thâw rày) = တစ်ညကို ဘယ်လောက်လဲ။"
           }
         }
       ]
@@ -561,7 +561,7 @@
         },
         {
           "thai": "ก๋วยเตี๋ยว",
-          "reading": "kǔaay tǐaaw",
+          "reading": "kǔuay tǐiaw",
           "en": "noodle soup, noodles",
           "my": "ခေါက်ဆွဲ",
           "audio": "audio/lessons/d5eef841dcfb.mp3",
@@ -609,7 +609,7 @@
       "words": [
         {
           "thai": "เสื้อ",
-          "reading": "sɨ̂aa",
+          "reading": "sɨ̂ɨa",
           "en": "shirt, top",
           "my": "အင်္ကျီ",
           "audio": "audio/lessons/5352118bf3ce.mp3",
@@ -625,7 +625,7 @@
         },
         {
           "thai": "เงิน",
-          "reading": "ngəən",
+          "reading": "ngən",
           "en": "money",
           "my": "ပိုက်ဆံ၊ ငွေ",
           "audio": "audio/lessons/27c7e48b235a.mp3",
@@ -683,8 +683,8 @@
           "audio": "audio/lessons/b71269cfb246.mp3",
           "sure": true,
           "note": {
-            "en": "Word for word: sit, car. นั่งรถไป = to go by car.",
-            "my": "တစ်လုံးချင်းဆိုရင် ထိုင်၊ ကား ပါ။ นั่งรถไป = ကားစီးသွားတယ်။"
+            "en": "Word for word: sit, car. นั่งรถไป (nâng rót pay) = to go by car.",
+            "my": "တစ်လုံးချင်းဆိုရင် ထိုင်၊ ကား ပါ။ นั่งรถไป (nâng rót pay) = ကားစီးသွားတယ်။"
           }
         },
         {
@@ -695,32 +695,32 @@
           "audio": "audio/lessons/12d54a889f93.mp3",
           "sure": true,
           "note": {
-            "en": "รถ (car) + ไฟ (fire).",
-            "my": "รถ (ကား) + ไฟ (မီး) ပေါင်းထားတာပါ။"
+            "en": "รถ (rót, car) + ไฟ (fay, fire).",
+            "my": "รถ (rót, ကား) + ไฟ (fay, မီး) ပေါင်းထားတာပါ။"
           }
         },
         {
           "thai": "เครื่องบิน",
-          "reading": "khrɨ̂aang bin",
+          "reading": "khrɨ̂ɨang bin",
           "en": "aeroplane",
           "my": "လေယာဉ်",
           "audio": "audio/lessons/8d10b4510d49.mp3",
           "sure": true,
           "note": {
-            "en": "เครื่อง (machine) + บิน (to fly).",
-            "my": "เครื่อง (စက်) + บิน (ပျံတယ်) ပေါင်းထားတာပါ။"
+            "en": "เครื่อง (khrɨ̂ɨang, machine) + บิน (bin, to fly).",
+            "my": "เครื่อง (khrɨ̂ɨang, စက်) + บิน (bin, ပျံတယ်) ပေါင်းထားတာပါ။"
           }
         },
         {
           "thai": "ตั๋ว",
-          "reading": "tǔaa",
+          "reading": "tǔua",
           "en": "ticket",
           "my": "လက်မှတ်",
           "audio": "audio/lessons/885ff4ab31ea.mp3",
           "sure": true,
           "note": {
-            "en": "Add the transport after it: ตั๋วรถไฟ = train ticket, ตั๋วเครื่องบิน = plane ticket.",
-            "my": "နောက်မှာ စီးမယ့်ယာဉ် ထည့်ပါ။ ตั๋วรถไฟ = ရထားလက်မှတ်၊ ตั๋วเครื่องบิน = လေယာဉ်လက်မှတ်။"
+            "en": "Add the transport after it: ตั๋วรถไฟ (tǔua rót fay) = train ticket, ตั๋วเครื่องบิน (tǔua khrɨ̂ɨang bin) = plane ticket.",
+            "my": "နောက်မှာ စီးမယ့်ယာဉ် ထည့်ပါ။ ตั๋วรถไฟ (tǔua rót fay) = ရထားလက်မှတ်၊ ตั๋วเครื่องบิน (tǔua khrɨ̂ɨang bin) = လေယာဉ်လက်မှတ်။"
           }
         }
       ]
@@ -739,13 +739,13 @@
           "audio": "audio/lessons/e4767224aef0.mp3",
           "sure": true,
           "note": {
-            "en": "The order is thing + number + counting word. People use คน, plates จาน, bottles ขวด.",
-            "my": "ပစ္စည်း + ဂဏန်း + မျိုးပြ လို့ စီပါတယ်။ လူကို คน၊ ပန်းကန်ပြားကို จาน၊ ပုလင်းကို ขวด သုံးပါတယ်။"
+            "en": "The order is thing + number + counting word. People use คน (khon), plates จาน (jaan), bottles ขวด (khùuat).",
+            "my": "ပစ္စည်း + ဂဏန်း + မျိုးပြ လို့ စီပါတယ်။ လူကို คน (khon)၊ ပန်းကန်ပြားကို จาน (jaan)၊ ပုလင်းကို ขวด (khùuat) သုံးပါတယ်။"
           }
         },
         {
           "thai": "ตัว",
-          "reading": "tuaa",
+          "reading": "tuua",
           "en": "counting word for animals and clothes",
           "my": "ကောင်၊ ထည်",
           "audio": "audio/lessons/9eb70cd0fc6f.mp3",
@@ -767,8 +767,8 @@
           "audio": "audio/lessons/9b621855aef8.mp3",
           "sure": true,
           "note": {
-            "en": "ขอกาแฟหนึ่งแก้ว = One coffee, please.",
-            "my": "ขอกาแฟหนึ่งแก้ว = ကော်ဖီ တစ်ခွက် ပေးပါ။"
+            "en": "ขอกาแฟหนึ่งแก้ว (khɔ̌ɔ kaa fɛɛ nɨ̀ng kɛ̂ɛw) = One coffee, please.",
+            "my": "ขอกาแฟหนึ่งแก้ว (khɔ̌ɔ kaa fɛɛ nɨ̀ng kɛ̂ɛw) = ကော်ဖီ တစ်ခွက် ပေးပါ။"
           }
         },
         {
@@ -795,8 +795,8 @@
           "audio": "audio/lessons/2bcfc8ec12f0.mp3",
           "sure": true,
           "note": {
-            "en": "หนึ่งที่ = one serving, สองที่ = two servings.",
-            "my": "หนึ่งที่ = တစ်ပွဲ၊ สองที่ = နှစ်ပွဲ။"
+            "en": "หนึ่งที่ (nɨ̀ng thîi) = one serving, สองที่ (sɔ̌ɔng thîi) = two servings.",
+            "my": "หนึ่งที่ (nɨ̀ng thîi) = တစ်ပွဲ၊ สองที่ (sɔ̌ɔng thîi) = နှစ်ပွဲ။"
           }
         }
       ]
@@ -831,13 +831,13 @@
           "audio": "audio/lessons/5d3bf46d598d.mp3",
           "sure": true,
           "note": {
-            "en": "Just ห้าคน is fine too.",
-            "my": "ห้าคน လို့ပဲ ပြောလည်း ရပါတယ်။"
+            "en": "Just ห้าคน (hâa khon) is fine too.",
+            "my": "ห้าคน (hâa khon) လို့ပဲ ပြောလည်း ရပါတယ်။"
           }
         },
         {
           "thai": "เสื้อสามตัว",
-          "reading": "sɨ̂aa sǎam tuaa",
+          "reading": "sɨ̂ɨa sǎam tuua",
           "en": "three shirts",
           "my": "အင်္ကျီ သုံးထည်",
           "audio": "audio/lessons/b83b86fc334e.mp3",
@@ -845,7 +845,7 @@
         },
         {
           "thai": "ปลาห้าตัว",
-          "reading": "plaa hâa tuaa",
+          "reading": "plaa hâa tuua",
           "en": "five fish",
           "my": "ငါး ငါးကောင်",
           "audio": "audio/lessons/27900baec0d4.mp3",
@@ -853,7 +853,7 @@
         },
         {
           "thai": "เงินสิบบาท",
-          "reading": "ngəən sìp bàat",
+          "reading": "ngən sìp bàat",
           "en": "ten baht",
           "my": "ငွေ ၁၀ ဘတ်",
           "audio": "audio/lessons/1cffcbd8f229.mp3",
@@ -869,7 +869,7 @@
         },
         {
           "thai": "ก๋วยเตี๋ยวสามชาม",
-          "reading": "kǔaay tǐaaw sǎam chaam",
+          "reading": "kǔuay tǐiaw sǎam chaam",
           "en": "three bowls of noodles",
           "my": "ခေါက်ဆွဲ သုံးပွဲ",
           "audio": "audio/lessons/9d890cd385a5.mp3",
@@ -877,7 +877,7 @@
         },
         {
           "thai": "หมาหนึ่งตัว",
-          "reading": "mǎa nɨ̀ng tuaa",
+          "reading": "mǎa nɨ̀ng tuua",
           "en": "one dog",
           "my": "ခွေး တစ်ကောင်",
           "audio": "audio/lessons/deb8c8b26c8b.mp3",
@@ -885,7 +885,7 @@
         },
         {
           "thai": "ตั๋วรถสองใบ",
-          "reading": "tǔaa rót sɔ̌ɔng bay",
+          "reading": "tǔua rót sɔ̌ɔng bay",
           "en": "two bus tickets",
           "my": "ကားလက်မှတ် နှစ်စောင်",
           "audio": "audio/lessons/fdbc747d3085.mp3",
@@ -909,7 +909,7 @@
         },
         {
           "thai": "ยังไม่ได้กิน",
-          "reading": "yang mây dây kin",
+          "reading": "yang mây dâay kin",
           "en": "I have not eaten yet",
           "my": "မစားရသေးဘူး",
           "audio": "audio/lessons/e090f195f75a.mp3",
@@ -923,8 +923,8 @@
           "audio": "audio/lessons/0f53d01fcf5e.mp3",
           "sure": true,
           "note": {
-            "en": "จะ goes before a verb and means will.",
-            "my": "จะ ကို ကြိယာရှေ့မှာ ထားပြီး မယ် လို့ အဓိပ္ပာယ်ရပါတယ်။"
+            "en": "จะ (jà) goes before a verb and means will.",
+            "my": "จะ (jà) ကို ကြိယာရှေ့မှာ ထားပြီး မယ် လို့ အဓိပ္ပာယ်ရပါတယ်။"
           }
         },
         {
@@ -967,8 +967,8 @@
           "audio": "audio/lessons/3f461a7e8851.mp3",
           "sure": true,
           "note": {
-            "en": "A polite phrase. Add ครับ or ค่ะ at the end.",
-            "my": "ယဉ်ယဉ်ကျေးကျေး ပြောတဲ့ စကားပါ။ အဆုံးမှာ ครับ ဒါမှမဟုတ် ค่ะ ထည့်ပါ။"
+            "en": "A polite phrase. Add ครับ (khráp) or ค่ะ (khâ) at the end.",
+            "my": "ယဉ်ယဉ်ကျေးကျေး ပြောတဲ့ စကားပါ။ အဆုံးမှာ ครับ (khráp) ဒါမှမဟုတ် ค่ะ (khâ) ထည့်ပါ။"
           }
         }
       ]
