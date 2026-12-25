@@ -16,7 +16,7 @@ type Props = { play: (src: string) => void; playing: string | null }
 
 const cell = 'flex size-full flex-col items-center justify-center overflow-hidden rounded-md pt-1 pb-4'
 
-/** One letter with every vowel, in the tones its group can make. The tones are always in the same order. */
+/** One letter with the long vowels and am, ai, ao, in the tones its group can make. The tones are always in the same order. */
 export const ToneLetters = ({ play, playing }: Props) => {
   const { language, t } = useLanguage()
   const [group, setGroup] = useState<ConsonantClass>('middle')
@@ -27,8 +27,8 @@ export const ToneLetters = ({ play, playing }: Props) => {
 
   useEffect(() => void preload(letterSounds(letter, group)), [letter, group])
 
-  const rules = { long: t(`${group}Rule`), short: t(`${group}Short`), extra: t('extraTones') }
-  const titles = { long: t('longVowels'), short: t('shortVowels'), extra: t('extraVowels') }
+  const rules = { long: t(`${group}Rule`), extra: t('extraTones') }
+  const titles = { long: t('longVowels'), extra: t('extraVowels') }
 
   const syllable = (vowel: Vowel, tone: Tone) => {
     const thai = spellSyllable(letter, group, vowel, tone)

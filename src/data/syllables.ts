@@ -1,31 +1,24 @@
 import { classes, sampleLetter, type ConsonantClass } from './consonants'
 import recordings from './recorded.json'
 import { soundOf, toneAudio, tones, type Tone } from './tones'
-import { groupTones, vowelAudio, vowels, type Vowel, type VowelGroup } from './vowels'
+import { groupTones, vowelAudio, vowels, type Vowel } from './vowels'
 
-/** The vowels that take a letter, in the order of the table. */
-export const vowelRows = (['long', 'short', 'extra'] as const).map((group) => ({ group, vowels: vowels.filter((vowel) => vowel.group === group) }))
-type RowGroup = Exclude<VowelGroup, 'standalone'>
+/** The vowels of the table, in its order. The short ones are only on the Vowels page. */
+export const vowelRows = (['long', 'extra'] as const).map((group) => ({ group, vowels: vowels.filter((vowel) => vowel.group === group) }))
 
 /** The four tone marks: ◌่ ◌้ ◌๊ ◌๋ */
 const [ek, tho, tri, chattawa] = ['\u0E48', '\u0E49', '\u0E4A', '\u0E4B']
 
-const liveMarks: Record<ConsonantClass, Partial<Record<Tone, string>>> = {
+/** How each group writes a tone with these vowels. */
+const toneMarks: Record<ConsonantClass, Partial<Record<Tone, string>>> = {
   middle: { mid: '', low: ek, falling: tho, high: tri, rising: chattawa },
   high: { low: ek, falling: tho, rising: '' },
   low: { mid: '', falling: ek, high: tho },
 }
-/** A syllable that ends in a short vowel is dead, so without a mark it already has another tone. */
-const deadMarks: typeof liveMarks = {
-  middle: { low: '', falling: tho, high: tri, rising: chattawa },
-  high: { low: '', falling: tho },
-  low: { falling: ek, high: '' },
-}
-const marksFor: Record<RowGroup, typeof liveMarks> = { long: liveMarks, short: deadMarks, extra: liveMarks }
 
 /** A letter with a vowel in a tone, or nothing when its group has no way to write that tone. The mark goes over the letter, after a vowel sign that sits above or below it: กี่, กู่, เกี่ย. */
 export const spellSyllable = (letter: string, group: ConsonantClass, vowel: Vowel, tone: Tone) => {
-  const mark = vowel.group === 'standalone' ? undefined : marksFor[vowel.group][group][tone]
+  const mark = toneMarks[group][tone]
   return mark === undefined ? undefined : vowel.pattern.replace(/-([\u0E31\u0E34-\u0E39]?)/, `${letter}$1${mark}`)
 }
 
