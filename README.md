@@ -65,13 +65,13 @@ GitHub Pages allows 1 GB per site. `npm run deploy` prints how much is used, war
 
 The letter table on the Tones page spells the 27 everyday letters, one for each sound of a group, with the 12 long vowels and am, ai and ao, in every tone they can take: 1,520 syllables. The rare letters, such as ฒ and ฃ, are only on the Consonants page. The page fetches ahead only those of the chosen letter.
 
-All sounds of the site are one synthetic voice: Niwat, Microsoft's male Thai voice, through the unofficial `edge-tts` client. Check Microsoft's terms before any commercial use. He was chosen because he says every syllable, also those that are not real words. No Thai speaker has checked the sounds.
+The site has two synthetic voices. The lessons use Iapetus, a voice of Google's Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`). All other sounds are Niwat, Microsoft's male Thai voice, through the unofficial `edge-tts` client. Check the terms of both before any commercial use. Niwat was chosen because he says every syllable, also those that are not real words. No Thai speaker has checked the sounds.
 
 - **Letter table:** each sound and vowel is one recording, the take that a speech recogniser understood best. Its mid, low, falling and rising tones were put on it by changing the pitch, because the voice alone lets a mid tone fall almost like a low one. Their shapes come from recordings of a female voice. High tones are his own, untouched, except 30 that he hardly raises: those follow the pitch of his ค้า.
 - **น้ำ, เก้า, ได้, ไม้, ใต้, เช้า and เท้า** are said with a longer vowel than their spelling shows. เก้า, ได้ and ใต้ were made from a long syllable (ดาย for ได้); the others are his own.
 - **Vowels:** the long ones, am, ai and ao are clips of the letter table. The short ones are recordings of their own.
 - **Consonants:** the letter's name comes from the letter table, followed by a recording of its word.
-- **Lessons:** recordings of the whole word or sentence. A word of one syllable took the pitch of its tone, unless it is high or ends short.
+- **Lessons:** recordings of the whole word or sentence. About 56 words went into one request, with `<long pause>` between them and the style "speaking slowly and clearly". The recording was then cut at its pauses, and each piece matched to its word by the recogniser. Eight words that Gemini did not say clearly are still Niwat: พูดเบาๆ, ยำ, กับ, ผ้าถุง, โบ, ไหว้พระ, อา and บ้า.
 
 The recogniser is weak on lone syllables, above all those that start with ป, ม, ง, ฝ or ฟ. To replace a clip, save a recording under the same file name.
 
