@@ -57,7 +57,7 @@ export const tones: { tone: Tone; practice: ToneClip; word: ToneClip }[] = [
   { tone: 'rising', practice: clips.kaaRising, word: clips.khaaRising },
 ]
 
-export const toneAudio = (slug: string) => `audio/tones/${slug}.mp3`
+export const toneAudio = (slug: string) => `audio/syllables/${slug}.mp3`
 
 /** The marks over a reading: khaa, khàa, khâa, kháa, khǎa. */
 const accents: Record<Tone, string> = { mid: '', low: '\u0300', falling: '\u0302', high: '\u0301', rising: '\u030c' }
