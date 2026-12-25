@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useLayoutEffect, type ComponentType } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import { ConsonantsPage } from './components/ConsonantsPage'
-import { BookIcon, GlobeIcon, PencilIcon, ToneIcon } from './components/Icons'
+import { BookIcon, ChevronIcon, GlobeIcon, PencilIcon, ToneIcon } from './components/Icons'
 import { TonesPage } from './components/TonesPage'
 import { VowelsPage } from './components/VowelsPage'
 import type { Language } from './data/text'
@@ -54,12 +54,14 @@ const pages = [
   { path: '/write', label: 'write', icon: <PencilIcon className="size-5" /> },
 ] as const
 
-/** Each language by its own name, so that whoever reads it can find it. */
-const languageNames: Record<Language, string> = { en: 'English', my: 'မြန်မာ' }
+/** Each by its own name, so that whoever reads it can find it. */
+const languages: { id: Language; name: string }[] = [
+  { id: 'my', name: 'မြန်မာ' },
+  { id: 'en', name: 'English' },
+]
 
 const App = () => {
   const { language, setLanguage, t } = useLanguage()
-  const other = language === 'en' ? 'my' : 'en'
   const { pathname } = useLocation()
 
   // If this fails, opening the page tries again. A browser that remembers the failure needs the reload above.
@@ -79,16 +81,23 @@ const App = () => {
           <Link to="/" aria-label="My Thai" className="flex h-12 items-center px-2">
             <img src={`${import.meta.env.BASE_URL}images/logo.svg`} alt="" width={100} height={100} className="size-10 sm:size-12" />
           </Link>
-          {/* There are only two languages, so the button names the other one. */}
-          <button
-            type="button"
-            aria-label={`${t('language')}: ${languageNames[other]}`}
-            onClick={() => setLanguage(other)}
-            className="ml-auto flex h-11 items-center gap-2 rounded-lg px-3 text-sm font-extrabold transition-colors hover:bg-white/15 sm:order-last"
-          >
-            <GlobeIcon />
-            <span lang={other}>{languageNames[other]}</span>
-          </button>
+          {/* Shows the language of the page. The icons lie under the menu, so that a tap on them opens it too. */}
+          <div className="relative ml-auto flex items-center rounded-lg transition-colors hover:bg-white/15 sm:order-last">
+            <GlobeIcon className="absolute left-2.5 size-5" />
+            <ChevronIcon className="absolute right-2 size-4 rotate-90" />
+            <select
+              aria-label={t('language')}
+              value={language}
+              onChange={({ target }) => setLanguage(target.value === 'en' ? 'en' : 'my')}
+              className="relative h-11 cursor-pointer appearance-none rounded-lg bg-transparent pr-8 pl-10 text-base font-extrabold sm:text-sm"
+            >
+              {languages.map(({ id, name }) => (
+                <option key={id} value={id} lang={id} className="bg-white text-ink">
+                  {name}
+                </option>
+              ))}
+            </select>
+          </div>
           {/* On a phone the tabs are a bar at the bottom, like in an app. Elsewhere the open tab is white and touches the page, so it reads as part of it. */}
           <nav className="fixed inset-x-0 bottom-0 z-20 flex h-(--tabs) gap-0.5 bg-purple px-1 pt-1 pb-[calc(0.25rem+env(safe-area-inset-bottom))] sm:static sm:h-full sm:items-end sm:gap-1 sm:p-0">
             {pages.map(({ path, label, icon }) => (
