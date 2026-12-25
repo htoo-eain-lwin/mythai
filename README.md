@@ -31,9 +31,13 @@ npm run dev
 
 ## Lessons
 
-Each recording of a class is one file in `src/data/lessons/`, named `<date>_<number>.json`. Files with the same date show as one lesson. The name must start with the lesson's date, because the site lists lessons by file name and downloads a file only when its lesson is opened. That keeps the first visit small however many lessons there are.
+Each recording of a class is one file in `src/data/lessons/`, named `<date>_<number>.json`. The page does not show the dates: `src/data/topics.ts` gives every word a place in a topic, such as Food or Time, and in one of its parts.
 
-Words with `"sure": false` stay off the site. Learned words are saved in the browser together with their lesson, so a review downloads only the lessons it needs.
+After adding a lesson, put its new words in `src/data/topics.ts`, spelled as in the lesson file. Until then they show under "New words" at the top of the page. Keep a part to about ten words, because it is learned in one go. A word belongs in one part only.
+
+Words with `"sure": false` stay off the site. They can have a place in a topic already, and appear there once they are confirmed. Learned words are saved in the browser by their Thai spelling, so moving a word to another topic keeps its progress.
+
+All words together are one download of about 45 KB, fetched after the first page has loaded. The sounds of a topic are fetched when it is opened.
 
 ## Writing
 

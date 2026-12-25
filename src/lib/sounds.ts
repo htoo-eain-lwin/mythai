@@ -1,10 +1,9 @@
 import { classes, letterAudio, ordered } from '../data/consonants'
-import { dayOf, loadLesson, topicsOf } from '../data/lessons'
 import { toneAudio, tones } from '../data/tones'
 import { vowelAudio, vowels } from '../data/vowels'
 
-/** The sounds of a page. The letter table on the Tones page fetches those of the chosen letter itself, because all of them would be too many. */
-const soundsOn = async (path: string, lessonId: string | null): Promise<string[]> => {
+/** The sounds of a page. The letter table on the Tones page and the topics on the Lessons page fetch their own, because all of them would be too many. */
+const soundsOn = (path: string): string[] => {
   switch (path) {
     case '/consonants':
     case '/write':
@@ -13,10 +12,6 @@ const soundsOn = async (path: string, lessonId: string | null): Promise<string[]
       return vowels.flatMap((vowel) => classes.map((id) => vowelAudio(vowel, id)))
     case '/tones':
       return tones.flatMap(({ practice, word }) => [practice.slug, word.slug]).map(toneAudio)
-    case '/lessons': {
-      const lesson = await loadLesson(dayOf(lessonId))
-      return topicsOf(lesson).flatMap(({ cards }) => cards.flatMap(({ audio }) => audio ?? []))
-    }
     default:
       return []
   }
@@ -56,14 +51,13 @@ const fontsReady = async () => {
 }
 
 /** Fetches sounds ahead of time, a few at once, so that a tap plays without waiting for the network. */
-export const preload = async (wanted: string[] | Promise<string[]>) => {
-  const [sounds] = await Promise.all([wanted, fontsReady()])
+export const preload = async (sounds: string[]) => {
+  await fontsReady()
   queue.unshift(...new Set(sounds.filter((src) => !asked.has(src))))
   for (; lanes < 8 && queue.length > 0; lanes++) void runLane()
 }
 
-// If a lesson does not arrive, its page says so.
-export const preloadPage = (path: string, lessonId: string | null) => preload(soundsOn(path, lessonId).catch(() => []))
+export const preloadPage = (path: string) => preload(soundsOn(path))
 
 /** Where to play a sound from: memory once it has loaded, the site until then. */
 export const soundUrl = (src: string) => ready.get(src.split('#')[0]) ?? import.meta.env.BASE_URL + src

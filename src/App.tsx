@@ -1,7 +1,6 @@
-import { Suspense, lazy, useEffect, useLayoutEffect } from 'react'
-import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigationType, useSearchParams } from 'react-router-dom'
+import { Suspense, lazy, useEffect, useLayoutEffect, type ComponentType } from 'react'
+import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import { ConsonantsPage } from './components/ConsonantsPage'
-import { LessonsPage } from './components/LessonsPage'
 import { TonesPage } from './components/TonesPage'
 import { VowelsPage } from './components/VowelsPage'
 import type { Language } from './data/text'
@@ -21,15 +20,20 @@ const PageFailed = () => {
   )
 }
 
-/** Kept out of the first download, because the pen paths of all the letters are only needed there. It is fetched soon after. */
+// Kept out of the first download, because the pen paths and the lesson words are only needed there. They are fetched soon after.
 const loadWritePage = () => import('./components/WritePage')
-const WritePage = lazy(() =>
-  loadWritePage().catch(() => {
-    // After an update the old file is gone. Without a connection a reload would only lose the page.
-    if (navigator.onLine) reloadForUpdate()
-    return { default: PageFailed }
-  }),
-)
+const loadLessonsPage = () => import('./components/LessonsPage').then(({ LessonsPage }) => ({ default: LessonsPage }))
+
+const lazyPage = (load: () => Promise<{ default: ComponentType }>) =>
+  lazy(() =>
+    load().catch(() => {
+      // After an update the old file is gone. Without a connection a reload would only lose the page.
+      if (navigator.onLine) reloadForUpdate()
+      return { default: PageFailed }
+    }),
+  )
+const WritePage = lazyPage(loadWritePage)
+const LessonsPage = lazyPage(loadLessonsPage)
 
 /** Opens a page at its top. Going back keeps its place, and so do choices within a page, which replace the address. */
 const ScrollToTop = () => {
@@ -57,12 +61,10 @@ const languages: { id: Language; label: string }[] = [
 const App = () => {
   const { language, setLanguage, t } = useLanguage()
   const { pathname } = useLocation()
-  const [params] = useSearchParams()
-  const lessonId = params.get('lesson')
 
   // If this fails, opening the page tries again. A browser that remembers the failure needs the reload above.
-  useEffect(() => void loadWritePage().catch(() => {}), [])
-  useEffect(() => void preloadPage(pathname, lessonId), [pathname, lessonId])
+  useEffect(() => void Promise.allSettled([loadWritePage(), loadLessonsPage()]), [])
+  useEffect(() => void preloadPage(pathname), [pathname])
 
   const page = pages.find(({ path }) => path === pathname)
   const title = page ? `${t(page.label)} · My Thai` : 'My Thai'
@@ -111,21 +113,16 @@ const App = () => {
       <main className="mx-auto max-w-6xl px-4 pt-4 pb-20 sm:px-6 sm:pt-8">
         {/* Before the pages, so that a page can still choose its own starting place. */}
         <ScrollToTop />
-        <Routes>
-          <Route path="/consonants" element={<ConsonantsPage />} />
-          <Route path="/vowels" element={<VowelsPage />} />
-          <Route
-            path="/write"
-            element={
-              <Suspense fallback={<p className="animate-late text-quiet">{t('loading')}</p>}>
-                <WritePage />
-              </Suspense>
-            }
-          />
-          <Route path="/tones" element={<TonesPage />} />
-          <Route path="/lessons" element={<LessonsPage />} />
-          <Route path="*" element={<Navigate to="/consonants" replace />} />
-        </Routes>
+        <Suspense fallback={<p className="animate-late text-quiet">{t('loading')}</p>}>
+          <Routes>
+            <Route path="/consonants" element={<ConsonantsPage />} />
+            <Route path="/vowels" element={<VowelsPage />} />
+            <Route path="/write" element={<WritePage />} />
+            <Route path="/tones" element={<TonesPage />} />
+            <Route path="/lessons" element={<LessonsPage />} />
+            <Route path="*" element={<Navigate to="/consonants" replace />} />
+          </Routes>
+        </Suspense>
       </main>
     </>
   )

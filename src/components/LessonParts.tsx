@@ -72,3 +72,22 @@ export const Meaning = ({ card, large = false }: { card: Card; large?: boolean }
     </div>
   )
 }
+
+export const WordList = ({ cards, sound }: { cards: Card[]; sound: Sound }) => (
+  <ul>
+    {cards.map((card) => (
+      <li key={card.thai} className="flex items-start gap-3 border-b border-rule py-3">
+        <Speaker card={card} sound={sound} />
+        <div className="grid grow gap-x-4 sm:grid-cols-2">
+          <div>
+            <p lang="th" className="font-thai text-2xl leading-[1.7] font-bold">
+              {card.thai}
+            </p>
+            {card.reading && <Reading text={card.reading} />}
+          </div>
+          <Meaning card={card} />
+        </div>
+      </li>
+    ))}
+  </ul>
+)

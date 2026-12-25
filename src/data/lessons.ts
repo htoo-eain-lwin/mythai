@@ -1,4 +1,5 @@
 import type { Both } from './text'
+import { shelves as plan, type TopicPlan } from './topics'
 
 type LessonWord = Both & {
   thai: string
@@ -11,97 +12,13 @@ type LessonWord = Both & {
 }
 
 /** What the pages use of a lesson. The files hold a little more, such as a summary. */
-export type Lesson = {
-  id: string
-  title: Both
+type Lesson = {
   groups: { title: Both; words: LessonWord[] }[]
-  /** Words that are in the lesson, but stay off the site until somebody confirms them. */
-  hidden: string[]
   clock?: {
     parts: { name: Both; rows: { time: string; thai: string; reading: string; audio?: string }[] }[]
     tips: (Both & { thai: string; audio?: string })[]
   }
 }
-
-type LessonFile = Omit<Lesson, 'id' | 'hidden'>
-
-/** The address of each recording's file, which is named by its date. A file is only downloaded when its lesson is needed. */
-const folder = './lessons/'
-const files = import.meta.glob<string>('./lessons/*.json', { eager: true, query: '?url&no-inline', import: 'default' })
-
-/** The lesson's file is not on the site any more: this page is older than the site. */
-export class LessonGone extends Error {}
-
-// Fetched instead of imported, because browsers may remember a failed import until the page is reloaded.
-const download = async (path: string): Promise<LessonFile> => {
-  const response = await fetch(files[path])
-  if (response.status === 404) throw new LessonGone(path)
-  if (!response.ok) throw new Error(`${response.status} for ${path}`)
-  try {
-    return (await response.json()) as LessonFile
-  } catch (error) {
-    // Some hosts answer with a web page when a file is missing.
-    throw error instanceof SyntaxError ? new LessonGone(path) : error
-  }
-}
-
-const join = (a: Both, b: Both): Both => ({ en: `${a.en} · ${b.en}`, my: `${a.my} · ${b.my}` })
-
-/** A class can be split over several recordings. Everything from one day is one lesson. */
-const combine = (a: Lesson, b: Lesson): Lesson => ({
-  ...a,
-  title: join(a.title, b.title),
-  groups: [...a.groups, ...b.groups],
-  hidden: [...a.hidden, ...b.hidden],
-  clock: a.clock && b.clock ? { parts: [...a.clock.parts, ...b.clock.parts], tips: [...a.clock.tips, ...b.clock.tips] } : (a.clock ?? b.clock),
-})
-
-const withoutUnconfirmed = (file: LessonFile, id: string): Lesson => ({
-  ...file,
-  id,
-  groups: file.groups.map((group) => ({ ...group, words: group.words.filter(({ sure }) => sure) })).filter(({ words }) => words.length > 0),
-  hidden: file.groups.flatMap(({ words }) => words.filter(({ sure }) => !sure).map(({ thai }) => thai)),
-})
-
-const recordings = new Map<string, string[]>()
-for (const path of Object.keys(files).sort()) {
-  const day = path.slice(folder.length, folder.length + 'YYYY-MM-DD'.length)
-  recordings.set(day, [...(recordings.get(day) ?? []), path])
-}
-
-/** The date of every lesson, newest first. A lesson's date is its id. */
-export const days = [...recordings.keys()].sort().reverse()
-
-/** A number that changes when a recording is added, removed or renamed. */
-export const listVersion = [...Object.keys(files).sort().join()].reduce((sum, character) => (sum * 31 + character.charCodeAt(0)) >>> 0, 0)
-
-/** The lesson a link asks for, or the newest. Links made before lessons were combined end in the recording's number: 2026-12-12_141. */
-export const dayOf = (id: string | null) => days.find((day) => day === id?.slice(0, day.length)) ?? days[0]
-
-/** Where a lesson is, or one of its screens. */
-export const lessonLink = (day: string, screen: Record<string, string> = {}) => ({ search: `?${new URLSearchParams({ lesson: day, ...screen })}` })
-
-const loaded = new Map<string, Lesson>()
-const loading = new Map<string, Promise<Lesson>>()
-
-const fetchLesson = async (day: string): Promise<Lesson> => {
-  const parts = await Promise.all((recordings.get(day) ?? []).map(download))
-  const lesson = parts.map((part) => withoutUnconfirmed(part, day)).reduce(combine)
-  loaded.set(day, lesson)
-  return lesson
-}
-
-export const loadLesson = (day: string): Promise<Lesson> => {
-  const started = loading.get(day)
-  if (started) return started
-  const lesson = fetchLesson(day)
-  loading.set(day, lesson)
-  lesson.catch(() => loading.delete(day))
-  return lesson
-}
-
-/** The lesson if it is already here, so that going back to it does not flicker. */
-export const loadedLesson = (day: string) => loaded.get(day)
 
 export type Card = {
   thai: string
@@ -111,30 +28,57 @@ export type Card = {
   audio?: string
 }
 
-export type Topic = { id: string; title: Both; cards: Card[]; isClock: boolean }
+/** A few words that belong together, small enough to learn in one go. */
+export type Section = { title: Both; cards: Card[] }
+export type Topic = { id: string; title: Both; emoji: string; sections: Section[] }
 
-/** A lesson in rounds small enough to learn in one go. */
-export const topicsOf = ({ groups, clock }: Lesson): Topic[] => [
-  ...groups.map(({ title, words }, index) => ({
-    id: `${index + 1}`,
-    title,
-    isClock: false,
-    cards: words.map(({ thai, reading, note, audio, en, my }) => ({ thai, reading, note, audio, meaning: { en, my } })),
-  })),
-  ...(clock?.parts ?? []).map(({ name, rows }, index) => ({
-    id: `clock-${index + 1}`,
-    title: name,
-    isClock: true,
-    cards: rows.map(({ time, thai, reading, audio }) => ({ thai, reading, audio, meaning: { en: time, my: time } })),
-  })),
-  ...(clock?.tips.length
+// The files are named by date. This whole module is only downloaded for the Lessons page.
+const files = import.meta.glob<Lesson>('./lessons/*.json', { eager: true, import: 'default' })
+const lessons = Object.keys(files)
+  .sort()
+  .map((path) => files[path])
+
+const cardOf = ({ thai, reading, note, audio, en, my }: LessonWord): Card => ({ thai, reading, note, audio, meaning: { en, my } })
+
+const recorded = lessons.flatMap(({ groups }) => groups).map(({ title, words }) => ({ title, cards: words.filter(({ sure }) => sure).map(cardOf) }))
+const cardByWord = new Map(recorded.flatMap(({ cards }) => cards).map((card) => [card.thai, card]))
+
+const clock: Section[] = lessons.flatMap(({ clock: found }) =>
+  found
     ? [
+        ...found.parts.map(({ name, rows }) => ({
+          title: name,
+          cards: rows.map(({ time, thai, reading, audio }) => ({ thai, reading, audio, meaning: { en: time, my: time } })),
+        })),
         {
-          id: 'clock-minutes',
           title: { en: 'Minutes and half past', my: 'မိနစ် နဲ့ နာရီခွဲ' },
-          isClock: true,
-          cards: clock.tips.map(({ thai, audio, en, my }) => ({ thai, audio, meaning: { en, my } })),
+          cards: found.tips.map(({ thai, audio, en, my }) => ({ thai, audio, meaning: { en, my } })),
         },
       ]
-    : []),
+    : [],
+)
+
+const filled = (sections: Section[]) => sections.filter(({ cards }) => cards.length > 0)
+
+const topicOf = ({ id, title, emoji, sections, clockAfter }: TopicPlan): Topic => {
+  const own = sections.map((section) => ({ title: section.title, cards: section.words.flatMap((word) => cardByWord.get(word) ?? []) }))
+  return { id, title, emoji, sections: filled(clockAfter === undefined ? own : own.toSpliced(clockAfter, 0, ...clock)) }
+}
+
+/** Words of a new lesson that have no place in a topic yet. */
+const placed = new Set(plan.flatMap(({ topics }) => topics.flatMap(({ sections }) => sections.flatMap(({ words }) => words))))
+const unplaced = filled(recorded.map(({ title, cards }) => ({ title, cards: cards.filter(({ thai }) => !placed.has(thai)) })))
+const newWords: Topic = { id: 'new', title: { en: 'New words', my: 'စကားလုံးအသစ်များ' }, emoji: '✨', sections: unplaced }
+
+/** The topics, on shelves of topics that are alike. */
+export const shelves = [
+  ...(unplaced.length > 0 ? [{ id: newWords.id, title: newWords.title, topics: [newWords] }] : []),
+  ...plan.map(({ id, title, topics }) => ({ id, title, topics: topics.map(topicOf) })),
 ]
+
+export const topics = shelves.flatMap((shelf) => shelf.topics)
+export const cardsOf = ({ sections }: Topic) => sections.flatMap(({ cards }) => cards)
+export const allCards = topics.flatMap(cardsOf)
+
+/** Where the topics are, or a topic, one of its sections or a review. Sections count from one. */
+export const lessonLink = (screen: Record<string, string> = {}) => ({ pathname: '/lessons', search: `${new URLSearchParams(screen)}` })
