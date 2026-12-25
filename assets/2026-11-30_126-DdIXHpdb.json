@@ -1,0 +1,881 @@
+{
+  "date": "2026-11-30",
+  "title": {
+    "en": "Colours, likes and asking for things",
+    "my": "အရောင်များ၊ ကြိုက်တာပြောနည်း နဲ့ တောင်းဆိုနည်း"
+  },
+  "summary": {
+    "en": "Names of the colours, how to say what you like and how much, how to ask for something, and how to talk about what you do after this.",
+    "my": "အရောင်နာမည်တွေ၊ ဘာကို ဘယ်လောက်ကြိုက်လဲ ပြောနည်း၊ တစ်ခုခု တောင်းဆိုနည်း နဲ့ ဒါပြီးရင် ဘာလုပ်မလဲ ပြောနည်းကို သင်ခဲ့ပါတယ်။"
+  },
+  "groups": [
+    {
+      "title": {
+        "en": "Body, medicine and things",
+        "my": "ခန္ဓာကိုယ်၊ ဆေး နဲ့ အရာဝတ္ထုများ"
+      },
+      "words": [
+        {
+          "thai": "หู",
+          "reading": "hǔu",
+          "en": "ear",
+          "my": "နားရွက်၊ နား",
+          "audio": "audio/lessons/a50a1b8ba69a.mp3",
+          "sure": true
+        },
+        {
+          "thai": "มือ",
+          "reading": "mɨɨ",
+          "en": "hand",
+          "my": "လက်",
+          "audio": "audio/lessons/1a72ba4e70a0.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ใจ",
+          "reading": "jay",
+          "en": "heart, mind",
+          "my": "စိတ်",
+          "audio": "audio/lessons/c41dc5594e3a.mp3",
+          "sure": true,
+          "note": {
+            "en": "ในใจ (nay jay) = in the heart, in the mind.",
+            "my": "ในใจ (nay jay) = စိတ်ထဲမှာ၊ ရင်ဘတ်ထဲမှာ။"
+          }
+        },
+        {
+          "thai": "ยา",
+          "reading": "yaa",
+          "en": "medicine",
+          "my": "ဆေး",
+          "audio": "audio/lessons/9db6d07c01c5.mp3",
+          "sure": true
+        },
+        {
+          "thai": "รู",
+          "reading": "ruu",
+          "en": "hole",
+          "my": "အပေါက်၊ တွင်း",
+          "audio": "audio/lessons/162b130b9142.mp3",
+          "sure": true
+        },
+        {
+          "thai": "อะไร",
+          "reading": "à ray",
+          "en": "what?",
+          "my": "ဘာလဲ",
+          "audio": "audio/lessons/b63888f23292.mp3",
+          "sure": true,
+          "note": {
+            "en": "It stays after the verb: มีอะไร = what is there?",
+            "my": "ကြိယာရဲ့ နောက်မှာ ထားပါ။ มีอะไร = ဘာရှိလဲ။"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Things you do with your hands",
+        "my": "လက်နဲ့ လုပ်တဲ့ အလုပ်များ"
+      },
+      "words": [
+        {
+          "thai": "ถู",
+          "reading": "thǔu",
+          "en": "to rub, to scrub",
+          "my": "ပွတ်တယ်",
+          "audio": "audio/lessons/a93b606ff416.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ถูไปถูมา",
+          "reading": "thǔu pay thǔu maa",
+          "en": "to rub back and forth",
+          "my": "ပွတ်ချည် ပြန်ချည် လုပ်တယ်",
+          "audio": "audio/lessons/ceed9afa3b57.mp3",
+          "sure": true,
+          "note": {
+            "en": "ไป (go) and มา (come) around a verb show a back and forth movement.",
+            "my": "ကြိယာနောက်မှာ ไป (သွား) နဲ့ มา (လာ) ထည့်ရင် ရှေ့တိုးနောက်ငင် လုပ်တာကို ပြောတာပါ။"
+          }
+        },
+        {
+          "thai": "ตี",
+          "reading": "tii",
+          "en": "to hit",
+          "my": "ရိုက်တယ်",
+          "audio": "audio/lessons/c72c91f9edc3.mp3",
+          "sure": true
+        },
+        {
+          "thai": "เท",
+          "reading": "thee",
+          "en": "to pour",
+          "my": "လောင်းတယ်",
+          "audio": "audio/lessons/18229552fb7f.mp3",
+          "sure": true,
+          "note": {
+            "en": "เทน้ำ = pour water, เทยา = pour medicine.",
+            "my": "เทน้ำ = ရေလောင်းတယ်၊ เทยา = ဆေးလောင်းတယ်။"
+          }
+        },
+        {
+          "thai": "ทา",
+          "reading": "thaa",
+          "en": "to apply, to spread on",
+          "my": "လိမ်းတယ်၊ သုတ်တယ်",
+          "audio": "audio/lessons/0dc135a4497e.mp3",
+          "sure": true,
+          "note": {
+            "en": "ทายา = put medicine on the skin.",
+            "my": "ทายา = ဆေးလိမ်းတယ်။"
+          }
+        },
+        {
+          "thai": "เกา",
+          "reading": "kaw",
+          "en": "to scratch",
+          "my": "ကုတ်တယ်",
+          "audio": "audio/lessons/0abfe256ce6e.mp3",
+          "sure": true
+        },
+        {
+          "thai": "กำมือ",
+          "reading": "kam mɨɨ",
+          "en": "to close your hand, to make a fist",
+          "my": "လက်သီးဆုပ်တယ်",
+          "audio": "audio/lessons/2f8e3711f59a.mp3",
+          "sure": true,
+          "note": {
+            "en": "กำ (kam) = to hold tight in the hand.",
+            "my": "กำ (kam) = လက်ထဲမှာ ဆုပ်ထားတယ်။"
+          }
+        },
+        {
+          "thai": "แบมือ",
+          "reading": "bɛɛ mɨɨ",
+          "en": "to open your hand, palm up",
+          "my": "လက်ဖြန့်တယ်",
+          "audio": "audio/lessons/deefd55bca3c.mp3",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Asking for something, and small words",
+        "my": "တောင်းဆိုတာ နဲ့ စကားလုံးတိုလေးများ"
+      },
+      "words": [
+        {
+          "thai": "ขอ",
+          "reading": "khɔ̌ɔ",
+          "en": "to ask for; may I have, may I",
+          "my": "တောင်းတယ်၊ ပေးပါ၊ ပါရစေ",
+          "audio": "audio/lessons/7306e1707ee6.mp3",
+          "sure": true,
+          "note": {
+            "en": "With a thing it means please give me. With a verb it means may I. ขอเงิน = ask for money.",
+            "my": "နာမ်နဲ့တွဲရင် ပေးပါ၊ ကြိယာနဲ့တွဲရင် ပါရစေ လို့ အဓိပ္ပာယ်ရပါတယ်။ ขอเงิน = ပိုက်ဆံတောင်းတယ်။"
+          }
+        },
+        {
+          "thai": "ขอดู",
+          "reading": "khɔ̌ɔ duu",
+          "en": "may I look?",
+          "my": "ကြည့်ပါရစေ",
+          "audio": "audio/lessons/1dd78df70aed.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ขออันนี้",
+          "reading": "khɔ̌ɔ an níi",
+          "en": "this one, please",
+          "my": "ဒါလေး ပေးပါ",
+          "audio": "audio/lessons/930235ecd5a2.mp3",
+          "sure": true,
+          "note": {
+            "en": "Handy in a shop: point and say it. Add ค่ะ or ครับ to be polite.",
+            "my": "ဆိုင်မှာ လက်ညှိုးထိုးပြီး ပြောလို့ရပါတယ်။ ယဉ်ကျေးအောင် ค่ะ ဒါမှမဟုတ် ครับ ထည့်ပါ။"
+          }
+        },
+        {
+          "thai": "จะ",
+          "reading": "jà",
+          "en": "will, going to",
+          "my": "မယ်",
+          "audio": "audio/lessons/98d70203a39b.mp3",
+          "sure": true,
+          "note": {
+            "en": "It goes before the verb: จะตี = will hit.",
+            "my": "ကြိယာရဲ့ ရှေ့မှာ ထားပါ။ จะตี = ရိုက်မယ်။"
+          }
+        },
+        {
+          "thai": "ใน",
+          "reading": "nay",
+          "en": "in, inside",
+          "my": "ထဲမှာ",
+          "audio": "audio/lessons/d3d10e27a61b.mp3",
+          "sure": true,
+          "note": {
+            "en": "Thai puts it first: ในบ้าน = in the house, ในห้อง = in the room.",
+            "my": "ထိုင်းလိုမှာ ရှေ့က ထားရပါတယ်။ ในบ้าน = အိမ်ထဲမှာ၊ ในห้อง = အခန်းထဲမှာ။"
+          }
+        },
+        {
+          "thai": "เบาๆ",
+          "reading": "baw baw",
+          "en": "gently, softly",
+          "my": "ဖြည်းဖြည်း၊ ညင်ညင်သာသာ",
+          "audio": "audio/lessons/66189a077dd9.mp3",
+          "sure": true
+        },
+        {
+          "thai": "พูดเบาๆ",
+          "reading": "phûut baw baw",
+          "en": "to speak softly",
+          "my": "တိုးတိုးပြောတယ်",
+          "audio": "audio/lessons/8c96e1b21d35.mp3",
+          "sure": true
+        },
+        {
+          "thai": "แลดู",
+          "reading": "lɛɛ duu",
+          "en": "to look over at",
+          "my": "လှမ်းကြည့်တယ်",
+          "audio": "audio/lessons/929c452e9f47.mp3",
+          "sure": true,
+          "note": {
+            "en": "You meet แล (lɛɛ) mostly in stories. แลเห็น (lɛɛ hěn) = to catch sight of.",
+            "my": "แล (lɛɛ) ကို ပုံပြင်စာတွေထဲမှာ ပိုတွေ့ရပါတယ်။ แลเห็น (lɛɛ hěn) = လှမ်းမြင်တယ်။"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Colours, part 1",
+        "my": "အရောင်များ (၁)"
+      },
+      "words": [
+        {
+          "thai": "สีขาว",
+          "reading": "sǐi khǎaw",
+          "en": "white",
+          "my": "အဖြူရောင်",
+          "audio": "audio/lessons/e84ce625f0d3.mp3",
+          "sure": true
+        },
+        {
+          "thai": "สีดำ",
+          "reading": "sǐi dam",
+          "en": "black",
+          "my": "အမည်းရောင်",
+          "audio": "audio/lessons/fa97aeb1a55c.mp3",
+          "sure": true,
+          "note": {
+            "en": "Close your lips at the end for the m sound.",
+            "my": "အဆုံးမှာ m သံအတွက် ပါးစပ်ပိတ်ပါ။"
+          }
+        },
+        {
+          "thai": "สีแดง",
+          "reading": "sǐi dɛɛng",
+          "en": "red",
+          "my": "အနီရောင်",
+          "audio": "audio/lessons/7378a4e89ef5.mp3",
+          "sure": true
+        },
+        {
+          "thai": "สีเขียว",
+          "reading": "sǐi khǐaaw",
+          "en": "green",
+          "my": "အစိမ်းရောင်",
+          "audio": "audio/lessons/eea5e2d3fbf8.mp3",
+          "sure": true
+        },
+        {
+          "thai": "สีเหลือง",
+          "reading": "sǐi lɨ̌aang",
+          "en": "yellow",
+          "my": "အဝါရောင်",
+          "audio": "audio/lessons/0f349402d687.mp3",
+          "sure": true
+        },
+        {
+          "thai": "สีฟ้า",
+          "reading": "sǐi fáa",
+          "en": "sky blue, light blue",
+          "my": "ကောင်းကင်ပြာရောင်",
+          "audio": "audio/lessons/0ba4bed94f67.mp3",
+          "sure": true
+        },
+        {
+          "thai": "สีม่วง",
+          "reading": "sǐi mûaang",
+          "en": "purple",
+          "my": "ခရမ်းရောင်",
+          "audio": "audio/lessons/bf564a933d76.mp3",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Colours, part 2",
+        "my": "အရောင်များ (၂)"
+      },
+      "words": [
+        {
+          "thai": "สีส้ม",
+          "reading": "sǐi sôm",
+          "en": "orange",
+          "my": "လိမ္မော်ရောင်",
+          "audio": "audio/lessons/e842e474277a.mp3",
+          "sure": true
+        },
+        {
+          "thai": "สีชมพู",
+          "reading": "sǐi chom phuu",
+          "en": "pink",
+          "my": "ပန်းရောင်",
+          "audio": "audio/lessons/9c75ae883580.mp3",
+          "sure": true
+        },
+        {
+          "thai": "สีน้ำเงิน",
+          "reading": "sǐi náam ngəən",
+          "en": "blue, dark blue",
+          "my": "အပြာရင့်ရောင်",
+          "audio": "audio/lessons/80114a0154ca.mp3",
+          "sure": true,
+          "note": {
+            "en": "น้ำ (water) + เงิน (silver). It is deeper than สีฟ้า.",
+            "my": "น้ำ (ရေ) + เงิน (ငွေ) ပေါင်းထားတာပါ။ สีฟ้า ထက် ပိုရင့်ပါတယ်။"
+          }
+        },
+        {
+          "thai": "สีกรมท่า",
+          "reading": "sǐi krom mà thâa",
+          "en": "navy blue",
+          "my": "နေဗီပြာရောင်",
+          "audio": "audio/lessons/abbaf93debfb.mp3",
+          "sure": true,
+          "note": {
+            "en": "Read an extra short mà in the middle, though it is not written.",
+            "my": "အလယ်မှာ mà အသံတိုလေး ထည့်ဖတ်ရပါတယ်၊ စာမှာတော့ မပါပါဘူး။"
+          }
+        },
+        {
+          "thai": "สีน้ำตาล",
+          "reading": "sǐi náam taan",
+          "en": "brown",
+          "my": "အညိုရောင်",
+          "audio": "audio/lessons/98271f13bc7c.mp3",
+          "sure": true
+        },
+        {
+          "thai": "สีเงิน",
+          "reading": "sǐi ngəən",
+          "en": "silver",
+          "my": "ငွေရောင်",
+          "audio": "audio/lessons/f2de5494b483.mp3",
+          "sure": true
+        },
+        {
+          "thai": "สีทอง",
+          "reading": "sǐi thɔɔng",
+          "en": "gold (colour)",
+          "my": "ရွှေရောင်",
+          "audio": "audio/lessons/7f1a5b8874d4.mp3",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Dark, light and coloured clothes",
+        "my": "အရောင်ရင့်၊ အရောင်နု နဲ့ အဝတ်အရောင်"
+      },
+      "words": [
+        {
+          "thai": "เข้ม",
+          "reading": "khêem",
+          "en": "dark, deep (colour)",
+          "my": "ရင့်တယ်၊ တောက်တယ် (အရောင်)",
+          "audio": "audio/lessons/eef694100b95.mp3",
+          "sure": true,
+          "note": {
+            "en": "Put it after the colour: สีแดงเข้ม = dark red.",
+            "my": "အရောင်ရဲ့ နောက်မှာ ထားပါ။ สีแดงเข้ม = အနီရင့်ရောင်။"
+          }
+        },
+        {
+          "thai": "อ่อน",
+          "reading": "ɔ̀ɔn",
+          "en": "light, pale (colour)",
+          "my": "နုတယ်၊ ဖျော့တယ် (အရောင်)",
+          "audio": "audio/lessons/f873e0fcac73.mp3",
+          "sure": true,
+          "note": {
+            "en": "Put it after the colour: สีฟ้าอ่อน = pale sky blue.",
+            "my": "အရောင်ရဲ့ နောက်မှာ ထားပါ။ สีฟ้าอ่อน = ကောင်းကင်ပြာနုရောင်။"
+          }
+        },
+        {
+          "thai": "สีเขียวอ่อน",
+          "reading": "sǐi khǐaaw ɔ̀ɔn",
+          "en": "light green",
+          "my": "အစိမ်းနုရောင်",
+          "audio": "audio/lessons/736a1fe5c79c.mp3",
+          "sure": true
+        },
+        {
+          "thai": "เสื้อสีส้ม",
+          "reading": "sɨ̂aa sǐi sôm",
+          "en": "an orange shirt",
+          "my": "လိမ္မော်ရောင် အင်္ကျီ",
+          "audio": "audio/lessons/b8d009eb38c9.mp3",
+          "sure": true,
+          "note": {
+            "en": "Say the thing first, then สี, then the colour.",
+            "my": "ပစ္စည်းကို အရင်ပြော၊ ပြီးမှ สี နဲ့ အရောင်ကို ပြောရပါတယ်။"
+          }
+        },
+        {
+          "thai": "กางเกงสีดำ",
+          "reading": "kaang keeng sǐi dam",
+          "en": "black trousers",
+          "my": "ဘောင်းဘီ အမည်းရောင်",
+          "audio": "audio/lessons/64b60feda256.mp3",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Words inside the colours",
+        "my": "အရောင်နာမည်ထဲက စကားလုံးများ"
+      },
+      "words": [
+        {
+          "thai": "ฟ้า",
+          "reading": "fáa",
+          "en": "sky",
+          "my": "ကောင်းကင်",
+          "audio": "audio/lessons/e6207c160231.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ไฟ",
+          "reading": "fay",
+          "en": "fire, light, electricity",
+          "my": "မီး",
+          "audio": "audio/lessons/482d00f3d3b2.mp3",
+          "sure": true,
+          "note": {
+            "en": "รถไฟ = train, word for word a fire vehicle.",
+            "my": "รถไฟ = ရထား၊ တစ်လုံးချင်းဆိုရင် ကား နဲ့ မီး ပါ။"
+          }
+        },
+        {
+          "thai": "รถไฟฟ้า",
+          "reading": "rót fay fáa",
+          "en": "electric train, sky train (BTS)",
+          "my": "မိုးပျံရထား (BTS)",
+          "audio": "audio/lessons/daae0f409266.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ส้ม",
+          "reading": "sôm",
+          "en": "orange (fruit)",
+          "my": "လိမ္မော်သီး",
+          "audio": "audio/lessons/171520c9c926.mp3",
+          "sure": true
+        },
+        {
+          "thai": "น้ำตาล",
+          "reading": "náam taan",
+          "en": "sugar",
+          "my": "သကြား",
+          "audio": "audio/lessons/0dd019bb385d.mp3",
+          "sure": true,
+          "note": {
+            "en": "With สี in front it becomes the colour brown.",
+            "my": "ရှေ့မှာ สี ထည့်ရင် အညိုရောင် ဖြစ်သွားပါတယ်။"
+          }
+        },
+        {
+          "thai": "ทอง",
+          "reading": "thɔɔng",
+          "en": "gold",
+          "my": "ရွှေ",
+          "audio": "audio/lessons/e59eb898381e.mp3",
+          "sure": true
+        },
+        {
+          "thai": "บัตรชมพู",
+          "reading": "bàt chom phuu",
+          "en": "pink card",
+          "my": "ပန်းရောင်ကတ် (ပင့်ကတ်)",
+          "audio": "audio/lessons/d484bb8697de.mp3",
+          "sure": true,
+          "note": {
+            "en": "Also said บัตรสีชมพู.",
+            "my": "บัตรสีชมพู လို့လည်း ပြောကြပါတယ်။"
+          }
+        },
+        {
+          "thai": "ข้าวเหนียวมะม่วง",
+          "reading": "khâaw nǐaaw má mûaang",
+          "en": "mango with sticky rice",
+          "my": "သရက်သီး ကောက်ညှင်း",
+          "audio": "audio/lessons/604549d4e11e.mp3",
+          "sure": true,
+          "note": {
+            "en": "ข้าวเหนียว (khâaw nǐaaw) = sticky rice, มะม่วง (má mûaang) = mango.",
+            "my": "ข้าวเหนียว (khâaw nǐaaw) = ကောက်ညှင်း၊ มะม่วง (má mûaang) = သရက်သီး။"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Asking what someone likes",
+        "my": "ဘာကြိုက်လဲ မေးမယ်"
+      },
+      "words": [
+        {
+          "thai": "คุณ",
+          "reading": "khun",
+          "en": "you (polite)",
+          "my": "ခင်ဗျား၊ ရှင်",
+          "audio": "audio/lessons/2f5855175b64.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ผม",
+          "reading": "phǒm",
+          "en": "I (men)",
+          "my": "ကျွန်တော်",
+          "audio": "audio/lessons/da56ad55c1c6.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ฉัน",
+          "reading": "chán",
+          "en": "I (women)",
+          "my": "ကျွန်မ",
+          "audio": "audio/lessons/011539b90db6.mp3",
+          "sure": true,
+          "note": {
+            "en": "Spelled with a rising tone, but usually spoken with a high tone.",
+            "my": "စာအရ အသံတက် (rising) ဖြစ်ပေမယ့် အပြောမှာ အသံမြင့် (high) နဲ့ ပြောကြပါတယ်။"
+          }
+        },
+        {
+          "thai": "คุณชอบสีอะไร",
+          "reading": "khun chɔ̂ɔp sǐi à ray",
+          "en": "What colour do you like?",
+          "my": "ဘာရောင် ကြိုက်လဲ",
+          "audio": "audio/lessons/6c2b69887a71.mp3",
+          "sure": true,
+          "note": {
+            "en": "Add บ้าง (bâang) at the end when you expect more than one answer.",
+            "my": "အဖြေ တစ်ခုထက်ပိုမယ်ဆိုရင် နောက်ဆုံးမှာ บ้าง (bâang) ထည့်ပါ။"
+          }
+        },
+        {
+          "thai": "มากที่สุด",
+          "reading": "mâak thîi sùt",
+          "en": "the most",
+          "my": "အ...ဆုံး၊ အများဆုံး",
+          "audio": "audio/lessons/750add8f1a3d.mp3",
+          "sure": true,
+          "note": {
+            "en": "ชอบมากที่สุด = like the most.",
+            "my": "ชอบมากที่สุด = အကြိုက်ဆုံး။"
+          }
+        },
+        {
+          "thai": "ชอบทำอะไรมากที่สุด",
+          "reading": "chɔ̂ɔp tham à ray mâak thîi sùt",
+          "en": "What do you like doing most?",
+          "my": "ဘာလုပ်ရတာ အကြိုက်ဆုံးလဲ",
+          "audio": "audio/lessons/45c406983f0d.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ชอบไปที่ไหนมากที่สุด",
+          "reading": "chɔ̂ɔp pay thîi nǎy mâak thîi sùt",
+          "en": "Where do you like going most?",
+          "my": "ဘယ်သွားရတာ အကြိုက်ဆုံးလဲ",
+          "audio": "audio/lessons/89a15e0a22a5.mp3",
+          "sure": true,
+          "note": {
+            "en": "ที่ไหน (thîi nǎy) = where.",
+            "my": "ที่ไหน (thîi nǎy) = ဘယ်မှာ၊ ဘယ်နေရာ။"
+          }
+        },
+        {
+          "thai": "ไหม",
+          "reading": "máy",
+          "en": "question word for yes or no",
+          "my": "လား",
+          "audio": "audio/lessons/4a80f2d01629.mp3",
+          "sure": true,
+          "note": {
+            "en": "Put it at the end: ชอบไหม = do you like it? It is spelled with a rising tone but spoken high.",
+            "my": "စာကြောင်းအဆုံးမှာ ထားပါ။ ชอบไหม = ကြိုက်လား။ စာအရ rising ဖြစ်ပေမယ့် အပြောမှာ high နဲ့ ပြောကြပါတယ်။"
+          }
+        },
+        {
+          "thai": "และ",
+          "reading": "lɛ́",
+          "en": "and",
+          "my": "နဲ့၊ ပြီးတော့",
+          "audio": "audio/lessons/ddafce9387a5.mp3",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "How much you like it",
+        "my": "ဘယ်လောက်ကြိုက်လဲ ဖြေမယ်"
+      },
+      "words": [
+        {
+          "thai": "ไม่ชอบ",
+          "reading": "mây chɔ̂ɔp",
+          "en": "to not like",
+          "my": "မကြိုက်ဘူး",
+          "audio": "audio/lessons/a00c36f68e64.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ชอบมาก",
+          "reading": "chɔ̂ɔp mâak",
+          "en": "to like a lot",
+          "my": "အရမ်းကြိုက်တယ်",
+          "audio": "audio/lessons/3140ab365628.mp3",
+          "sure": true
+        },
+        {
+          "thai": "นิดหน่อย",
+          "reading": "nít nɔ̀ɔy",
+          "en": "a little",
+          "my": "နည်းနည်း",
+          "audio": "audio/lessons/a7aef1949488.mp3",
+          "sure": true,
+          "note": {
+            "en": "ชอบนิดหน่อย = like it a little.",
+            "my": "ชอบนิดหน่อย = နည်းနည်းကြိုက်တယ်။"
+          }
+        },
+        {
+          "thai": "ไม่ค่อย",
+          "reading": "mây khɔ̂ɔy",
+          "en": "not very, not much",
+          "my": "သိပ်မ...ဘူး",
+          "audio": "audio/lessons/12e9fdb67d58.mp3",
+          "sure": true,
+          "note": {
+            "en": "It goes before the verb: ไม่ค่อยกิน = hardly eat, ไม่ค่อยไป = hardly go.",
+            "my": "ကြိယာရဲ့ ရှေ့မှာ ထားပါ။ ไม่ค่อยกิน = သိပ်မစားဘူး၊ ไม่ค่อยไป = သိပ်မသွားဘူး။"
+          }
+        },
+        {
+          "thai": "ไม่ค่อยชอบ",
+          "reading": "mây khɔ̂ɔy chɔ̂ɔp",
+          "en": "to not like very much",
+          "my": "သိပ်မကြိုက်ဘူး",
+          "audio": "audio/lessons/107b49083788.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ไม่ค่อยสบาย",
+          "reading": "mây khɔ̂ɔy sà baay",
+          "en": "to not feel very well",
+          "my": "နေသိပ်မကောင်းဘူး",
+          "audio": "audio/lessons/4cab6fe8683c.mp3",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "After this",
+        "my": "ဒါပြီးရင်"
+      },
+      "words": [
+        {
+          "thai": "หลังจาก",
+          "reading": "lǎng jàak",
+          "en": "after",
+          "my": "ပြီးတဲ့နောက်",
+          "audio": "audio/lessons/0e8d63a1154b.mp3",
+          "sure": true
+        },
+        {
+          "thai": "เสร็จ",
+          "reading": "sèt",
+          "en": "finished, done",
+          "my": "ပြီးတယ်",
+          "audio": "audio/lessons/d78fb3866baa.mp3",
+          "sure": true,
+          "note": {
+            "en": "It goes after the action.",
+            "my": "လုပ်တဲ့အလုပ်ရဲ့ နောက်မှာ ထားရပါတယ်။"
+          }
+        },
+        {
+          "thai": "หลังจากเรียนเสร็จ",
+          "reading": "lǎng jàak riian sèt",
+          "en": "after class, after studying",
+          "my": "စာသင်ပြီးတဲ့နောက်",
+          "audio": "audio/lessons/64f5facd2200.mp3",
+          "sure": true,
+          "note": {
+            "en": "Change the verb in the middle: หลังจากกินข้าวเสร็จ = after eating.",
+            "my": "အလယ်က ကြိယာကို ပြောင်းသုံးပါ။ หลังจากกินข้าวเสร็จ = ထမင်းစားပြီးတဲ့နောက်။"
+          }
+        },
+        {
+          "thai": "หลังจากนี้",
+          "reading": "lǎng jàak níi",
+          "en": "after this",
+          "my": "ဒါပြီးရင်",
+          "audio": "audio/lessons/c4f5d60ba6d8.mp3",
+          "sure": true,
+          "note": {
+            "en": "No เสร็จ is needed here.",
+            "my": "ဒီမှာ เสร็จ ထည့်စရာ မလိုပါဘူး။"
+          }
+        },
+        {
+          "thai": "หลังจากนั้น",
+          "reading": "lǎng jàak nán",
+          "en": "after that",
+          "my": "အဲ့ဒါပြီးရင်",
+          "audio": "audio/lessons/4adc629cff35.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ไปข้างนอก",
+          "reading": "pay khâang nɔ̂ɔk",
+          "en": "to go outside, to go out",
+          "my": "အပြင်သွားတယ်",
+          "audio": "audio/lessons/62728fc4609e.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ไปไหนต่อ",
+          "reading": "pay nǎy tɔ̀ɔ",
+          "en": "Where are you going next?",
+          "my": "ပြီးရင် ဘယ်ဆက်သွားမလဲ",
+          "audio": "audio/lessons/ac15f33b1ded.mp3",
+          "sure": true
+        },
+        {
+          "thai": "มีเรียน",
+          "reading": "mii riian",
+          "en": "to have a class",
+          "my": "အတန်းရှိတယ်",
+          "audio": "audio/lessons/d1f8ab04cf8d.mp3",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Meals and noodles",
+        "my": "ထမင်းစားချိန် နဲ့ ခေါက်ဆွဲ"
+      },
+      "words": [
+        {
+          "thai": "เมื่อไหร่",
+          "reading": "mɨ̂aa rày",
+          "en": "when?",
+          "my": "ဘယ်တော့လဲ",
+          "audio": "audio/lessons/1fcb476bc37a.mp3",
+          "sure": true,
+          "note": {
+            "en": "จะกินเมื่อไหร่ = When will you eat?",
+            "my": "จะกินเมื่อไหร่ = ဘယ်တော့ စားမလဲ။"
+          }
+        },
+        {
+          "thai": "อาหารเช้า",
+          "reading": "aa hǎan cháaw",
+          "en": "breakfast",
+          "my": "မနက်စာ",
+          "audio": "audio/lessons/a529753f179e.mp3",
+          "sure": true
+        },
+        {
+          "thai": "อาหารเที่ยง",
+          "reading": "aa hǎan thîaang",
+          "en": "lunch",
+          "my": "နေ့လယ်စာ",
+          "audio": "audio/lessons/6279e3d14ac8.mp3",
+          "sure": false,
+          "note": {
+            "en": "The meaning still needs checking.",
+            "my": "အဓိပ္ပာယ်ကို ထပ်စစ်ဖို့ လိုပါသေးတယ်။"
+          }
+        },
+        {
+          "thai": "บะหมี่",
+          "reading": "bà mìi",
+          "en": "egg noodles",
+          "my": "ဂျုံခေါက်ဆွဲ",
+          "audio": "audio/lessons/51a25742f156.mp3",
+          "sure": true
+        },
+        {
+          "thai": "หมี่",
+          "reading": "mìi",
+          "en": "thin noodles, vermicelli",
+          "my": "ကြာဆံ",
+          "audio": "audio/lessons/adc58070c533.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ผัด",
+          "reading": "phàt",
+          "en": "to stir-fry",
+          "my": "ကြော်တယ်",
+          "audio": "audio/lessons/4f47155bbf92.mp3",
+          "sure": true,
+          "note": {
+            "en": "After the food it names the dish: บะหมี่ผัด = fried noodles. In front it is the action: ผัดบะหมี่ = to fry noodles.",
+            "my": "အစားအစာရဲ့ နောက်မှာထားရင် ဟင်းနာမည်ပါ။ บะหมี่ผัด = ခေါက်ဆွဲကြော်။ ရှေ့မှာထားရင် ကြော်တဲ့အလုပ်ကို ပြောတာပါ။ ผัดบะหมี่ = ခေါက်ဆွဲ ကြော်တယ်။"
+          }
+        },
+        {
+          "thai": "ข้าวผัด",
+          "reading": "khâaw phàt",
+          "en": "fried rice",
+          "my": "ထမင်းကြော်",
+          "audio": "audio/lessons/ae75112c4761.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ยำ",
+          "reading": "yam",
+          "en": "to mix into a spicy salad",
+          "my": "သုပ်တယ်၊ အသုပ်",
+          "audio": "audio/lessons/3da9def08e90.mp3",
+          "sure": true,
+          "note": {
+            "en": "ยำ goes in front: ยำบะหมี่ = noodle salad.",
+            "my": "ยำ ကို ရှေ့မှာ ထားရပါတယ်။ ยำบะหมี่ = ခေါက်ဆွဲသုပ်။"
+          }
+        }
+      ]
+    }
+  ]
+}

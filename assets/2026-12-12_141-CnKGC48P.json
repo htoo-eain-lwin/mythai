@@ -1,0 +1,297 @@
+{
+  "date": "2026-12-12",
+  "title": {
+    "en": "Wanting, having to, and not any more",
+    "my": "လိုချင်တာ၊ လုပ်ရမှာ နဲ့ မလုပ်တော့တာ ပြောနည်း"
+  },
+  "summary": {
+    "en": "Small words that go before or after a verb to say want to, should, have to, did and not any more, plus a few flower and cooking words.",
+    "my": "ကြိယာရဲ့ ရှေ့နောက်မှာ ထည့်ပြီး ချင်တယ်၊ သင့်တယ်၊ ရမယ်၊ ခဲ့တယ်၊ မလုပ်တော့ဘူး လို့ ပြောတဲ့ စကားလုံးလေးတွေ နဲ့ ပန်း၊ အချက်အပြုတ် စကားလုံးတချို့ ပါပါတယ်။"
+  },
+  "groups": [
+    {
+      "title": {
+        "en": "Want to and not want to",
+        "my": "ချင်တယ် နဲ့ မချင်ဘူး"
+      },
+      "words": [
+        {
+          "thai": "อยาก",
+          "reading": "yàak",
+          "en": "to want to",
+          "my": "...ချင်တယ်",
+          "audio": "audio/lessons/9693f2f70775.mp3",
+          "sure": true,
+          "note": {
+            "en": "It goes before the verb and ends in a k sound. อย่า (yàa) has no k and means do not.",
+            "my": "ကြိယာရဲ့ ရှေ့မှာ ထားပြီး အဆုံးမှာ k သံ ပါပါတယ်။ k မပါတဲ့ อย่า (yàa) က မလုပ်နဲ့ လို့ တားတာပါ။"
+          }
+        },
+        {
+          "thai": "ไม่",
+          "reading": "mây",
+          "en": "not",
+          "my": "မ...ဘူး",
+          "audio": "audio/lessons/d73fba748e7c.mp3",
+          "sure": true,
+          "note": {
+            "en": "It goes before the verb: ไม่ไป = not go.",
+            "my": "ကြိယာရဲ့ ရှေ့မှာ ထားပါတယ်။ ไม่ไป = မသွားဘူး။"
+          }
+        },
+        {
+          "thai": "ไม่อยาก",
+          "reading": "mây yàak",
+          "en": "to not want to",
+          "my": "မ...ချင်ဘူး",
+          "audio": "audio/lessons/551bc1b5fb32.mp3",
+          "sure": true,
+          "note": {
+            "en": "ไม่อยากไป = do not want to go.",
+            "my": "ไม่อยากไป = မသွားချင်ဘူး။"
+          }
+        },
+        {
+          "thai": "อยากกินไหม",
+          "reading": "yàak kin máy",
+          "en": "do you want to eat it?",
+          "my": "စားချင်လား",
+          "audio": "audio/lessons/a9f1f8136ca1.mp3",
+          "sure": true,
+          "note": {
+            "en": "Put ไหม at the end to ask. Change the verb: อยากไปไหม = do you want to go?",
+            "my": "မေးချင်ရင် အဆုံးမှာ ไหม ထည့်ပါ။ ကြိယာ ပြောင်းလို့ ရပါတယ်။ อยากไปไหม = သွားချင်လား။"
+          }
+        },
+        {
+          "thai": "ไม่อยากพูดแล้ว",
+          "reading": "mây yàak phûut lɛ́ɛw",
+          "en": "do not want to talk any more",
+          "my": "မပြောချင်တော့ဘူး",
+          "audio": "audio/lessons/116912570afe.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ไม่อยากกินอะไรแล้ว",
+          "reading": "mây yàak kin à ray lɛ́ɛw",
+          "en": "do not want to eat anything any more",
+          "my": "ဘာမှ မစားချင်တော့ဘူး",
+          "audio": "audio/lessons/b3c0af2851e2.mp3",
+          "sure": true,
+          "note": {
+            "en": "With ไม่, อะไร means anything.",
+            "my": "ไม่ နဲ့ တွဲရင် อะไร က ဘာမှ လို့ အဓိပ္ပာယ်ရပါတယ်။"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Do not, should not, have to",
+        "my": "မလုပ်နဲ့၊ မလုပ်သင့်ဘူး၊ လုပ်ရမယ်"
+      },
+      "words": [
+        {
+          "thai": "อย่าไป",
+          "reading": "yàa pay",
+          "en": "do not go",
+          "my": "မသွားနဲ့",
+          "audio": "audio/lessons/191290098f32.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ไม่ควรพูดแบบนี้",
+          "reading": "mây khuaan phûut bɛ̀ɛp níi",
+          "en": "should not talk like this",
+          "my": "ဒီလို မပြောသင့်ဘူး",
+          "audio": "audio/lessons/c070c40073e6.mp3",
+          "sure": true,
+          "note": {
+            "en": "แบบนี้ (bɛ̀ɛp níi) = like this.",
+            "my": "แบบนี้ (bɛ̀ɛp níi) = ဒီလို။"
+          }
+        },
+        {
+          "thai": "ต้องไปเรียน",
+          "reading": "tɔ̂ɔng pay riian",
+          "en": "have to go to class",
+          "my": "ကျောင်းသွားရမယ်၊ စာသွားသင်ရမယ်",
+          "audio": "audio/lessons/1a1f5cdbc3c0.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ต้องไปทำงาน",
+          "reading": "tɔ̂ɔng pay tham ngaan",
+          "en": "have to go to work",
+          "my": "အလုပ်သွားရမယ်",
+          "audio": "audio/lessons/67ba1215014c.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ไม่ต้อง",
+          "reading": "mây tɔ̂ɔng",
+          "en": "do not have to, no need to",
+          "my": "...စရာမလိုဘူး",
+          "audio": "audio/lessons/f403fb34e070.mp3",
+          "sure": false,
+          "note": {
+            "en": "The meaning still needs checking: is it only no need to, or also must not?",
+            "my": "အဓိပ္ပာယ်ကို စစ်ဖို့ လိုပါသေးတယ်။ မလုပ်လည်းရတယ် လို့ပဲ ဆိုလိုတာလား၊ မလုပ်ရဘူး လို့ပါ ရလား စစ်ရပါမယ်။"
+          }
+        },
+        {
+          "thai": "ตรง",
+          "reading": "trong",
+          "en": "straight",
+          "my": "တည့်တည့်",
+          "audio": "audio/lessons/29801ba5f6ec.mp3",
+          "sure": false,
+          "note": {
+            "en": "Do not mix it up with ต้อง (tɔ̂ɔng), have to. The meaning still needs checking.",
+            "my": "ရမယ် လို့ ပြောတဲ့ ต้อง (tɔ̂ɔng) နဲ့ မရောပါနဲ့။ အဓိပ္ပာယ်ကို စစ်ဖို့ လိုပါသေးတယ်။"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Already, about to, did",
+        "my": "ပြီးပြီ၊ တော့မယ်၊ ခဲ့တယ်"
+      },
+      "words": [
+        {
+          "thai": "ไปตลาดแล้ว",
+          "reading": "pay tà làat lɛ́ɛw",
+          "en": "have gone to the market",
+          "my": "ဈေးသွားပြီးပြီ",
+          "audio": "audio/lessons/229f5f90c661.mp3",
+          "sure": true
+        },
+        {
+          "thai": "กินได้แล้ว",
+          "reading": "kin dây lɛ́ɛw",
+          "en": "you can eat now",
+          "my": "စားလို့ ရပြီ",
+          "audio": "audio/lessons/8381ca293871.mp3",
+          "sure": true,
+          "note": {
+            "en": "Verb + ได้แล้ว = it is OK to do it now.",
+            "my": "ကြိယာ + ได้แล้ว = လုပ်လို့ ရပြီ။"
+          }
+        },
+        {
+          "thai": "ไปได้แล้ว",
+          "reading": "pay dây lɛ́ɛw",
+          "en": "you can go now",
+          "my": "သွားလို့ ရပြီ",
+          "audio": "audio/lessons/b588259f3ca4.mp3",
+          "sure": true
+        },
+        {
+          "thai": "จะกลับแล้ว",
+          "reading": "jà klàp lɛ́ɛw",
+          "en": "about to go back, heading home now",
+          "my": "ပြန်တော့မယ်",
+          "audio": "audio/lessons/efd0d9aaa97d.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ได้ไปตลาด",
+          "reading": "dây pay tà làat",
+          "en": "got to go to the market",
+          "my": "ဈေးသွားခဲ့ရတယ်",
+          "audio": "audio/lessons/2cbced9fd912.mp3",
+          "sure": true,
+          "note": {
+            "en": "ได้ before the verb: it happened. ได้ after the verb: can.",
+            "my": "ได้ က ကြိယာရှေ့မှာဆို ...ခဲ့ရတယ်၊ ကြိယာနောက်မှာဆို ...လို့ရတယ် ပါ။"
+          }
+        },
+        {
+          "thai": "ไม่ได้ไป",
+          "reading": "mây dây pay",
+          "en": "did not go",
+          "my": "မသွားခဲ့ဘူး",
+          "audio": "audio/lessons/0eab0e11190a.mp3",
+          "sure": true,
+          "note": {
+            "en": "Do not add แล้ว at the end. ไม่ได้พูด = did not say it.",
+            "my": "အဆုံးမှာ แล้ว မထည့်ပါနဲ့။ ไม่ได้พูด = မပြောခဲ့ဘူး။"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Flowers, cooking and time",
+        "my": "ပန်း၊ အချက်အပြုတ် နဲ့ အချိန်"
+      },
+      "words": [
+        {
+          "thai": "ดอก",
+          "reading": "dɔ̀ɔk",
+          "en": "flower",
+          "my": "ပန်း၊ ပွင့်",
+          "audio": "audio/lessons/922af5adf72c.mp3",
+          "sure": true,
+          "note": {
+            "en": "It goes before the flower's name. It is also the word for counting flowers.",
+            "my": "ပန်းနာမည်ရဲ့ ရှေ့မှာ ထားပါတယ်။ ပန်းတစ်ပွင့် နှစ်ပွင့် ရေတွက်ရင်လည်း သုံးပါတယ်။"
+          }
+        },
+        {
+          "thai": "ดอกมะลิ",
+          "reading": "dɔ̀ɔk má lí",
+          "en": "jasmine",
+          "my": "စံပယ်ပန်း",
+          "audio": "audio/lessons/c8c1b27fbbd2.mp3",
+          "sure": true,
+          "note": {
+            "en": "มะลิ (má lí) can also be a person's name.",
+            "my": "มะลิ (má lí) ကို လူနာမည်အဖြစ်လည်း ပေးကြပါတယ်။"
+          }
+        },
+        {
+          "thai": "กะทิ",
+          "reading": "kà thí",
+          "en": "coconut milk",
+          "my": "အုန်းနို့",
+          "audio": "audio/lessons/690195d2a8bc.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ไม่เอากะทิ",
+          "reading": "mây aw kà thí",
+          "en": "no coconut milk, please",
+          "my": "အုန်းနို့ မထည့်ပါနဲ့",
+          "audio": "audio/lessons/2d4bdb981720.mp3",
+          "sure": false,
+          "note": {
+            "en": "The Thai phrase still needs checking.",
+            "my": "ထိုင်းစကားစုကို စစ်ဖို့ လိုပါသေးတယ်။"
+          }
+        },
+        {
+          "thai": "ตอนเที่ยง",
+          "reading": "tɔɔn thîaang",
+          "en": "at midday",
+          "my": "နေ့လယ်ပိုင်း",
+          "audio": "audio/lessons/532734b7caa2.mp3",
+          "sure": true
+        },
+        {
+          "thai": "อาทิตย์หน้า",
+          "reading": "aa thít nâa",
+          "en": "next week",
+          "my": "နောက်တစ်ပတ်",
+          "audio": "audio/lessons/4c224755e036.mp3",
+          "sure": true,
+          "note": {
+            "en": "อาทิตย์ (aa thít) = week, หน้า (nâa) = next.",
+            "my": "อาทิตย์ (aa thít) = ရက်သတ္တပတ်၊ หน้า (nâa) = နောက်လာမယ့်။"
+          }
+        }
+      ]
+    }
+  ]
+}
