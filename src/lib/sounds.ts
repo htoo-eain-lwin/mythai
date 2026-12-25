@@ -1,6 +1,6 @@
 import { classes, letterAudio, ordered } from '../data/consonants'
 import { dayOf, loadLesson, topicsOf } from '../data/lessons'
-import { toneAudio, toneRules, tones } from '../data/tones'
+import { toneAudio, tones } from '../data/tones'
 import { vowelAudio, vowels } from '../data/vowels'
 
 /** The sounds of a page. The letter table on the Tones page fetches those of the chosen letter itself, because all of them would be too many. */
@@ -12,10 +12,7 @@ const soundsOn = async (path: string, lessonId: string | null): Promise<string[]
     case '/vowels':
       return vowels.flatMap((vowel) => classes.map((id) => vowelAudio(vowel, id)))
     case '/tones':
-      return [
-        ...tones.flatMap(({ practice, word }) => [practice.slug, word.slug]),
-        ...classes.flatMap((id) => Object.values(toneRules[id]).map(({ slug }) => slug)),
-      ].map(toneAudio)
+      return tones.flatMap(({ practice, word }) => [practice.slug, word.slug]).map(toneAudio)
     case '/lessons': {
       const lesson = await loadLesson(dayOf(lessonId))
       return topicsOf(lesson).flatMap(({ cards }) => cards.flatMap(({ audio }) => audio ?? []))

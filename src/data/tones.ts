@@ -44,15 +44,8 @@ const clips = {
   khaaMid: s('คา', 'khaa-mid', 'khaa', 'mid', ['stuck', 'ညပ်နေတယ်'], 0.2, 0.36),
   khaaLow: s('ข่า', 'khaa-low', 'khaa', 'low', ['galangal', 'ပတဲကော'], 0.19, 0.33),
   khaaFalling: s('ค่า', 'khaa-falling', 'khaa', 'falling', ['value', 'တန်ဖိုး'], 0.2, 0.33),
-  khaaFallingHighClass: s('ข้า', 'khaa-falling-high-class', 'khaa', 'falling', ['servant', 'အစေခံ'], 0.2, 0.33),
   khaaHigh: s('ค้า', 'khaa-high', 'khaa', 'high', ['to trade', 'ရောင်းဝယ်တယ်'], 0.2, 0.36),
   khaaRising: s('ขา', 'khaa-rising', 'khaa', 'rising', ['leg', 'ခြေထောက်'], 0.19, 0.41),
-  kat: s('กัด', 'kat', 'kat', 'low', ['to bite', 'ကိုက်တယ်'], 0.13, 0.11),
-  kaat: s('กาด', 'kaat', 'kaat', 'low', ['from ผักกาด (cabbage)', 'ผักกาด (မုန်ညင်း) ထဲက စာလုံး'], 0.12, 0.25),
-  khatHighClass: s('ขัด', 'khat-high-class', 'khat', 'low', ['to scrub', 'တိုက်ချွတ်တယ်'], 0.18, 0.11),
-  khaatHighClass: s('ขาด', 'khaat-high-class', 'khaat', 'low', ['torn', 'စုတ်ပြဲတယ်'], 0.2, 0.26),
-  khatLowClass: s('คัด', 'khat-low-class', 'khat', 'high', ['to select', 'ရွေးထုတ်တယ်'], 0.19, 0.14),
-  khaatLowClass: s('คาด', 'khaat-low-class', 'khaat', 'falling', ['to expect', 'ခန့်မှန်းတယ်'], 0.21, 0.3),
 }
 
 /** In the order Thai counts them. Each tone has the same syllable twice: once with ก, where only the mark changes, and once as an everyday word with ข or ค, which sound the same. */
@@ -71,12 +64,6 @@ const accents: Record<Tone, string> = { mid: '', low: '\u0300', falling: '\u0302
 export const readingOf = ({ sound, tone }: ToneClip) => sound.replace('a', `a${accents[tone]}`).normalize()
 /** The tone that the mark on a syllable of a reading stands for. */
 export const toneOf = (syllable: string): Tone => tones.find(({ tone }) => accents[tone] && syllable.normalize('NFD').includes(accents[tone]))?.tone ?? 'mid'
-
-export type Spelling = 'live' | 'deadShort' | 'deadLong' | 'ek' | 'tho' | 'tri' | 'chattawa'
-
-export const unmarked: Spelling[] = ['live', 'deadShort', 'deadLong']
-export const marked: Spelling[] = ['ek', 'tho', 'tri', 'chattawa']
-export const marks: Partial<Record<Spelling, string>> = { ek: '่', tho: '้', tri: '๊', chattawa: '๋' }
 
 /** How each letter sounds at the start of a syllable. Letters on one line sound the same, so they share recordings. */
 const initialSounds: Record<string, string> = {
@@ -108,31 +95,4 @@ export const soundOf = (letter: string) => Object.keys(initialSounds).find((soun
 export const lettersBySound = (group: ConsonantClass) => {
   const letters = consonants.filter((consonant) => consonant.class === group).map(({ letter }) => letter)
   return [...new Set(letters.map(soundOf))].flatMap((sound) => [...initialSounds[sound]].filter((letter) => letters.includes(letter)))
-}
-
-/** The tone rules, each with a syllable that follows it. Only middle class letters take ๊ and ๋. */
-export const toneRules: Record<ConsonantClass, { live: ToneClip } & Partial<Record<Spelling, ToneClip>>> = {
-  middle: {
-    live: clips.kaaMid,
-    deadShort: clips.kat,
-    deadLong: clips.kaat,
-    ek: clips.kaaLow,
-    tho: clips.kaaFalling,
-    tri: clips.kaaHigh,
-    chattawa: clips.kaaRising,
-  },
-  high: {
-    live: clips.khaaRising,
-    deadShort: clips.khatHighClass,
-    deadLong: clips.khaatHighClass,
-    ek: clips.khaaLow,
-    tho: clips.khaaFallingHighClass,
-  },
-  low: {
-    live: clips.khaaMid,
-    deadShort: clips.khatLowClass,
-    deadLong: clips.khaatLowClass,
-    ek: clips.khaaFalling,
-    tho: clips.khaaHigh,
-  },
 }

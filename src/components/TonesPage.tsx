@@ -8,37 +8,26 @@ import { ArrowIcon, SpeakerIcon } from './Icons'
 import { ThaiText } from './ThaiText'
 import { ToneCurve } from './ToneCurve'
 import { ToneLetters } from './ToneLetters'
-import { ToneRules } from './ToneRules'
-
-const sections = { letterTones: 'tone-letters', toneRules: 'tone-rules' }
 
 export const TonesPage = () => {
   const { language, t, digits } = useLanguage()
   const { play, playing, failed } = useAudio()
 
-  /** The part after # keeps apart the places that play one clip, so only the one that was tapped lights up. */
-  const audioIn = (place: string) => ({
-    play: (slug: string) => play(`${toneAudio(slug)}#${place}`),
-    isPlaying: (slug: string) => playing === `${toneAudio(slug)}#${place}`,
-  })
-  const { play: playTone, isPlaying } = audioIn('tones')
+  /** The part after # keeps these apart from the same clips in the table, so only the one that was tapped lights up. */
+  const srcOf = (slug: string) => `${toneAudio(slug)}#tones`
+  const playTone = (slug: string) => play(srcOf(slug))
+  const isPlaying = (slug: string) => playing === srcOf(slug)
 
   return (
     <>
       <h1 className="page-title mb-4">
         {t('tones')} <span className="text-quiet tabular-nums">{digits(tones.length)}</span>
       </h1>
-      {/* The page is long, so the parts further down can be reached from here. */}
-      <ul className="mb-8 gap-x-8 sm:flex">
-        {(['letterTones', 'toneRules'] as const).map((part) => (
-          <li key={part}>
-            <a href={`#${sections[part]}`} className="inline-flex min-h-11 items-center gap-2 font-extrabold text-purple underline decoration-2 underline-offset-4">
-              {t(part)}
-              <ArrowIcon className="size-4 rotate-90" />
-            </a>
-          </li>
-        ))}
-      </ul>
+      {/* The page is long, so the table further down can be reached from here. */}
+      <a href="#tone-letters" className="mb-8 inline-flex min-h-11 items-center gap-2 font-extrabold text-purple underline decoration-2 underline-offset-4">
+        {t('letterTones')}
+        <ArrowIcon className="size-4 rotate-90" />
+      </a>
       <section aria-labelledby="five-tones" className="pb-14">
         <h2 id="five-tones" className="section-title">
           <Phrases text={t('fiveTones')} />
@@ -104,7 +93,6 @@ export const TonesPage = () => {
         </ul>
       </section>
       <ToneLetters play={play} playing={playing} />
-      <ToneRules {...audioIn('rules')} />
       <AudioError show={failed} />
     </>
   )

@@ -1,13 +1,14 @@
 import { classes, sampleLetter, type ConsonantClass } from './consonants'
 import recordings from './recorded.json'
-import { marks, soundOf, toneAudio, tones, type Tone } from './tones'
+import { soundOf, toneAudio, tones, type Tone } from './tones'
 import { groupTones, vowelAudio, vowels, type Vowel, type VowelGroup } from './vowels'
 
 /** The vowels that take a letter, in the order of the table. */
 export const vowelRows = (['long', 'short', 'extra'] as const).map((group) => ({ group, vowels: vowels.filter((vowel) => vowel.group === group) }))
 type RowGroup = Exclude<VowelGroup, 'standalone'>
 
-const { ek = '', tho = '', tri = '', chattawa = '' } = marks
+/** The four tone marks: ◌่ ◌้ ◌๊ ◌๋ */
+const [ek, tho, tri, chattawa] = ['\u0E48', '\u0E49', '\u0E4A', '\u0E4B']
 
 const liveMarks: Record<ConsonantClass, Partial<Record<Tone, string>>> = {
   middle: { mid: '', low: ek, falling: tho, high: tri, rising: chattawa },
