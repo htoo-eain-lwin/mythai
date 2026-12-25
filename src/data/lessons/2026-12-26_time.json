@@ -1,0 +1,557 @@
+{
+  "date": "2026-12-26",
+  "title": {
+    "en": "Counting words, days and months",
+    "my": "မျိုးပြနာမ်၊ ရက် နဲ့ လများ"
+  },
+  "summary": {
+    "en": "A word list, not a class.",
+    "my": "အတန်းမဟုတ်ဘဲ စကားလုံးစာရင်း ဖြစ်ပါတယ်။"
+  },
+  "groups": [
+    {
+      "title": {
+        "en": "Counting words",
+        "my": "မျိုးပြနာမ်"
+      },
+      "words": [
+        {
+          "thai": "คน",
+          "reading": "khon",
+          "en": "counting word for people",
+          "my": "ယောက် (လူ ရေတွက်ရင်)",
+          "audio": "audio/lessons/e104a02b64ce.mp3",
+          "sure": true,
+          "note": {
+            "en": "Also means person.",
+            "my": "လူ လို့လည်း အဓိပ္ပာယ်ရပါတယ်။"
+          }
+        },
+        {
+          "thai": "คัน",
+          "reading": "khan",
+          "en": "counting word for cars and umbrellas",
+          "my": "စီး၊ ချောင်း (ကား၊ ထီး)",
+          "audio": "audio/lessons/94bb89771f15.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ชิ้น",
+          "reading": "chín",
+          "en": "counting word for pieces",
+          "my": "တုံး၊ ပိုင်း၊ ခု",
+          "audio": "audio/lessons/ad6aa5ca0ed7.mp3",
+          "sure": true
+        },
+        {
+          "thai": "จาน",
+          "reading": "jaan",
+          "en": "plate; counting word for plates of food",
+          "my": "ပန်းကန်ပြား၊ ပွဲ",
+          "audio": "audio/lessons/674e179b5827.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ขวด",
+          "reading": "khùuat",
+          "en": "bottle; counting word for bottles",
+          "my": "ပုလင်း",
+          "audio": "audio/lessons/c9568fcf108d.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ครั้ง",
+          "reading": "khráng",
+          "en": "time, as in how often",
+          "my": "ကြိမ်၊ ခါ",
+          "audio": "audio/lessons/a59e18c9eb46.mp3",
+          "sure": true,
+          "note": {
+            "en": "สองครั้ง (sɔ̌ɔng khráng) = twice.",
+            "my": "สองครั้ง (sɔ̌ɔng khráng) = နှစ်ကြိမ်။"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "How long, how often?",
+        "my": "ဘယ်လောက်ကြာလဲ၊ ဘယ်နှစ်ခါလဲ"
+      },
+      "words": [
+        {
+          "thai": "กี่นาที",
+          "reading": "kìi naa thii",
+          "en": "how many minutes?",
+          "my": "ဘယ်နှစ်မိနစ်လဲ",
+          "audio": "audio/lessons/5bda6b5558a0.mp3",
+          "sure": true
+        },
+        {
+          "thai": "กี่วัน",
+          "reading": "kìi wan",
+          "en": "how many days?",
+          "my": "ဘယ်နှစ်ရက်လဲ",
+          "audio": "audio/lessons/045c9fc1ad35.mp3",
+          "sure": true
+        },
+        {
+          "thai": "กี่คืน",
+          "reading": "kìi khɨɨn",
+          "en": "how many nights?",
+          "my": "ဘယ်နှစ်ညလဲ",
+          "audio": "audio/lessons/59be9b9ff9e0.mp3",
+          "sure": true
+        },
+        {
+          "thai": "กี่อาทิตย์",
+          "reading": "kìi aa thít",
+          "en": "how many weeks?",
+          "my": "ဘယ်နှစ်ပတ်လဲ",
+          "audio": "audio/lessons/aaded68c2535.mp3",
+          "sure": true
+        },
+        {
+          "thai": "กี่เดือน",
+          "reading": "kìi dɨɨan",
+          "en": "how many months?",
+          "my": "ဘယ်နှစ်လလဲ",
+          "audio": "audio/lessons/8ce8f2e986dc.mp3",
+          "sure": true
+        },
+        {
+          "thai": "กี่ปี",
+          "reading": "kìi pii",
+          "en": "how many years?",
+          "my": "ဘယ်နှစ်နှစ်လဲ",
+          "audio": "audio/lessons/5280c5d49a7f.mp3",
+          "sure": true
+        },
+        {
+          "thai": "กี่ครั้ง",
+          "reading": "kìi khráng",
+          "en": "how many times?",
+          "my": "ဘယ်နှစ်ကြိမ်လဲ",
+          "audio": "audio/lessons/e3928209ce3a.mp3",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "How many of them?",
+        "my": "ဘယ်နှစ်ခုလဲ"
+      },
+      "words": [
+        {
+          "thai": "กี่อัน",
+          "reading": "kìi an",
+          "en": "how many (small things)?",
+          "my": "ဘယ်နှစ်ခုလဲ",
+          "audio": "audio/lessons/199645f1fd26.mp3",
+          "sure": true
+        },
+        {
+          "thai": "กี่ใบ",
+          "reading": "kìi bay",
+          "en": "how many (tickets, bags, sheets)?",
+          "my": "ဘယ်နှစ်စောင်၊ ဘယ်နှစ်ရွက်လဲ",
+          "audio": "audio/lessons/59b51de539df.mp3",
+          "sure": true
+        },
+        {
+          "thai": "กี่ลูก",
+          "reading": "kìi lûuk",
+          "en": "how many (fruits, balls)?",
+          "my": "ဘယ်နှစ်လုံးလဲ (အသီး၊ ဘောလုံး)",
+          "audio": "audio/lessons/a6c57745725f.mp3",
+          "sure": true
+        },
+        {
+          "thai": "กี่ชิ้น",
+          "reading": "kìi chín",
+          "en": "how many pieces?",
+          "my": "ဘယ်နှစ်တုံး၊ ဘယ်နှစ်ပိုင်းလဲ",
+          "audio": "audio/lessons/b6a38fd23303.mp3",
+          "sure": true
+        },
+        {
+          "thai": "กี่เล่ม",
+          "reading": "kìi lêm",
+          "en": "how many (books)?",
+          "my": "ဘယ်နှစ်အုပ်လဲ (စာအုပ်)",
+          "audio": "audio/lessons/4d79da304501.mp3",
+          "sure": true
+        },
+        {
+          "thai": "กี่คู่",
+          "reading": "kìi khûu",
+          "en": "how many pairs?",
+          "my": "ဘယ်နှစ်ရံလဲ (ဖိနပ်)",
+          "audio": "audio/lessons/ea6cf07692ff.mp3",
+          "sure": true
+        },
+        {
+          "thai": "กี่คัน",
+          "reading": "kìi khan",
+          "en": "how many (cars, umbrellas)?",
+          "my": "ဘယ်နှစ်စီး၊ ဘယ်နှစ်ချောင်းလဲ (ကား၊ ထီး)",
+          "audio": "audio/lessons/037c46ac72a5.mp3",
+          "sure": true
+        },
+        {
+          "thai": "กี่เครื่อง",
+          "reading": "kìi khrɨ̂ɨang",
+          "en": "how many (phones, machines)?",
+          "my": "ဘယ်နှစ်လုံးလဲ (ဖုန်း၊ စက်)",
+          "audio": "audio/lessons/3e52af5cea42.mp3",
+          "sure": true
+        },
+        {
+          "thai": "กี่ห้อง",
+          "reading": "kìi hɔ̂ɔng",
+          "en": "how many rooms?",
+          "my": "ဘယ်နှစ်ခန်းလဲ",
+          "audio": "audio/lessons/302cd4fb8d83.mp3",
+          "sure": true
+        },
+        {
+          "thai": "กี่หลัง",
+          "reading": "kìi lǎng",
+          "en": "how many (houses)?",
+          "my": "ဘယ်နှစ်လုံးလဲ (အိမ်)",
+          "audio": "audio/lessons/0b6307718220.mp3",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Ordering and paying",
+        "my": "မှာတာ နဲ့ ပိုက်ဆံရှင်းတာ"
+      },
+      "words": [
+        {
+          "thai": "กี่จาน",
+          "reading": "kìi jaan",
+          "en": "how many plates?",
+          "my": "ဘယ်နှစ်ပွဲလဲ (ပန်းကန်ပြား)",
+          "audio": "audio/lessons/56374c6d25f7.mp3",
+          "sure": true
+        },
+        {
+          "thai": "กี่ชาม",
+          "reading": "kìi chaam",
+          "en": "how many bowls?",
+          "my": "ဘယ်နှစ်ပွဲလဲ (ပန်းကန်လုံး)",
+          "audio": "audio/lessons/3fdd8c04e865.mp3",
+          "sure": true
+        },
+        {
+          "thai": "กี่แก้ว",
+          "reading": "kìi kɛ̂ɛw",
+          "en": "how many glasses?",
+          "my": "ဘယ်နှစ်ခွက်လဲ",
+          "audio": "audio/lessons/b5d01a9e061c.mp3",
+          "sure": true
+        },
+        {
+          "thai": "กี่ขวด",
+          "reading": "kìi khùuat",
+          "en": "how many bottles?",
+          "my": "ဘယ်နှစ်ပုလင်းလဲ",
+          "audio": "audio/lessons/969e7bfeb7a2.mp3",
+          "sure": true
+        },
+        {
+          "thai": "กี่บาท",
+          "reading": "kìi bàat",
+          "en": "how many baht?",
+          "my": "ဘယ်နှစ်ဘတ်လဲ",
+          "audio": "audio/lessons/48c6bda21a3c.mp3",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Yesterday, today, tomorrow",
+        "my": "မနေ့က၊ ဒီနေ့၊ မနက်ဖြန်"
+      },
+      "words": [
+        {
+          "thai": "เมื่อวานซืน",
+          "reading": "mɨ̂ɨa waan sɨɨn",
+          "en": "the day before yesterday",
+          "my": "တစ်နေ့က",
+          "audio": "audio/lessons/4531bf8e0945.mp3",
+          "sure": true
+        },
+        {
+          "thai": "เมื่อคืน",
+          "reading": "mɨ̂ɨa khɨɨn",
+          "en": "last night",
+          "my": "မနေ့ညက",
+          "audio": "audio/lessons/049cf0f52c09.mp3",
+          "sure": true
+        },
+        {
+          "thai": "วันนี้",
+          "reading": "wan níi",
+          "en": "today",
+          "my": "ဒီနေ့",
+          "audio": "audio/lessons/0491ea8ae879.mp3",
+          "sure": true
+        },
+        {
+          "thai": "มะรืนนี้",
+          "reading": "má rɨɨn níi",
+          "en": "the day after tomorrow",
+          "my": "သန်ဘက်ခါ",
+          "audio": "audio/lessons/52dd11177a9e.mp3",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Last, this and next",
+        "my": "ပြီးခဲ့တဲ့၊ ဒီ၊ နောက်"
+      },
+      "words": [
+        {
+          "thai": "อาทิตย์นี้",
+          "reading": "aa thít níi",
+          "en": "this week",
+          "my": "ဒီအပတ်",
+          "audio": "audio/lessons/ea6568248ac1.mp3",
+          "sure": true
+        },
+        {
+          "thai": "เดือนที่แล้ว",
+          "reading": "dɨɨan thîi lɛ́ɛw",
+          "en": "last month",
+          "my": "ပြီးခဲ့တဲ့လ",
+          "audio": "audio/lessons/740f7fc8f3b9.mp3",
+          "sure": true
+        },
+        {
+          "thai": "เดือนนี้",
+          "reading": "dɨɨan níi",
+          "en": "this month",
+          "my": "ဒီလ",
+          "audio": "audio/lessons/6473f0b6ad0b.mp3",
+          "sure": true
+        },
+        {
+          "thai": "เดือนหน้า",
+          "reading": "dɨɨan nâa",
+          "en": "next month",
+          "my": "နောက်လ",
+          "audio": "audio/lessons/23823a9aab6f.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ปีนี้",
+          "reading": "pii níi",
+          "en": "this year",
+          "my": "ဒီနှစ်",
+          "audio": "audio/lessons/aa844019b45b.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ปีหน้า",
+          "reading": "pii nâa",
+          "en": "next year",
+          "my": "နောက်နှစ်",
+          "audio": "audio/lessons/f61757175ff9.mp3",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Days of the week",
+        "my": "ရက်သတ္တပတ်"
+      },
+      "words": [
+        {
+          "thai": "วันจันทร์",
+          "reading": "wan jan",
+          "en": "Monday",
+          "my": "တနင်္လာနေ့",
+          "audio": "audio/lessons/a5e06c4590db.mp3",
+          "sure": true
+        },
+        {
+          "thai": "วันอังคาร",
+          "reading": "wan ang khaan",
+          "en": "Tuesday",
+          "my": "အင်္ဂါနေ့",
+          "audio": "audio/lessons/d6b8c4127188.mp3",
+          "sure": true
+        },
+        {
+          "thai": "วันพุธ",
+          "reading": "wan phút",
+          "en": "Wednesday",
+          "my": "ဗုဒ္ဓဟူးနေ့",
+          "audio": "audio/lessons/c59bd5817744.mp3",
+          "sure": true
+        },
+        {
+          "thai": "วันพฤหัส",
+          "reading": "wan phá rɨ́ hàt",
+          "en": "Thursday",
+          "my": "ကြာသပတေးနေ့",
+          "audio": "audio/lessons/030135ee82f4.mp3",
+          "sure": true,
+          "note": {
+            "en": "Short for วันพฤหัสบดี (wan phá rɨ́ hàt sà bɔɔ dii).",
+            "my": "วันพฤหัสบดี (wan phá rɨ́ hàt sà bɔɔ dii) ရဲ့ အတိုကောက် ဖြစ်ပါတယ်။"
+          }
+        },
+        {
+          "thai": "วันศุกร์",
+          "reading": "wan sùk",
+          "en": "Friday",
+          "my": "သောကြာနေ့",
+          "audio": "audio/lessons/579544866fec.mp3",
+          "sure": true
+        },
+        {
+          "thai": "วันเสาร์",
+          "reading": "wan sǎw",
+          "en": "Saturday",
+          "my": "စနေနေ့",
+          "audio": "audio/lessons/674e5e635f05.mp3",
+          "sure": true
+        },
+        {
+          "thai": "วันอาทิตย์",
+          "reading": "wan aa thít",
+          "en": "Sunday",
+          "my": "တနင်္ဂနွေနေ့",
+          "audio": "audio/lessons/1ecf4386ca08.mp3",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "January to June",
+        "my": "ဇန်နဝါရီ မှ ဇွန်"
+      },
+      "words": [
+        {
+          "thai": "มกราคม",
+          "reading": "má kà raa khom",
+          "en": "January",
+          "my": "ဇန်နဝါရီ",
+          "audio": "audio/lessons/7d76d2bc1136.mp3",
+          "sure": true,
+          "note": {
+            "en": "Months that end in คม (khom) have 31 days. Those that end in ยน (yon) have 30.",
+            "my": "คม (khom) နဲ့ ဆုံးတဲ့ လတွေက ၃၁ ရက်၊ ยน (yon) နဲ့ ဆုံးတဲ့ လတွေက ၃၀ ရက် ရှိပါတယ်။"
+          }
+        },
+        {
+          "thai": "กุมภาพันธ์",
+          "reading": "kum phaa phan",
+          "en": "February",
+          "my": "ဖေဖော်ဝါရီ",
+          "audio": "audio/lessons/bbbac63a29fc.mp3",
+          "sure": true
+        },
+        {
+          "thai": "มีนาคม",
+          "reading": "mii naa khom",
+          "en": "March",
+          "my": "မတ်",
+          "audio": "audio/lessons/55a30ebbf21e.mp3",
+          "sure": true
+        },
+        {
+          "thai": "เมษายน",
+          "reading": "mee sǎa yon",
+          "en": "April",
+          "my": "ဧပြီ",
+          "audio": "audio/lessons/3ffec42b70a5.mp3",
+          "sure": true
+        },
+        {
+          "thai": "พฤษภาคม",
+          "reading": "phrɨ́t sà phaa khom",
+          "en": "May",
+          "my": "မေ",
+          "audio": "audio/lessons/75985607ce8d.mp3",
+          "sure": true
+        },
+        {
+          "thai": "มิถุนายน",
+          "reading": "mí thù naa yon",
+          "en": "June",
+          "my": "ဇွန်",
+          "audio": "audio/lessons/b8920f3d6668.mp3",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "July to December",
+        "my": "ဇူလိုင် မှ ဒီဇင်ဘာ"
+      },
+      "words": [
+        {
+          "thai": "กรกฎาคม",
+          "reading": "kà rá kà daa khom",
+          "en": "July",
+          "my": "ဇူလိုင်",
+          "audio": "audio/lessons/c2a952e59ab5.mp3",
+          "sure": true
+        },
+        {
+          "thai": "สิงหาคม",
+          "reading": "sǐng hǎa khom",
+          "en": "August",
+          "my": "ဩဂုတ်",
+          "audio": "audio/lessons/9b384c9e6495.mp3",
+          "sure": true
+        },
+        {
+          "thai": "กันยายน",
+          "reading": "kan yaa yon",
+          "en": "September",
+          "my": "စက်တင်ဘာ",
+          "audio": "audio/lessons/b19b92776468.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ตุลาคม",
+          "reading": "tù laa khom",
+          "en": "October",
+          "my": "အောက်တိုဘာ",
+          "audio": "audio/lessons/02f593f7bc8e.mp3",
+          "sure": true
+        },
+        {
+          "thai": "พฤศจิกายน",
+          "reading": "phrɨ́t sà jì kaa yon",
+          "en": "November",
+          "my": "နိုဝင်ဘာ",
+          "audio": "audio/lessons/ec4514730b64.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ธันวาคม",
+          "reading": "than waa khom",
+          "en": "December",
+          "my": "ဒီဇင်ဘာ",
+          "audio": "audio/lessons/d57de69dcc29.mp3",
+          "sure": true
+        }
+      ]
+    }
+  ]
+}

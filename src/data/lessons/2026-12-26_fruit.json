@@ -1,0 +1,548 @@
+{
+  "date": "2026-12-26",
+  "title": {
+    "en": "Fruits",
+    "my": "သစ်သီးများ"
+  },
+  "summary": {
+    "en": "A word list, not a class: the fruits you see at Thai markets.",
+    "my": "ထိုင်းဈေးတွေမှာ တွေ့ရတဲ့ အသီးများရဲ့ စာရင်း ဖြစ်ပါတယ်။"
+  },
+  "groups": [
+    {
+      "title": {
+        "en": "Everyday fruits",
+        "my": "နေ့တိုင်း စားတဲ့ အသီးများ"
+      },
+      "words": [
+        {
+          "thai": "กล้วย",
+          "reading": "klûuay",
+          "en": "banana",
+          "my": "ငှက်ပျောသီး",
+          "audio": "audio/lessons/2fa177a32559.mp3",
+          "sure": true,
+          "image": "images/fruit/banana.webp"
+        },
+        {
+          "thai": "มะม่วง",
+          "reading": "má mûuang",
+          "en": "mango",
+          "my": "သရက်သီး",
+          "audio": "audio/lessons/6d123197c171.mp3",
+          "sure": true,
+          "image": "images/fruit/mango.webp"
+        },
+        {
+          "thai": "แตงโม",
+          "reading": "tɛɛng moo",
+          "en": "watermelon",
+          "my": "ဖရဲသီး",
+          "audio": "audio/lessons/4526d59af589.mp3",
+          "sure": true,
+          "image": "images/fruit/watermelon.webp"
+        },
+        {
+          "thai": "สับปะรด",
+          "reading": "sàp pà rót",
+          "en": "pineapple",
+          "my": "နာနတ်သီး",
+          "audio": "audio/lessons/7b70247f7b80.mp3",
+          "sure": true,
+          "image": "images/fruit/pineapple.webp"
+        },
+        {
+          "thai": "มะละกอ",
+          "reading": "má lá kɔɔ",
+          "en": "papaya",
+          "my": "သင်္ဘောသီး",
+          "audio": "audio/lessons/34d3f6c59906.mp3",
+          "sure": true,
+          "image": "images/fruit/papaya.webp"
+        },
+        {
+          "thai": "มะพร้าว",
+          "reading": "má phráaw",
+          "en": "coconut",
+          "my": "အုန်းသီး",
+          "audio": "audio/lessons/b544308ac4f6.mp3",
+          "sure": true,
+          "image": "images/fruit/coconut.webp"
+        },
+        {
+          "thai": "ฝรั่ง",
+          "reading": "fà ràng",
+          "en": "guava",
+          "my": "မာလကာသီး",
+          "audio": "audio/lessons/8f0ae26b06e9.mp3",
+          "sure": true,
+          "image": "images/fruit/guava.webp",
+          "note": {
+            "en": "Also the word for a Westerner.",
+            "my": "အနောက်တိုင်းသားကိုလည်း ဒီစကားလုံးနဲ့ပဲ ခေါ်ပါတယ်။"
+          }
+        },
+        {
+          "thai": "แอปเปิล",
+          "reading": "ɛ́p pə̂n",
+          "en": "apple",
+          "my": "ပန်းသီး",
+          "audio": "audio/lessons/6b8e9186b88b.mp3",
+          "sure": true,
+          "image": "images/fruit/apple.webp",
+          "note": {
+            "en": "Written with ล at the end, but said with an n.",
+            "my": "အဆုံးမှာ ล နဲ့ ရေးပေမဲ့ n လို အသံထွက်ပါတယ်။"
+          }
+        },
+        {
+          "thai": "องุ่น",
+          "reading": "à ngùn",
+          "en": "grape",
+          "my": "စပျစ်သီး",
+          "audio": "audio/lessons/2358221402ee.mp3",
+          "sure": true,
+          "image": "images/fruit/grape.webp"
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Favourites in Thailand",
+        "my": "ထိုင်းမှာ လူကြိုက်များတဲ့ အသီးများ"
+      },
+      "words": [
+        {
+          "thai": "ทุเรียน",
+          "reading": "thú riian",
+          "en": "durian",
+          "my": "ဒူးရင်းသီး",
+          "audio": "audio/lessons/7f9be3b314a8.mp3",
+          "sure": true,
+          "image": "images/fruit/durian.webp"
+        },
+        {
+          "thai": "มังคุด",
+          "reading": "mang khút",
+          "en": "mangosteen",
+          "my": "မင်းကွတ်သီး",
+          "audio": "audio/lessons/8f486c8f6415.mp3",
+          "sure": true,
+          "image": "images/fruit/mangosteen.webp"
+        },
+        {
+          "thai": "เงาะ",
+          "reading": "ngɔ́",
+          "en": "rambutan",
+          "my": "ကြက်မောက်သီး",
+          "audio": "audio/lessons/a21c284f3636.mp3",
+          "sure": true,
+          "image": "images/fruit/rambutan.webp"
+        },
+        {
+          "thai": "ลำไย",
+          "reading": "lam yay",
+          "en": "longan",
+          "my": "တောကြက်မောက်သီး (longan)",
+          "audio": "audio/lessons/028e02b16dcf.mp3",
+          "sure": true,
+          "image": "images/fruit/longan.webp"
+        },
+        {
+          "thai": "ลิ้นจี่",
+          "reading": "lín jìi",
+          "en": "lychee",
+          "my": "လိုက်ချီးသီး",
+          "audio": "audio/lessons/c52ee0df564a.mp3",
+          "sure": true,
+          "image": "images/fruit/lychee.webp"
+        },
+        {
+          "thai": "ลองกอง",
+          "reading": "lɔɔng kɔɔng",
+          "en": "longkong",
+          "my": "လောင်ကောင်သီး (longkong)",
+          "audio": "audio/lessons/7d24c8ee91af.mp3",
+          "sure": true,
+          "image": "images/fruit/longkong.webp"
+        },
+        {
+          "thai": "ขนุน",
+          "reading": "khà nǔn",
+          "en": "jackfruit",
+          "my": "ပိန္နဲသီး",
+          "audio": "audio/lessons/1a6f492a240a.mp3",
+          "sure": true,
+          "image": "images/fruit/jackfruit.webp"
+        },
+        {
+          "thai": "แก้วมังกร",
+          "reading": "kɛ̂ɛw mang kɔɔn",
+          "en": "dragon fruit",
+          "my": "နဂါးမောက်သီး",
+          "audio": "audio/lessons/2baa73b48f33.mp3",
+          "sure": true,
+          "image": "images/fruit/dragon-fruit.webp",
+          "note": {
+            "en": "มังกร (mang kɔɔn) = dragon.",
+            "my": "มังกร (mang kɔɔn) = နဂါး။"
+          }
+        },
+        {
+          "thai": "ชมพู่",
+          "reading": "chom phûu",
+          "en": "rose apple",
+          "my": "ဇမ္ဗူသပြေသီး",
+          "audio": "audio/lessons/5b1351d00e04.mp3",
+          "sure": true,
+          "image": "images/fruit/rose-apple.webp"
+        },
+        {
+          "thai": "น้อยหน่า",
+          "reading": "nɔ́ɔy nàa",
+          "en": "custard apple",
+          "my": "ဩဇာသီး",
+          "audio": "audio/lessons/f7a3ba39e7ac.mp3",
+          "sure": true,
+          "image": "images/fruit/custard-apple.webp"
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Sour and local fruits",
+        "my": "အချဉ်သီး နဲ့ ဒေသထွက် အသီးများ"
+      },
+      "words": [
+        {
+          "thai": "มะนาว",
+          "reading": "má naaw",
+          "en": "lime",
+          "my": "သံပရာသီး",
+          "audio": "audio/lessons/3d660d964054.mp3",
+          "sure": true,
+          "image": "images/fruit/lime.webp"
+        },
+        {
+          "thai": "มะขาม",
+          "reading": "má khǎam",
+          "en": "tamarind",
+          "my": "မန်ကျည်းသီး",
+          "audio": "audio/lessons/a93a875231b8.mp3",
+          "sure": true,
+          "image": "images/fruit/tamarind.webp"
+        },
+        {
+          "thai": "มะเฟือง",
+          "reading": "má fɨɨang",
+          "en": "star fruit",
+          "my": "စောင်းလျားသီး",
+          "audio": "audio/lessons/729d8cae2698.mp3",
+          "sure": true,
+          "image": "images/fruit/star-fruit.webp"
+        },
+        {
+          "thai": "มะยม",
+          "reading": "má yom",
+          "en": "star gooseberry",
+          "my": "သင်္ဘောဆီးဖြူသီး",
+          "audio": "audio/lessons/6ca055fcc420.mp3",
+          "sure": true,
+          "image": "images/fruit/star-gooseberry.webp"
+        },
+        {
+          "thai": "มะขามป้อม",
+          "reading": "má khǎam pɔ̂m",
+          "en": "Indian gooseberry",
+          "my": "ဆီးဖြူသီး",
+          "audio": "audio/lessons/224b7baafedc.mp3",
+          "sure": true,
+          "image": "images/fruit/indian-gooseberry.webp"
+        },
+        {
+          "thai": "มะปราง",
+          "reading": "má praang",
+          "en": "marian plum",
+          "my": "မရမ်းသီး",
+          "audio": "audio/lessons/17abc22a80d0.mp3",
+          "sure": true,
+          "image": "images/fruit/marian-plum.webp"
+        },
+        {
+          "thai": "มะกอก",
+          "reading": "má kɔ̀ɔk",
+          "en": "hog plum",
+          "my": "ဂွေးသီး",
+          "audio": "audio/lessons/e86ba3c45f4d.mp3",
+          "sure": true,
+          "image": "images/fruit/hog-plum.webp",
+          "note": {
+            "en": "Also means olive.",
+            "my": "သံလွင်သီးကိုလည်း ခေါ်ပါတယ်။"
+          }
+        },
+        {
+          "thai": "กระท้อน",
+          "reading": "krà thɔ́ɔn",
+          "en": "santol",
+          "my": "သစ်တိုသီး",
+          "audio": "audio/lessons/612bd9f6699f.mp3",
+          "sure": true,
+          "image": "images/fruit/santol.webp"
+        },
+        {
+          "thai": "พุทรา",
+          "reading": "phút saa",
+          "en": "jujube",
+          "my": "ဇီးသီး",
+          "audio": "audio/lessons/437da5e4fd43.mp3",
+          "sure": true,
+          "image": "images/fruit/jujube.webp",
+          "note": {
+            "en": "ทร is said like s here.",
+            "my": "ဒီမှာ ทร ကို s လို အသံထွက်ပါတယ်။"
+          }
+        },
+        {
+          "thai": "สละ",
+          "reading": "sà là",
+          "en": "snake fruit",
+          "my": "မြွေရေခွံသီး (salak)",
+          "audio": "audio/lessons/ea42fea197c2.mp3",
+          "sure": true,
+          "image": "images/fruit/snake-fruit.webp"
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "More Thai fruits",
+        "my": "တခြား ထိုင်းအသီးများ"
+      },
+      "words": [
+        {
+          "thai": "ส้มโอ",
+          "reading": "sôm oo",
+          "en": "pomelo",
+          "my": "ကျွဲကောသီး",
+          "audio": "audio/lessons/1891d6b111b2.mp3",
+          "sure": true,
+          "image": "images/fruit/pomelo.webp"
+        },
+        {
+          "thai": "ละมุด",
+          "reading": "lá mút",
+          "en": "sapodilla",
+          "my": "သကြားသီး",
+          "audio": "audio/lessons/73b1ec6a4683.mp3",
+          "sure": true,
+          "image": "images/fruit/sapodilla.webp"
+        },
+        {
+          "thai": "ทับทิม",
+          "reading": "tháp thim",
+          "en": "pomegranate",
+          "my": "သလဲသီး",
+          "audio": "audio/lessons/3423e118c2bf.mp3",
+          "sure": true,
+          "image": "images/fruit/pomegranate.webp",
+          "note": {
+            "en": "Also means ruby.",
+            "my": "ပတ္တမြားကိုလည်း ခေါ်ပါတယ်။"
+          }
+        },
+        {
+          "thai": "เสาวรส",
+          "reading": "sǎw wá rót",
+          "en": "passion fruit",
+          "my": "ပက်ရှင်ဖရုသီး (passion fruit)",
+          "audio": "audio/lessons/dcfc884f8c80.mp3",
+          "sure": true,
+          "image": "images/fruit/passion-fruit.webp"
+        },
+        {
+          "thai": "แคนตาลูป",
+          "reading": "khɛɛn taa lúup",
+          "en": "cantaloupe",
+          "my": "သခွားမွှေးသီး",
+          "audio": "audio/lessons/89b54ade0031.mp3",
+          "sure": true,
+          "image": "images/fruit/cantaloupe.webp"
+        },
+        {
+          "thai": "มะไฟ",
+          "reading": "má fay",
+          "en": "Burmese grape",
+          "my": "ကနစိုသီး",
+          "audio": "audio/lessons/2a109cf8c12d.mp3",
+          "sure": true,
+          "image": "images/fruit/burmese-grape.webp"
+        },
+        {
+          "thai": "ลูกหว้า",
+          "reading": "lûuk wâa",
+          "en": "java plum",
+          "my": "သပြေသီး",
+          "audio": "audio/lessons/ede6cb7a3e5b.mp3",
+          "sure": true,
+          "image": "images/fruit/java-plum.webp"
+        },
+        {
+          "thai": "ลูกหม่อน",
+          "reading": "lûuk mɔ̀n",
+          "en": "mulberry",
+          "my": "ပိုးစာသီး",
+          "audio": "audio/lessons/b250e7ade23b.mp3",
+          "sure": true,
+          "image": "images/fruit/mulberry.webp"
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Fruits from abroad",
+        "my": "နိုင်ငံခြား အသီးများ"
+      },
+      "words": [
+        {
+          "thai": "สตรอว์เบอร์รี",
+          "reading": "sà trɔɔ bəə rîi",
+          "en": "strawberry",
+          "my": "စတော်ဘယ်ရီသီး",
+          "audio": "audio/lessons/3e949e6c5072.mp3",
+          "sure": true,
+          "image": "images/fruit/strawberry.webp"
+        },
+        {
+          "thai": "เชอร์รี",
+          "reading": "chəə rîi",
+          "en": "cherry",
+          "my": "ချယ်ရီသီး",
+          "audio": "audio/lessons/a632c767f9a0.mp3",
+          "sure": true,
+          "image": "images/fruit/cherry.webp"
+        },
+        {
+          "thai": "บลูเบอร์รี",
+          "reading": "bluu bəə rîi",
+          "en": "blueberry",
+          "my": "ဘလူးဘယ်ရီသီး",
+          "audio": "audio/lessons/7aa4e01c7759.mp3",
+          "sure": true,
+          "image": "images/fruit/blueberry.webp"
+        },
+        {
+          "thai": "กีวี",
+          "reading": "kii wîi",
+          "en": "kiwi fruit",
+          "my": "ကီဝီသီး",
+          "audio": "audio/lessons/45c9d33f0a59.mp3",
+          "sure": true,
+          "image": "images/fruit/kiwi.webp"
+        },
+        {
+          "thai": "เลมอน",
+          "reading": "lee mɔ̂n",
+          "en": "lemon",
+          "my": "လီမွန်သီး (အဝါ)",
+          "audio": "audio/lessons/d0f161f2ee8f.mp3",
+          "sure": true,
+          "image": "images/fruit/lemon.webp"
+        },
+        {
+          "thai": "สาลี่",
+          "reading": "sǎa lîi",
+          "en": "Asian pear",
+          "my": "သစ်တော်သီး",
+          "audio": "audio/lessons/b65a1cf4c658.mp3",
+          "sure": true,
+          "image": "images/fruit/asian-pear.webp"
+        },
+        {
+          "thai": "ลูกพีช",
+          "reading": "lûuk phíit",
+          "en": "peach",
+          "my": "မက်မွန်သီး",
+          "audio": "audio/lessons/c6049f1cea54.mp3",
+          "sure": true,
+          "image": "images/fruit/peach.webp"
+        },
+        {
+          "thai": "ลูกพลับ",
+          "reading": "lûuk phláp",
+          "en": "persimmon",
+          "my": "တည်သီး",
+          "audio": "audio/lessons/ac33faf4916e.mp3",
+          "sure": true,
+          "image": "images/fruit/persimmon.webp"
+        },
+        {
+          "thai": "ลูกพลัม",
+          "reading": "lûuk phlam",
+          "en": "plum",
+          "my": "မက်မန်းသီး",
+          "audio": "audio/lessons/eed32f661238.mp3",
+          "sure": true,
+          "image": "images/fruit/plum.webp"
+        },
+        {
+          "thai": "อะโวคาโด",
+          "reading": "à woo khaa dôo",
+          "en": "avocado",
+          "my": "ထောပတ်သီး",
+          "audio": "audio/lessons/5b89d5be3c04.mp3",
+          "sure": true,
+          "image": "images/fruit/avocado.webp"
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Talking about fruit",
+        "my": "အသီးအကြောင်း ပြောတာ"
+      },
+      "words": [
+        {
+          "thai": "ผลไม้",
+          "reading": "phǒn lá máay",
+          "en": "fruit",
+          "my": "သစ်သီး",
+          "audio": "audio/lessons/14b9175e83a3.mp3",
+          "sure": true
+        },
+        {
+          "thai": "หวาน",
+          "reading": "wǎan",
+          "en": "sweet",
+          "my": "ချိုတယ်",
+          "audio": "audio/lessons/6a7ebb50cd60.mp3",
+          "sure": true
+        },
+        {
+          "thai": "เปรี้ยว",
+          "reading": "prîiaw",
+          "en": "sour",
+          "my": "ချဉ်တယ်",
+          "audio": "audio/lessons/95023d8b74eb.mp3",
+          "sure": true
+        },
+        {
+          "thai": "สุก",
+          "reading": "sùk",
+          "en": "ripe",
+          "my": "မှည့်တယ်",
+          "audio": "audio/lessons/21d26773d948.mp3",
+          "sure": true
+        },
+        {
+          "thai": "ดิบ",
+          "reading": "dìp",
+          "en": "unripe, raw",
+          "my": "စိမ်းတယ်၊ မမှည့်သေးဘူး",
+          "audio": "audio/lessons/8019da82a81a.mp3",
+          "sure": true
+        }
+      ]
+    }
+  ]
+}

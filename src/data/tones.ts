@@ -36,16 +36,16 @@ const s = (
 
 // prettier-ignore
 const clips = {
-  kaaMid: s('กา', 'kaa-mid', 'kaa', 'mid', ['crow', 'ကျီးကန်း'], 0.11, 0.41),
-  kaaLow: s('ก่า', 'kaa-low', 'kaa', 'low', null, 0.1, 0.41),
-  kaaFalling: s('ก้า', 'kaa-falling', 'kaa', 'falling', null, 0.1, 0.41),
-  kaaHigh: s('ก๊า', 'kaa-high', 'kaa', 'high', null, 0.11, 0.38),
-  kaaRising: s('ก๋า', 'kaa-rising', 'kaa', 'rising', null, 0.11, 0.41),
-  khaaMid: s('คา', 'khaa-mid', 'khaa', 'mid', ['stuck', 'ညပ်နေတယ်'], 0.13, 0.4),
-  khaaLow: s('ข่า', 'khaa-low', 'khaa', 'low', ['galangal', 'ပတဲကော'], 0.12, 0.41),
-  khaaFalling: s('ค่า', 'khaa-falling', 'khaa', 'falling', ['value', 'တန်ဖိုး'], 0.15, 0.38),
-  khaaHigh: s('ค้า', 'khaa-high', 'khaa', 'high', ['to trade', 'ရောင်းဝယ်တယ်'], 0.13, 0.46),
-  khaaRising: s('ขา', 'khaa-rising', 'khaa', 'rising', ['leg', 'ခြေထောက်'], 0.12, 0.41),
+  kaaMid: s('กา', 'kaa-mid', 'kaa', 'mid', ['crow', 'ကျီးကန်း'], 0.14, 0.51),
+  kaaLow: s('ก่า', 'kaa-low', 'kaa', 'low', null, 0.14, 0.51),
+  kaaFalling: s('ก้า', 'kaa-falling', 'kaa', 'falling', null, 0.13, 0.52),
+  kaaHigh: s('ก๊า', 'kaa-high', 'kaa', 'high', null, 0.14, 0.59),
+  kaaRising: s('ก๋า', 'kaa-rising', 'kaa', 'rising', null, 0.14, 0.47),
+  khaaMid: s('คา', 'khaa-mid', 'khaa', 'mid', ['stuck', 'ညပ်နေတယ်'], 0.22, 0.64),
+  khaaLow: s('ข่า', 'khaa-low', 'khaa', 'low', ['galangal', 'ပတဲကော'], 0.25, 0.65),
+  khaaFalling: s('ค่า', 'khaa-falling', 'khaa', 'falling', ['value', 'တန်ဖိုး'], 0.27, 0.65),
+  khaaHigh: s('ค้า', 'khaa-high', 'khaa', 'high', ['to trade', 'ရောင်းဝယ်တယ်'], 0.24, 0.59),
+  khaaRising: s('ขา', 'khaa-rising', 'khaa', 'rising', ['leg', 'ခြေထောက်'], 0.24, 0.62),
 }
 
 /** In the order Thai counts them. Each tone has the same syllable twice: once with ก, where only the mark changes, and once as an everyday word with ข or ค, which sound the same. */

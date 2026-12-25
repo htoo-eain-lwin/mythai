@@ -7,6 +7,7 @@ type LessonWord = Both & {
   reading: string
   note?: Both
   audio?: string
+  image?: string
   /** False when the word or its meaning still has to be checked. It then stays off the site. */
   sure: boolean
 }
@@ -26,6 +27,7 @@ export type Card = {
   meaning: Both
   note?: Both
   audio?: string
+  image?: string
 }
 
 /** A few words that belong together, small enough to learn in one go. */
@@ -38,7 +40,7 @@ const lessons = Object.keys(files)
   .sort()
   .map((path) => files[path])
 
-const cardOf = ({ thai, reading, note, audio, en, my }: LessonWord): Card => ({ thai, reading, note, audio, meaning: { en, my } })
+const cardOf = ({ thai, reading, note, audio, image, en, my }: LessonWord): Card => ({ thai, reading, note, audio, image, meaning: { en, my } })
 
 const recorded = lessons.flatMap(({ groups }) => groups).map(({ title, words }) => ({ title, cards: words.filter(({ sure }) => sure).map(cardOf) }))
 const cardByWord = new Map(recorded.flatMap(({ cards }) => cards).map((card) => [card.thai, card]))

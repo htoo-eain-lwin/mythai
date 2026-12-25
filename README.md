@@ -31,9 +31,11 @@ npm run dev
 
 ## Lessons
 
-Each recording of a class is one file in `src/data/lessons/`, named `<date>_<number>.json`. The page does not show the dates: `src/data/topics.ts` gives every word a place in a topic, such as Food or Time, and in one of its parts.
+Each recording of a class is one file in `src/data/lessons/`, named `<date>_<number>.json`. The page does not show the dates: `src/data/topics.ts` gives every word a place in a topic, such as Food or Fruits, and in one of its parts.
 
 After adding a lesson, put its new words in `src/data/topics.ts`, spelled as in the lesson file. Until then they show under "New words" at the top of the page. Keep a part to about ten words, because it is learned in one go. A word belongs in one part only.
+
+The two files `2026-12-26_fruit.json` and `2026-12-26_time.json` are word lists, not classes: the fruits, and the counting words, days and months. A word can have an `image`, such as `images/fruit/durian.webp`, which shows on its card. The fruit pictures were made with Google's Gemini (`gemini-nano-banana-3`), 16 on a sheet, and cut to 240 px.
 
 Words with `"sure": false` stay off the site. They can have a place in a topic already, and appear there once they are confirmed.
 
@@ -65,13 +67,12 @@ GitHub Pages allows 1 GB per site. `npm run deploy` prints how much is used, war
 
 The letter table on the Tones page spells the 27 everyday letters, one for each sound of a group, with the 12 long vowels and am, ai and ao, in every tone they can take: 1,520 syllables. The rare letters, such as ฒ and ฃ, are only on the Consonants page. The page fetches ahead only those of the chosen letter.
 
-The site has two synthetic voices. The lessons use Iapetus, a voice of Google's Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`). All other sounds are Niwat, Microsoft's male Thai voice, through the unofficial `edge-tts` client. Check the terms of both before any commercial use. Niwat was chosen because he says every syllable, also those that are not real words. No Thai speaker has checked the sounds.
+The site has one synthetic voice: Iapetus, from Google's Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`). A few clips that Gemini did not say well are still Niwat, Microsoft's male Thai voice, through the unofficial `edge-tts` client: the lesson words ยำ, กับ, ผ้าถุง, อา and บ้า, the syllables อู๋, เห้ and โห้, and the vowel คัวะ. Check the terms of both before any commercial use. No Thai speaker has checked the sounds.
 
-- **Letter table:** each sound and vowel is one recording, the take that a speech recogniser understood best. Its mid, low, falling and rising tones were put on it by changing the pitch, because the voice alone lets a mid tone fall almost like a low one. Their shapes come from recordings of a female voice. High tones are his own, untouched, except 30 that he hardly raises: those follow the pitch of his ค้า.
-- **น้ำ, เก้า, ได้, ไม้, ใต้, เช้า and เท้า** are said with a longer vowel than their spelling shows. เก้า, ได้ and ใต้ were made from a long syllable (ดาย for ได้); the others are his own.
-- **Vowels:** the long ones, am, ai and ao are clips of the letter table. The short ones are recordings of their own.
-- **Consonants:** the letter's name comes from the letter table, followed by a recording of its word.
-- **Lessons:** recordings of the whole word or sentence. About 56 words went into one request, with `<long pause>` between them and the style "speaking slowly and clearly". The recording was then cut at its pauses, and each piece matched to its word by the recogniser. Eight words that Gemini did not say clearly are still Niwat: พูดเบาๆ, ยำ, กับ, ผ้าถุง, โบ, ไหว้พระ, อา and บ้า.
+About 60 words went into one request, with `<long pause>` between them and the style "speaking slowly and clearly". The recording was then cut at its pauses, and each piece matched to its word by a speech recogniser.
+
+- **Syllables:** spoken as the tone drill of Thai schools, กา ก่า ก้า ก๊า ก๋า, with the common spelling of each sound. On its own, a syllable that is not a real word often came out in the wrong tone. Letters such as น are drilled with ห in front for the low and rising tones, which the site does not use. The pitch of every clip was checked against its tone, and its first letter against the 20 others.
+- **Vowels:** the long ones, am, ai and ao are the same recordings as in the letter table of the Tones page.
 
 The recogniser is weak on lone syllables, above all those that start with ป, ม, ง, ฝ or ฟ. To replace a clip, save a recording under the same file name.
 

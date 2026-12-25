@@ -88,6 +88,8 @@ export const WordList = ({ cards, sound }: { cards: Card[]; sound: Sound }) => (
           </div>
           <Meaning card={card} />
         </div>
+        {/* Nameless, because the meaning is right beside it. */}
+        {card.image && <img src={import.meta.env.BASE_URL + card.image} alt="" width={240} height={240} loading="lazy" className="size-20 shrink-0 sm:size-28" />}
       </li>
     ))}
   </ul>
