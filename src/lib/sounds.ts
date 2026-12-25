@@ -1,9 +1,9 @@
 import { classes, letterAudio, ordered } from '../data/consonants'
 import { dayOf, loadLesson, topicsOf } from '../data/lessons'
-import { soundsIn, spellTone, syllableSlug, toneAudio, toneRules, tones } from '../data/tones'
+import { toneAudio, toneRules, tones } from '../data/tones'
 import { vowelAudio, vowels } from '../data/vowels'
 
-/** Every sound a page can play. */
+/** The sounds of a page. The letter table on the Tones page fetches those of the chosen letter itself, because all of them would be too many. */
 const soundsOn = async (path: string, lessonId: string | null): Promise<string[]> => {
   switch (path) {
     case '/consonants':
@@ -14,7 +14,6 @@ const soundsOn = async (path: string, lessonId: string | null): Promise<string[]
     case '/tones':
       return [
         ...tones.flatMap(({ practice, word }) => [practice.slug, word.slug]),
-        ...classes.flatMap((id) => soundsIn(id).flatMap(({ sound, letters: [letter] }) => tones.filter(({ tone }) => spellTone(letter, id, tone)).map(({ tone }) => syllableSlug(sound, tone)))),
         ...classes.flatMap((id) => Object.values(toneRules[id]).map(({ slug }) => slug)),
       ].map(toneAudio)
     case '/lessons': {
@@ -59,13 +58,15 @@ const fontsReady = async () => {
   await document.fonts.ready
 }
 
-/** Fetches a page's sounds ahead of time, a few at once, so that a tap plays without waiting for the network. */
-export const preloadSounds = async (path: string, lessonId: string | null) => {
-  // If a lesson does not arrive, its page says so.
-  const [sounds] = await Promise.all([soundsOn(path, lessonId).catch(() => []), fontsReady()])
+/** Fetches sounds ahead of time, a few at once, so that a tap plays without waiting for the network. */
+export const preload = async (wanted: string[] | Promise<string[]>) => {
+  const [sounds] = await Promise.all([wanted, fontsReady()])
   queue.unshift(...new Set(sounds.filter((src) => !asked.has(src))))
   for (; lanes < 8 && queue.length > 0; lanes++) void runLane()
 }
+
+// If a lesson does not arrive, its page says so.
+export const preloadPage = (path: string, lessonId: string | null) => preload(soundsOn(path, lessonId).catch(() => []))
 
 /** Where to play a sound from: memory once it has loaded, the site until then. */
 export const soundUrl = (src: string) => ready.get(src.split('#')[0]) ?? import.meta.env.BASE_URL + src

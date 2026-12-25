@@ -51,7 +51,9 @@ GitHub Pages allows 1 GB per site. `npm run deploy` prints how much is used, war
 
 - `public/audio/consonants/<slug>.mp3` says the letter's Thai name and its word, such as "กอ ไก่".
 - `public/audio/vowels/<middle|high|low>/<slug>.mp3` says one syllable of the vowel table, such as กะ, ขะ or คะ. The four standalone vowels sit directly in `public/audio/vowels`.
-- `public/audio/tones/<slug>.mp3` says one syllable for the Tones page. `<sound>aa-<tone>.mp3` serves every letter with that sound, so ด and ฎ share `daa-mid.mp3`. The five ก clips are cut from one take of "กา, ก่า, ก้า, ก๊า, ก๋า", because the voice says ก๊า alone with the wrong tone.
+- `public/audio/tones/<slug>.mp3` says one syllable for the Tones page. `<sound><vowel>-<tone>.mp3`, such as `daa-mid.mp3` or `bpuu-low.mp3`, serves every letter with that sound, so ด and ฎ share one. The five ก clips are cut from one take of "กา, ก่า, ก้า, ก๊า, ก๋า", because the voice says ก๊า alone with the wrong tone.
+
+The letter table on the Tones page spells every letter with 28 vowels in every tone it can take, 3,672 syllables. Only 401 of them have a sound, and the rest show no speaker. All five tones of า are recorded. ก, ข and ค, and letters that sound like them, also use the clips of the Vowels page. Another 39 clips are copies of lesson words that are a single plain syllable, such as ปู่; their pitch was measured again before they were copied. Words that are not said as they are spelled, such as น้ำ and เขา, were left out. To add a sound, save it under the name above and list it in `recorded` in `src/data/syllables.ts`. The page fetches ahead only the sounds of the chosen letter.
 
 The tone lines are the simple textbook shapes, not measurements (`src/components/ToneCurve.tsx`). They are drawn in time with the voice, so a new recording needs its start and length in `src/data/tones.ts`.
 

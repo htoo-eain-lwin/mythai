@@ -102,27 +102,12 @@ const initialSounds: Record<string, string> = {
   l: 'ลฬ',
   w: 'ว',
 }
-const soundOf = (letter: string) => Object.keys(initialSounds).find((sound) => initialSounds[sound].includes(letter)) ?? ''
+export const soundOf = (letter: string) => Object.keys(initialSounds).find((sound) => initialSounds[sound].includes(letter)) ?? ''
 
-/** The letters of a group by how they sound, the everyday letter first: ท ธ ฑ ฒ. */
-export const soundsIn = (group: ConsonantClass) => {
+/** The letters of a group with those that sound the same side by side, the everyday letter first: ท ธ ฑ ฒ. */
+export const lettersBySound = (group: ConsonantClass) => {
   const letters = consonants.filter((consonant) => consonant.class === group).map(({ letter }) => letter)
-  return [...new Set(letters.map(soundOf))].map((sound) => ({ sound, letters: [...initialSounds[sound]].filter((letter) => letters.includes(letter)) }))
-}
-
-/** The recording of a sound with า, such as khaa-low. */
-export const syllableSlug = (sound: string, tone: Tone) => `${sound}aa-${tone}`
-
-const ownMarks: Record<ConsonantClass, Partial<Record<Tone, string>>> = {
-  middle: { mid: '', low: '่', falling: '้', high: '๊', rising: '๋' },
-  high: { low: '่', falling: '้', rising: '' },
-  low: { mid: '', falling: '่', high: '้' },
-}
-
-/** A letter with า in a tone, or nothing when its group has no way to write that tone. */
-export const spellTone = (letter: string, group: ConsonantClass, tone: Tone) => {
-  const mark = ownMarks[group][tone]
-  return mark === undefined ? undefined : `${letter}${mark}า`
+  return [...new Set(letters.map(soundOf))].flatMap((sound) => [...initialSounds[sound]].filter((letter) => letters.includes(letter)))
 }
 
 /** The tone rules, each with a syllable that follows it. Only middle class letters take ๊ and ๋. */

@@ -103,7 +103,7 @@ export const TonesPage = () => {
           ))}
         </ul>
       </section>
-      <ToneLetters {...audioIn('letters')} />
+      <ToneLetters play={play} playing={playing} />
       <ToneRules {...audioIn('rules')} />
       <AudioError show={failed} />
     </>
