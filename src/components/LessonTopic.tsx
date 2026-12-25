@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { lessonLink, type Topic } from '../data/lessons'
 import { useLanguage } from '../lib/language'
 import { ArrowIcon, ChevronIcon } from './Icons'
-import { ToneKey, WordList, type Sound } from './LessonParts'
+import { NextBar, ToneKey, WordList, type Sound } from './LessonParts'
 import { Phrases } from './Phrases'
 
 type Props = {
@@ -20,8 +20,10 @@ export const LessonTopic = ({ topic, asked, sound }: Props) => {
   // Only chosen when the page opens: nothing opens or closes by itself after that.
   const [first] = useState(Math.max(asked, 0))
   const askedSection = useRef<HTMLDetailsElement>(null)
+  // The first section is in view anyway, below the title and the tone colours.
   useEffect(() => {
-    askedSection.current?.scrollIntoView()
+    if (asked > 0) askedSection.current?.scrollIntoView()
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- only when the page opens
   }, [])
 
   return (
@@ -41,13 +43,17 @@ export const LessonTopic = ({ topic, asked, sound }: Props) => {
             <h2 className="grow leading-snug font-extrabold in-lang-my:leading-[1.7]">
               <Phrases text={section.title[language]} />
             </h2>
-            <span className="font-medium tabular-nums">{digits(section.cards.length)}</span>
+            <span className="shrink-0 text-sm font-semibold tabular-nums">
+              {digits(section.cards.length)} {t('wordCount')}
+            </span>
           </summary>
           <WordList cards={section.cards} sound={sound} />
-          <Link to={lessonLink({ topic: topic.id, section: `${index + 1}`, view: 'quiz' })} className="tile action mt-3 mb-4 bg-yellow">
-            {t('startQuiz')}
-            <ArrowIcon />
-          </Link>
+          <NextBar>
+            <Link to={lessonLink({ topic: topic.id, section: `${index + 1}`, view: 'quiz' })} className="tile action bg-yellow sm:w-80">
+              {t('startQuiz')}
+              <ArrowIcon />
+            </Link>
+          </NextBar>
         </details>
       ))}
     </>

@@ -12,7 +12,11 @@
   --color-quiet: #6a6278;
   --color-rule: #e6e1ee;
 
-  /* Bold game-show colours. White text passes on all but yellow, which takes ink. */
+  /*
+   * Bold game-show colours. White text passes on all but yellow, which takes ink.
+   * On every page: ink is speaking now or the open tab, yellow is the chosen letter or what to do next,
+   * rule is anything else to press, and half of rule is a button that cannot be pressed yet.
+   */
   --color-purple: #46178f;
   --color-blue: #1368ce;
   --color-red: #e21b3c;
@@ -44,26 +48,50 @@
   box-shadow: inset 0 -0.25rem rgb(0 0 0 / 0.22);
   transition:
     transform 0.1s,
-    filter 0.15s,
     box-shadow 0.1s;
 
-  &:is(button, a):hover:not(:disabled) {
-    filter: brightness(0.92);
+  /* Not after a tap, where a hover would stay. */
+  @media (hover: hover) {
+    &:is(button, a, summary):hover:not(:disabled, [aria-disabled='true']) {
+      transform: translateY(-0.125rem);
+      box-shadow:
+        inset 0 -0.25rem rgb(0 0 0 / 0.22),
+        0 0.125rem rgb(29 18 48 / 0.3);
+    }
   }
 
-  &:is(button, a):active:not(:disabled) {
+  &:is(button, a, summary):active:not(:disabled, [aria-disabled='true']) {
     transform: translateY(0.125rem);
     box-shadow: inset 0 -0.125rem rgb(0 0 0 / 0.22);
   }
 }
 
-/* The three kinds of text and button that every page shares. */
+/* The kinds of text and button that every page shares: the title of a page, of a section or a screen within a page, and of a part. */
 @utility page-title {
   @apply text-3xl font-extrabold sm:text-4xl sm:leading-[1.6];
 }
 
 @utility section-title {
   @apply text-2xl font-extrabold;
+}
+
+@utility sub-title {
+  @apply text-lg font-extrabold;
+}
+
+/* Explains what comes next. */
+@utility lead {
+  @apply max-w-prose text-quiet;
+}
+
+/* Adds something to what came before. */
+@utility note {
+  @apply max-w-prose text-sm text-quiet;
+}
+
+/* Goes with `tile`: a button with only an icon, of size 6. */
+@utility icon-button {
+  @apply grid size-12 shrink-0 place-items-center pb-1;
 }
 
 /* Goes with `tile`: a button that does the next thing. */
@@ -76,6 +104,8 @@
     /* What stays in view at the top and the bottom, for what sticks next to it. On a phone the tabs are at the bottom and the header scrolls away. */
     --header: 0rem;
     --tabs: calc(3.75rem + env(safe-area-inset-bottom));
+    /* The width of the square to write in. It shrinks on a short screen, so that the buttons below it stay in view: a finger on it draws and cannot scroll. */
+    --square: max(14rem, 100svh - 22rem - var(--tabs));
     scrollbar-gutter: stable;
     /* Keeps what the keyboard lands on clear of the header, and of the bars at the bottom on a phone. */
     scroll-padding-block: calc(var(--header) + 1rem) calc(var(--tabs) + 8rem);
@@ -85,6 +115,7 @@
     html {
       --header: 4rem;
       --tabs: 0rem;
+      --square: clamp(18rem, 100svh - 25.5rem, 30rem);
     }
   }
 

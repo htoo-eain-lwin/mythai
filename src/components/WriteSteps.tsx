@@ -6,7 +6,7 @@ import { Arrow, Dot, LetterCanvas, Line } from './LetterCanvas'
 
 type Props = { letter: string; onNext: () => void }
 
-const button = 'tile action min-w-0 px-2 text-sm disabled:bg-neutral-100 disabled:text-quiet disabled:shadow-none xs:text-base'
+const button = 'tile action min-w-0 px-2 text-sm disabled:bg-rule/50 disabled:text-quiet disabled:shadow-none xs:text-base'
 
 const Buttons = ({ children }: { children: ReactNode }) => <div className="grid grid-cols-2 gap-2">{children}</div>
 

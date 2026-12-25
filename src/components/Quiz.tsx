@@ -4,8 +4,9 @@ import type { Card } from '../data/lessons'
 import { useLanguage } from '../lib/language'
 import { answersFor, shuffled } from '../lib/quiz'
 import { ArrowIcon, CheckIcon, CrossIcon } from './Icons'
-import { NextBar, Reading, Speaker, type Sound } from './LessonParts'
+import { NextBar, Speaker, WordList, type Sound } from './LessonParts'
 import { Phrases } from './Phrases'
+import { Reading } from './Reading'
 import { ThaiText } from './ThaiText'
 
 const answerColors = ['bg-red', 'bg-blue', 'bg-purple', 'bg-pink']
@@ -42,9 +43,15 @@ const Question = ({ card, nearby, isHeard, sound, onNext }: QuestionProps) => {
     window.scrollTo(0, chosen ? document.documentElement.scrollHeight : 0)
   }, [chosen])
 
+  const colorOf = (answer: Card, index: number) => {
+    if (!chosen || answer === card) return `${answerColors[index]} text-white`
+    return answer === chosen ? 'bg-ink text-white' : 'bg-rule text-ink'
+  }
+
   return (
-    <>
-      <div className="flex min-h-40 flex-col items-center justify-center gap-1 rounded-md px-4 py-3 sm:min-h-52 sm:gap-2 text-center ring-2 ring-rule ring-inset">
+    // On a wide screen the question is on the left, and the answers and what follows them on the right.
+    <div className="contents gap-x-10 gap-y-3 lg:grid lg:grid-cols-2 lg:items-start">
+      <div className="flex min-h-40 flex-col items-center justify-center gap-1 rounded-md px-4 py-3 text-center ring-2 ring-rule ring-inset sm:min-h-52 sm:gap-2 lg:row-span-3 lg:min-h-70">
         <h2 ref={focus} tabIndex={-1} className="text-quiet outline-none">{t(isHidden ? 'askHeard' : 'askRead')}</h2>
         <p lang="th" className="font-thai text-3xl leading-[1.7] font-bold sm:text-5xl sm:leading-[1.7]">
           {isHidden ? '?' : card.thai}
@@ -54,7 +61,7 @@ const Question = ({ card, nearby, isHeard, sound, onNext }: QuestionProps) => {
           {!isHidden && card.reading && <Reading text={card.reading} />}
         </div>
       </div>
-      <ul className="grid grid-cols-2 gap-2">
+      <ul className="grid grid-cols-2 gap-2 lg:grid-cols-1">
         {answers.map((answer, index) => {
           const isAnswer = answer === card
           return (
@@ -63,7 +70,7 @@ const Question = ({ card, nearby, isHeard, sound, onNext }: QuestionProps) => {
                 type="button"
                 aria-disabled={chosen !== null}
                 onClick={() => chosen ?? setChosen(answer)}
-                className={`tile flex min-h-16 grow items-center justify-between gap-2 px-3 pt-2 pb-3 text-left font-extrabold in-lang-my:text-sm in-lang-my:leading-[1.8] sm:px-4 sm:in-lang-my:text-base text-white ${answerColors[index]} ${chosen && !isAnswer ? (answer === chosen ? 'opacity-60' : 'opacity-25') : ''}`}
+                className={`tile flex min-h-16 grow items-center justify-between gap-2 px-3 pt-2 pb-3 text-left font-extrabold in-lang-my:text-sm in-lang-my:leading-[1.8] sm:px-4 sm:in-lang-my:text-base ${colorOf(answer, index)}`}
               >
                 <span>
                   <ThaiText text={answer.meaning[language]} />
@@ -76,7 +83,7 @@ const Question = ({ card, nearby, isHeard, sound, onNext }: QuestionProps) => {
         })}
       </ul>
       {chosen && card.note && (
-        <p className="text-sm text-quiet">
+        <p className="note">
           <ThaiText text={card.note[language]} />
         </p>
       )}
@@ -91,7 +98,7 @@ const Question = ({ card, nearby, isHeard, sound, onNext }: QuestionProps) => {
           </button>
         )}
       </NextBar>
-    </>
+    </div>
   )
 }
 
@@ -141,8 +148,8 @@ export const Quiz = ({ cards, nearby, sound, next }: Props) => {
         <Question key={asked} card={card} nearby={[...cards, ...nearby]} isHeard={asked % 2 === 1 && card.audio !== undefined} sound={sound} onNext={(isRight) => answer(card, isRight)} />
       ) : (
         <>
-          <div className="flex min-h-72 animate-pop flex-col items-center justify-center gap-2 rounded-md bg-purple px-4 py-3 text-center text-white sm:min-h-80">
-            <CheckIcon className="size-16 text-yellow" />
+          <div className="flex min-h-44 animate-pop flex-col items-center justify-center gap-1 rounded-md bg-purple px-4 py-3 text-center text-white sm:min-h-52">
+            <CheckIcon className="size-12 text-yellow" />
             <h2 ref={focus} tabIndex={-1} className="section-title outline-none">
               {t('wellDone')}
             </h2>
@@ -150,18 +157,24 @@ export const Quiz = ({ cards, nearby, sound, next }: Props) => {
               {t('firstTry')} {digits(cards.length - missed.length)}/{digits(cards.length)}
             </p>
           </div>
+          {missed.length > 0 && (
+            <section>
+              <h3 className="sub-title mt-3">{t('missedWords')}</h3>
+              <WordList cards={cards.filter(({ thai }) => missed.includes(thai))} sound={sound} />
+            </section>
+          )}
+          <button type="button" onClick={restart} className="tile action bg-rule sm:w-80">
+            {t('oneMoreTime')}
+          </button>
           <NextBar>
             {/* The next quiz replaces this one in the history, so it has to be scrolled to its top here. */}
-            <Link to={next.to} replace onClick={() => window.scrollTo(0, 0)} className="tile action bg-yellow">
+            <Link to={next.to} replace onClick={() => window.scrollTo(0, 0)} className="tile action bg-yellow sm:w-80">
               <span>
                 {next.hint && <span className="block text-sm font-medium">{next.hint}</span>}
                 <Phrases text={next.label} />
               </span>
               <ArrowIcon />
             </Link>
-            <button type="button" onClick={restart} className="tile action bg-rule">
-              {t('oneMoreTime')}
-            </button>
           </NextBar>
         </>
       )}

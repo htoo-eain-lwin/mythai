@@ -5,7 +5,7 @@ import { classColors } from '../lib/colors'
 import { useLanguage } from '../lib/language'
 import { useAudio } from '../lib/useAudio'
 import { AudioError } from './AudioError'
-import { SpeakerIcon } from './Icons'
+import { ArrowIcon, SpeakerIcon } from './Icons'
 import { Tabs } from './Tabs'
 import { MemoryStep, TraceStep, WatchStep } from './WriteSteps'
 
@@ -18,9 +18,9 @@ type Step = (typeof steps)[number]['id']
 type Practice = { letter: Consonant; step: Step; isChecked: boolean }
 const startOf = (letter: Consonant): Practice => ({ letter, step: 'watch', isChecked: false })
 
-/** On a phone the first row of the header scrolls out of view, which leaves room for the square and its buttons. */
+/** On a small phone the header scrolls out of view, which leaves room for the square and its buttons. */
 const scrollToStart = () => {
-  window.scrollTo({ top: window.matchMedia('(width < 40rem)').matches ? 48 : 0 })
+  window.scrollTo({ top: window.matchMedia('(width < 40rem) and (height < 40rem)').matches ? 48 : 0 })
 }
 
 /** The button that was pressed may be gone, so the keyboard goes on from the step it led to. */
@@ -54,34 +54,41 @@ const WritePage = () => {
     void play(letterAudio(next))
     scrollToStart()
   }
+  const nextLetter = ordered[(ordered.indexOf(letter) + 1) % ordered.length]
 
   return (
-    <div className="gap-14 lg:grid lg:grid-cols-[minmax(0,30rem)_minmax(0,1fr)]">
-      <h1 className="sr-only">{t('howToWrite')}</h1>
-      <div className="mx-auto flex w-full max-w-[30rem] flex-col gap-2 lg:sticky lg:top-24 lg:self-start">
-        <div className="flex items-center gap-3">
-          <p lang="th" className={`w-14 shrink-0 text-center font-thai text-5xl leading-[1.5] font-bold ${color.text}`}>
-            {isHidden ? '?' : letter.letter}
-          </p>
-          <div className="min-w-0 grow leading-tight">
-            <p className="truncate font-extrabold">{letter.pronunciation[language]}</p>
-            <p className="text-sm text-quiet">
-              {!isHidden && (
-                <span lang="th" className="font-thai">
-                  {letter.word}{' '}
-                </span>
-              )}
-              {letter.meaning[language]}
-            </p>
+    <div className="gap-10 lg:grid lg:grid-cols-[var(--square)_minmax(0,1fr)]">
+      <div className="flex w-full flex-col gap-2 sm:max-w-(--square) lg:sticky lg:top-24 lg:self-start">
+        <div>
+          <div className="flex items-center gap-2">
+            <h1 className="page-title min-w-0 grow">
+              {t('write')}{' '}
+              <span lang="th" className={`font-thai font-bold ${color.text}`}>
+                {isHidden ? '?' : letter.letter}
+              </span>
+            </h1>
+            <button
+              type="button"
+              aria-label={isHidden ? t('play') : `${t('play')} ${letter.spoken}`}
+              onClick={sayLetter}
+              className={`tile icon-button ${playing === letterAudio(letter) ? 'animate-pop bg-ink text-white' : 'bg-rule text-ink'}`}
+            >
+              <SpeakerIcon className="size-6" />
+            </button>
+            <button type="button" aria-label={t('nextLetter')} onClick={() => choose(nextLetter)} className="tile icon-button bg-rule">
+              <ArrowIcon className="size-6" />
+            </button>
           </div>
-          <button
-            type="button"
-            aria-label={isHidden ? t('play') : `${t('play')} ${letter.spoken}`}
-            onClick={sayLetter}
-            className={`tile grid h-12 w-14 shrink-0 place-items-center pb-1 ${playing === letterAudio(letter) ? 'bg-yellow text-ink' : color.block}`}
-          >
-            <SpeakerIcon className="size-6" />
-          </button>
+          <p className="truncate text-sm text-quiet">
+            <span className="font-extrabold text-ink">{letter.meaning[language]}</span>
+            {!isHidden && (
+              <span lang="th" className="font-thai">
+                {' '}
+                {letter.word}
+              </span>
+            )}{' '}
+            · {letter.pronunciation[language]}
+          </p>
         </div>
         <Tabs label={t('steps')} selected={step} onSelect={goTo} tabs={steps.map(({ id, label }) => ({ id, label: t(label) }))} />
         <div className={`flex flex-col gap-2 ${color.text} [&>p]:text-ink`}>
@@ -92,7 +99,7 @@ const WritePage = () => {
               key={letter.slug}
               letter={letter.letter}
               onNext={() => {
-                choose(ordered[(ordered.indexOf(letter) + 1) % ordered.length])
+                choose(nextLetter)
                 focusTab('watch')
               }}
               onRetry={() => setIsChecked(false)}
@@ -105,12 +112,12 @@ const WritePage = () => {
         </div>
       </div>
 
-      <section aria-labelledby="letters" className="pt-8 lg:pt-0">
+      <section aria-labelledby="letters" className="pt-10 lg:pt-0">
         <h2 id="letters" className="section-title mb-3">
           {t('letters')}
         </h2>
         {classes.map((id) => (
-          <ul key={id} aria-label={t(id)} className="mb-5 grid grid-cols-6 gap-1.5 min-[26rem]:grid-cols-8 lg:grid-cols-9">
+          <ul key={id} aria-label={t(id)} className="mb-6 grid grid-cols-6 gap-2 min-[26rem]:grid-cols-8 lg:grid-cols-7 xl:grid-cols-8">
             {inClass(id).map((consonant) => (
               <li key={consonant.slug}>
                 <button
@@ -118,7 +125,7 @@ const WritePage = () => {
                   lang="th"
                   aria-current={consonant === letter || undefined}
                   onClick={() => choose(consonant)}
-                  className={`tile w-full pb-1 font-thai text-2xl leading-[1.9] font-bold ${consonant === letter ? 'bg-yellow text-ink' : classColors[id].block}`}
+                  className={`tile w-full pb-1 font-thai text-2xl leading-[1.9] font-bold lg:pb-2 lg:text-3xl lg:leading-[1.9] ${consonant === letter ? 'bg-yellow text-ink' : classColors[id].block}`}
                 >
                   {consonant.letter}
                 </button>

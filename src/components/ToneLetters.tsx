@@ -7,7 +7,7 @@ import { toneColors } from '../lib/colors'
 import { useLanguage } from '../lib/language'
 import { preload } from '../lib/sounds'
 import { Phrases } from './Phrases'
-import { SpeakerIcon } from './Icons'
+import { SyllableTile } from './SyllableTile'
 import { Tabs } from './Tabs'
 import { ThaiText } from './ThaiText'
 import { ToneCurve } from './ToneCurve'
@@ -40,30 +40,25 @@ export const ToneLetters = ({ play, playing }: Props) => {
     // The vowel keeps ใ and ไ apart, which share a recording.
     const src = `${syllableAudio(letter, vowel, tone)}#${vowel.slug}`
     return (
-      <button
-        type="button"
-        onClick={() => play(src)}
-        className={`tile group relative flex size-full scroll-mt-36 flex-col items-center justify-center overflow-hidden rounded-md pt-1 pb-4 ${playing === src ? 'animate-pop bg-ink text-white' : 'bg-rule/50'}`}
-      >
-        <span className="sr-only">{t('play')} </span>
-        <span lang="th" className="font-thai text-base leading-[2] font-bold whitespace-nowrap xs:text-xl xs:leading-[1.8] sm:text-3xl sm:leading-[1.8]">
-          {thai}
-        </span>
-        <SpeakerIcon />
-        <span className={`absolute inset-x-0 bottom-0 h-1.5 transition-[height] group-hover:h-3 ${toneColors[tone]}`} />
-      </button>
+      <SyllableTile
+        thai={thai}
+        thaiClass="text-base leading-[2] xs:text-xl xs:leading-[1.8] sm:text-3xl sm:leading-[1.8]"
+        color={toneColors[tone]}
+        isPlaying={playing === src}
+        onPlay={() => play(src)}
+      />
     )
   }
 
   return (
-    <section aria-labelledby="tone-letters" className="pb-14">
+    <section aria-labelledby="tone-letters">
       <h2 id="tone-letters" className="section-title">
         <Phrases text={t('letterTones')} />
       </h2>
-      <p className="mt-2 mb-6 max-w-prose text-quiet">{t('letterTonesIntro')}</p>
-      <h3 className="mb-3 text-lg font-extrabold">{t('chooseGroup')}</h3>
+      <p className="lead mt-1 mb-4">{t('letterTonesIntro')}</p>
+      <h3 className="sub-title mb-3">{t('chooseGroup')}</h3>
       <Tabs label={t('chooseGroup')} selected={group} onSelect={setGroup} tabs={classes.map((id) => ({ id, label: t(id) }))} />
-      <h3 id="choose-letter" className="mt-6 mb-3 text-lg font-extrabold">
+      <h3 id="choose-letter" className="sub-title mt-6 mb-3">
         {t('chooseLetter')}
       </h3>
       <div role="group" aria-labelledby="choose-letter" className="grid grid-cols-6 gap-2 sm:grid-cols-13">
@@ -73,7 +68,7 @@ export const ToneLetters = ({ play, playing }: Props) => {
             type="button"
             aria-pressed={id === letter}
             onClick={() => setLetters({ ...letters, [group]: id })}
-            className="tile bg-rule pt-0.5 pb-3 text-center aria-pressed:bg-ink aria-pressed:text-white"
+            className="tile bg-rule pt-0.5 pb-3 text-center aria-pressed:bg-yellow"
           >
             <span lang="th" className="block font-thai text-2xl leading-[1.6] font-bold">
               {id}
@@ -82,8 +77,8 @@ export const ToneLetters = ({ play, playing }: Props) => {
           </button>
         ))}
       </div>
-      <p className="mt-6 max-w-prose">{t('tapToHear')}</p>
-      <table className="mt-2 -ml-1 w-[calc(100%+0.5rem)] table-fixed border-separate border-spacing-1 text-center">
+      <p className="lead mt-6">{t('tapToHear')}</p>
+      <table className="mt-2 -ml-1 w-[calc(100%+0.5rem)] table-fixed border-separate border-spacing-1 text-center sm:-ml-2 sm:w-[calc(100%+1rem)] sm:border-spacing-2">
         <thead>
           <tr>
             <th scope="col" className="sticky top-(--header) z-10 w-[14%] bg-white pb-2 text-left align-bottom text-xs font-extrabold text-quiet sm:text-sm">
@@ -91,7 +86,7 @@ export const ToneLetters = ({ play, playing }: Props) => {
             </th>
             {tones.map(({ tone, practice }) => (
               <th key={tone} scope="col" className="sticky top-(--header) z-10 h-px bg-white p-0 pt-2">
-                <div className={`tile flex h-full flex-col items-center justify-center gap-x-4 px-1 pt-3 pb-3 text-xs font-extrabold sm:text-sm lg:flex-row lg:text-lg ${toneColors[tone]}`}>
+                <div className={`tile flex h-full flex-col items-center justify-center gap-x-4 px-0.5 pt-3 pb-3 text-xs font-extrabold xs:text-sm lg:flex-row lg:text-lg ${toneColors[tone]}`}>
                   <ToneCurve clip={practice} active={false} className="mb-1 w-full max-w-14 sm:max-w-20 sm:px-1 lg:px-0" />
                   {t(`${tone}Tone`)}
                 </div>
@@ -103,8 +98,8 @@ export const ToneLetters = ({ play, playing }: Props) => {
           <tbody key={length}>
             <tr>
               <th scope="rowgroup" colSpan={tones.length + 1} className="pt-6 pb-2 text-left font-normal">
-                <span className="block text-lg font-extrabold">{titles[length]}</span>
-                <span className="block max-w-prose">
+                <span className="sub-title block">{titles[length]}</span>
+                <span className="lead block">
                   <ThaiText text={rules[length]} />
                 </span>
               </th>
@@ -127,7 +122,7 @@ export const ToneLetters = ({ play, playing }: Props) => {
           </tbody>
         ))}
       </table>
-      <p className="mt-4 max-w-prose text-sm text-quiet">
+      <p className="note mt-4">
         <ThaiText text={t('letterTonesNote')} />
       </p>
     </section>

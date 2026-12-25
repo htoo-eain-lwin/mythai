@@ -41,7 +41,7 @@ type Props = {
   onDraw?: (phase: 'start' | 'move', points: Point[]) => void
 }
 
-/** The square a letter is drawn in, with the two lines it sits between. It shrinks on a short screen, so that the buttons below it stay in view: a finger on it draws and cannot scroll. */
+/** The square a letter is drawn in, with the two lines it sits between. */
 export const LetterCanvas = ({ label, lines, children, onDraw }: Props) => {
   const draw = (phase: 'start' | 'move', event: PointerEvent<SVGSVGElement>) => {
     const box = event.currentTarget.getBoundingClientRect()
@@ -56,7 +56,7 @@ export const LetterCanvas = ({ label, lines, children, onDraw }: Props) => {
       viewBox={`0 0 ${boxSize} ${boxSize}`}
       role="img"
       aria-label={label}
-      className={`mx-auto block aspect-square w-full max-w-[max(14rem,100svh-18.5rem-var(--tabs))] rounded-md sm:max-w-[max(14rem,100svh-24.5rem)] ring-2 ring-rule ring-inset select-none [-webkit-touch-callout:none] ${onDraw ? 'cursor-crosshair touch-none' : ''}`}
+      className={`mx-auto block aspect-square w-full max-w-(--square) rounded-md ring-2 ring-rule ring-inset select-none [-webkit-touch-callout:none] ${onDraw ? 'cursor-crosshair touch-none' : ''}`}
       onPointerDown={(event) => {
         // A second finger, or the side of the hand, does not draw.
         if (!onDraw || !event.isPrimary || event.button !== 0) return

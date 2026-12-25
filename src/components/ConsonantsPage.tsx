@@ -6,6 +6,7 @@ import { useLanguage } from '../lib/language'
 import { useAudio } from '../lib/useAudio'
 import { AudioError } from './AudioError'
 import { ArrowIcon, PencilIcon, SpeakerIcon } from './Icons'
+import { PageTitle } from './PageTitle'
 
 export const ConsonantsPage = () => {
   const { language, t, digits } = useLanguage()
@@ -27,7 +28,7 @@ export const ConsonantsPage = () => {
   const isPlaying = playing === letterAudio(selected)
 
   const stepButton = (by: number, label: 'previousLetter' | 'nextLetter') => (
-    <button type="button" aria-label={t(label)} onClick={() => step(by)} className="tile grid h-14 w-12 shrink-0 place-items-center bg-black/30 pb-1 focus-visible:outline-white">
+    <button type="button" aria-label={t(label)} onClick={() => step(by)} className="tile icon-button bg-black/30 focus-visible:outline-white">
       <ArrowIcon className={`size-6 ${by < 0 ? 'rotate-180' : ''}`} />
     </button>
   )
@@ -35,17 +36,15 @@ export const ConsonantsPage = () => {
   return (
     <div className="gap-6 sm:grid sm:grid-cols-[minmax(0,1fr)_15rem] lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-10">
       <div>
-        <h1 className="page-title mb-4">
-          {t('consonants')} <span className="text-quiet tabular-nums">{digits(consonants.length)}</span>
-        </h1>
+        <PageTitle label="consonants" count={consonants.length} />
         {classes.map((id) => (
-          <section key={id} id={`class-${id}`} aria-labelledby={`class-${id}-name`} className="mb-10">
+          <section key={id} id={`class-${id}`} aria-labelledby={`class-${id}-name`} className="mb-10 first-of-type:mt-4">
             <h2 id={`class-${id}-name`} className={`section-title ${classColors[id].text}`}>
               {t(id)} <span className="text-base font-medium text-quiet">
                 {digits(inClass(id).length)} {t('letterCount')}
               </span>
             </h2>
-            <p className="mt-1 mb-3 text-sm text-quiet">{t(`${id}Book`)}</p>
+            <p className="lead mt-1 mb-4">{t(`${id}Book`)}</p>
             <ul className="grid grid-cols-4 gap-2 min-[26rem]:grid-cols-5 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6">
               {inClass(id).map((consonant, index) => (
                 <li key={consonant.letter} className="animate-pop" style={{ animationDelay: `${index * 15}ms` }}>
@@ -54,7 +53,7 @@ export const ConsonantsPage = () => {
                     lang="th"
                     aria-pressed={consonant === selected}
                     onClick={() => choose(consonant)}
-                    className={`tile flex size-full flex-col items-center px-1 pb-3 font-thai hover:scale-105 ${consonant === selected ? 'animate-pop bg-yellow text-ink' : classColors[id].block}`}
+                    className={`tile flex size-full flex-col items-center px-1 pb-3 font-thai ${consonant === selected ? 'animate-pop bg-yellow text-ink' : classColors[id].block}`}
                   >
                     <span className="text-[2.75rem] leading-[1.7] font-bold">{consonant.letter}</span>
                     <span className="text-sm leading-relaxed font-medium">{consonant.word}</span>
@@ -64,21 +63,21 @@ export const ConsonantsPage = () => {
             </ul>
           </section>
         ))}
-        <p className="max-w-prose text-sm text-quiet">{t('vowelHint')}</p>
+        <p className="note">{t('vowelHint')}</p>
       </div>
 
       {/* Beside the chart on a wide screen; on a phone, a bar that stays at the bottom while the chart scrolls. */}
       <aside
-        className={`tile sticky bottom-(--tabs) z-10 -mx-4 mt-6 flex items-center gap-3 px-4 pt-2 pb-4 max-sm:-mb-20 max-sm:rounded-none max-sm:border-t-4 max-sm:border-white sm:top-22 sm:bottom-auto sm:mx-0 sm:mt-0 sm:block sm:self-start sm:p-4 sm:pb-6 lg:p-6 lg:pb-8 ${classColors[selected.class].block}`}
+        className={`sticky bottom-(--tabs) z-10 -mx-4 mt-6 flex items-center gap-3 border-rule bg-white px-4 py-2 max-sm:-mb-20 max-sm:border-t-2 sm:tile sm:top-24 sm:bottom-auto sm:mx-0 sm:mt-0 sm:block sm:self-start sm:p-4 sm:pb-6 lg:p-6 lg:pb-8 ${classColors[selected.class].panel}`}
       >
         {/* The margins make room for the tails of ฎ ฏ ฐ, which hang below the line. */}
         <div className="relative w-18 shrink-0 sm:-mt-5 sm:mb-6 sm:w-auto lg:-mt-10 lg:mb-9">
           {isPlaying && (
             <span aria-hidden="true" className="absolute inset-x-0 top-1/4 bottom-0 grid place-items-center">
-              <span className="size-9 rounded-full bg-white/25 motion-safe:animate-ping sm:size-28 lg:size-40" />
+              <span className="size-9 rounded-full bg-rule sm:bg-white/25 motion-safe:animate-ping sm:size-28 lg:size-40" />
             </span>
           )}
-          <p key={selected.letter} lang="th" className={`relative text-center font-thai text-6xl leading-[1.4] font-bold sm:text-[9rem] lg:text-[min(17rem,27svh)] ${isPlaying ? 'animate-pop' : ''}`}>
+          <p key={selected.letter} lang="th" className={`relative text-center font-thai text-6xl leading-[1.4] font-bold sm:text-[9rem] lg:text-[min(17rem,27svh)] ${classColors[selected.class].text} sm:text-white ${isPlaying ? 'animate-pop' : ''}`}>
             {selected.letter}
           </p>
         </div>
@@ -94,7 +93,7 @@ export const ConsonantsPage = () => {
             type="button"
             aria-label={`${t('play')} ${selected.spoken}`}
             onClick={() => play(letterAudio(selected))}
-            className={`tile flex h-14 min-w-14 grow items-center justify-center gap-3 px-3 pb-1 font-extrabold text-ink focus-visible:outline-white ${isPlaying ? 'bg-yellow' : 'bg-white'}`}
+            className={`tile flex h-12 min-w-12 grow items-center justify-center gap-3 pb-1 font-extrabold sm:focus-visible:outline-white ${isPlaying ? 'bg-ink text-white' : 'bg-rule text-ink sm:bg-white'}`}
           >
             <SpeakerIcon className="size-6" />
             <span className="hidden lg:inline">{t('listen')}</span>
@@ -107,7 +106,7 @@ export const ConsonantsPage = () => {
           <Link
             to={{ pathname: '/write', search: `?letter=${selected.slug}` }}
             aria-label={`${t('writeThis')} ${selected.letter}`}
-            className="tile hidden h-14 min-w-14 items-center justify-center gap-2 bg-black/30 px-3 pb-1 font-extrabold focus-visible:outline-white xs:flex sm:w-full"
+            className="tile hidden h-12 min-w-12 items-center justify-center gap-2 bg-yellow pb-1 font-extrabold text-ink xs:flex sm:w-full sm:bg-black/30 sm:text-white sm:focus-visible:outline-white"
           >
             <PencilIcon className="size-6" />
             <span className="hidden sm:inline">{t('writeThis')}</span>
