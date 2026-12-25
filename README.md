@@ -15,9 +15,11 @@ npm run dev
 
 ## Publish it
 
-`npm run deploy` builds the site and pushes it to the `gh-pages` branch, which GitHub Pages serves at <https://htoo-eain-lwin.github.io/mythai/>. Pushing to `main` does not update the site.
+`npm run deploy` builds the site and pushes it to the `gh-pages` branch, which GitHub Pages serves at <https://htoo-eain-lwin.github.io/mythai/>. Pushing to `main` does not update that site.
 
-`npm run build` writes the site to `dist/` for that address. It copies `index.html` to one file per page, because GitHub Pages only serves files that exist; a new page needs adding to that list in `package.json`.
+`npm run build` alone builds the site for the root of an address, as Cloudflare Pages needs it: build command `npm run build`, output folder `dist`. A Pages project connected to this repository publishes every push to `main` by itself. Cloudflare's free plan takes 20,000 files per site and 25 MB per file.
+
+`npm run build` writes the site to `dist/`. It copies `index.html` to one file per page, because GitHub Pages only serves files that exist; a new page needs adding to that list in `package.json`.
 
 ## Find your way
 
