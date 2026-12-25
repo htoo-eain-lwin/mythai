@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { classes, type ConsonantClass } from '../data/consonants'
 import { letterSounds, spellSyllable, syllableAudio, vowelRows } from '../data/syllables'
-import { lettersBySound, soundOf, tones, type Tone } from '../data/tones'
+import { commonLetters, tones, type Tone } from '../data/tones'
 import { withConsonant, type Vowel } from '../data/vowels'
 import { toneColors } from '../lib/colors'
 import { useLanguage } from '../lib/language'
@@ -23,7 +23,6 @@ export const ToneLetters = ({ play, playing }: Props) => {
   /** Each group keeps its own letter, so going back to a group shows what was open there. */
   const [letters, setLetters] = useState<Record<ConsonantClass, string>>({ middle: 'ก', high: 'ข', low: 'ค' })
   const letter = letters[group]
-  const sameSound = lettersBySound(group).filter((other) => other !== letter && soundOf(other) === soundOf(letter))
 
   useEffect(() => void preload(letterSounds(letter, group)), [letter, group])
 
@@ -70,8 +69,8 @@ export const ToneLetters = ({ play, playing }: Props) => {
       <h3 id="choose-letter" className="mt-6 mb-3 text-lg font-extrabold">
         {t('chooseLetter')}
       </h3>
-      <div role="group" aria-labelledby="choose-letter" className="grid grid-cols-6 gap-2 sm:grid-cols-12">
-        {lettersBySound(group).map((id) => (
+      <div role="group" aria-labelledby="choose-letter" className="grid grid-cols-6 gap-2 sm:grid-cols-13">
+        {commonLetters(group).map((id) => (
           <button
             key={id}
             type="button"
@@ -84,11 +83,6 @@ export const ToneLetters = ({ play, playing }: Props) => {
           </button>
         ))}
       </div>
-      {sameSound.length > 0 && (
-        <p className="mt-3 text-quiet">
-          <ThaiText text={`${t('sameSound')} ${sameSound.join(' ')}`} />
-        </p>
-      )}
       <p className="mt-6 max-w-prose">{t('tapToHear')}</p>
       <table className="mt-2 -ml-1 w-[calc(100%+0.5rem)] table-fixed border-separate border-spacing-1 text-center">
         <thead>

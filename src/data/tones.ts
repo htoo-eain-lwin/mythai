@@ -91,8 +91,6 @@ const initialSounds: Record<string, string> = {
 }
 export const soundOf = (letter: string) => Object.keys(initialSounds).find((sound) => initialSounds[sound].includes(letter)) ?? ''
 
-/** The letters of a group with those that sound the same side by side, the everyday letter first: ท ธ ฑ ฒ. */
-export const lettersBySound = (group: ConsonantClass) => {
-  const letters = consonants.filter((consonant) => consonant.class === group).map(({ letter }) => letter)
-  return [...new Set(letters.map(soundOf))].flatMap((sound) => [...initialSounds[sound]].filter((letter) => letters.includes(letter)))
-}
+/** The everyday letters of a group, one for each sound. The rare ones, such as ฒ, sound like one of these. ฮ is rare too, though only ห is close to it. */
+export const commonLetters = (group: ConsonantClass) =>
+  Object.values(initialSounds).flatMap((letters) => [...letters].find((letter) => letter !== 'ฮ' && consonants.some((consonant) => consonant.letter === letter && consonant.class === group)) ?? [])
