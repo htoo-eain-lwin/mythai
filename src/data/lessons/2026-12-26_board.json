@@ -1,12 +1,12 @@
 {
   "date": "2026-12-26",
   "title": {
-    "en": "Words with ต and the tone marks",
-    "my": "ต နဲ့ အသံသင်္ကေတ ပါတဲ့ စကားလုံးများ"
+    "en": "Words with ต and บ and the tone marks",
+    "my": "ต၊ บ နဲ့ အသံသင်္ကေတ ပါတဲ့ စကားလုံးများ"
   },
   "summary": {
-    "en": "Words from the whiteboard that start with ต and carry a tone mark. ตู้ and ตั๋ว were on it too, and are in earlier lessons.",
-    "my": "ต နဲ့ စပြီး အသံသင်္ကေတ ပါတဲ့ သင်ပုန်းပေါ်က စကားလုံးများ။ ตู้ နဲ့ ตั๋ว လည်း ပါပြီး အရင်သင်ခန်းစာတွေမှာ ရှိပါတယ်။"
+    "en": "Words from two whiteboards, one with ต and one with บ, that carry a tone mark. ตู้ and ตั๋ว were on the first too, and are in earlier lessons.",
+    "my": "အသံသင်္ကေတ ပါတဲ့ သင်ပုန်းနှစ်ခုက စကားလုံးများ၊ တစ်ခုက ต နဲ့၊ တစ်ခုက บ နဲ့။ ตู้ နဲ့ ตั๋ว လည်း ပထမသင်ပုန်းမှာ ပါပြီး အရင်သင်ခန်းစာတွေမှာ ရှိပါတယ်။"
   },
   "groups": [
     {
@@ -105,6 +105,68 @@
           "my": "လိပ်",
           "sure": true,
           "audio": "audio/lessons/8478ebe5a8f7.mp3"
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Words with บ",
+        "my": "บ ပါတဲ့ စကားလုံးများ"
+      },
+      "words": [
+        {
+          "thai": "ไอ้บ้า",
+          "reading": "ây bâa",
+          "en": "crazy guy (rude)",
+          "my": "အရူးကောင် (ရိုင်းတယ်)",
+          "sure": true,
+          "note": {
+            "en": "ไอ้ (ây) before a word makes a rude name for a man. บ้า (bâa) = crazy.",
+            "my": "စကားလုံးရှေ့မှာ ไอ้ (ây) ထည့်ရင် ယောက်ျားကို ရိုင်းရိုင်းခေါ်တာ ဖြစ်ပါတယ်။ บ้า (bâa) = ရူးတယ်။"
+          }
+        },
+        {
+          "thai": "อีบ้า",
+          "reading": "ii bâa",
+          "en": "crazy woman (rude)",
+          "my": "အရူးမ (ရိုင်းတယ်)",
+          "sure": true,
+          "note": {
+            "en": "อี (ii) before a word makes a rude name for a woman.",
+            "my": "စကားလုံးရှေ့မှာ อี (ii) ထည့်ရင် မိန်းမကို ရိုင်းရိုင်းခေါ်တာ ဖြစ်ပါတယ်။"
+          }
+        },
+        {
+          "thai": "สบู่",
+          "reading": "sà bùu",
+          "en": "soap",
+          "my": "ဆပ်ပြာ",
+          "sure": true
+        },
+        {
+          "thai": "บ่อน้ำ",
+          "reading": "bɔ̀ɔ náam",
+          "en": "well (for water)",
+          "my": "ရေတွင်း",
+          "sure": true,
+          "note": {
+            "en": "บ่อ (bɔ̀ɔ) = well, pit. น้ำ (náam) = water.",
+            "my": "บ่อ (bɔ̀ɔ) = တွင်း။ น้ำ (náam) = ရေ။"
+          }
+        },
+        {
+          "thai": "เบื่อ",
+          "reading": "bɨ̀ɨa",
+          "en": "to be bored, to be fed up",
+          "my": "ငြီးငွေ့တယ်",
+          "sure": true
+        },
+        {
+          "thai": "ใบ้",
+          "reading": "bây",
+          "en": "mute (unable to speak)",
+          "my": "ဆွံ့အတယ်",
+          "sure": true
         }
       ]
     }

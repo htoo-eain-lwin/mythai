@@ -25,6 +25,7 @@ export const shelves: { id: string; title: Both; topics: TopicPlan[] }[] = [
         title: { en: '26 December 2026', my: '၂၀၂၆ ဒီဇင်ဘာ ၂၆' },
         sections: [
           { title: { en: 'Words with ต', my: 'ต ပါတဲ့ စကားလုံးများ' }, words: ['ตาตี่', 'อาตี๋', 'ตื๊อ', 'ตู้', 'แต่', 'ต่อ', 'เตี้ย', 'ตั๋ว', 'ต่ำ', 'ใต้', 'เต่า'] },
+          { title: { en: 'Words with บ', my: 'บ ပါတဲ့ စကားလုံးများ' }, words: ['ไอ้บ้า', 'อีบ้า', 'สบู่', 'บ่อน้ำ', 'เบื่อ', 'ใบ้'] },
         ],
       },
     ],
