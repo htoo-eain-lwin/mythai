@@ -41,7 +41,7 @@ Each recording of a class is one file in `src/data/lessons/`, named `<date>_<num
 
 After adding a lesson, put its new words in `src/data/topics.ts`, spelled as in the lesson file. Until then they show under "New words" at the top of the page. Keep a part to about ten words, because it is learned in one go. A word belongs in one part only.
 
-The shelf "By class day" is the exception: it has one topic per class day, named by its date, with the words of that day's whiteboard in the order they were written. It may repeat a word that has its own topic. Words from a whiteboard go in a file named `<date>_board.json`.
+The shelf "By class day" is the exception: it has one topic per class day, named by its date, with the words of that day's whiteboard in the order they were written. It may repeat a word that has its own topic. Words from a whiteboard go in a file named `<date>_board.json`, and those from handouts in `<date>_handouts.json`. A number in a sentence is written out, as in โลละห้าสิบบาท: the recorder cannot check digits.
 
 The two files `2026-12-26_fruit.json` and `2026-12-26_time.json` are word lists, not classes: the fruits, and the counting words, days and months. A word can have an `image`, such as `images/fruit/durian.webp`, which shows on its card. The fruit pictures were made with Google's Gemini (`gemini-nano-banana-3`), 16 on a sheet, and cut to 240 px.
 
