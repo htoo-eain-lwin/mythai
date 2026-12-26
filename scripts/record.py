@@ -1,21 +1,33 @@
 # /// script
 # requires-python = ">=3.11,<3.13"
-# dependencies = ["numpy", "torch", "transformers<5"]
+# dependencies = ["huggingface-hub", "numpy", "torch", "transformers<5"]
+#
+# [tool.uv.sources]
+# torch = { index = "pytorch-cpu", marker = "sys_platform == 'linux'" }
+#
+# [[tool.uv.index]]
+# name = "pytorch-cpu"
+# url = "https://download.pytorch.org/whl/cpu"
+# explicit = true
 # ///
 """Records Thai words in the site's voice and keeps only takes that a speech recogniser hears as that word.
 
-Usage: uv run scripts/record.py [--again] [--to folder] <word> ...
-Prints the "audio" path of each word for its lesson file. A word that already has a sound is left alone, unless --again.
-Needs ffmpeg, a Gemini API key in ~/.gemini-key, and the recogniser in ~/thai-lessons/models/thai-check.
+Usage: uv run scripts/record.py --missing             every lesson word without a sound; adds its path to the lesson file
+       uv run scripts/record.py [--again] <word> ...  these words; prints the path of each for its lesson file
+A word that already has a sound is left alone, unless --again.
+Needs ffmpeg, and a Gemini API key in GEMINI_API_KEY or ~/.gemini-key. The recogniser is a download of 1.2 GB, once.
 Only the words are sent to Google. A word costs far less than one baht."""
-import argparse, base64, hashlib, json, math, re, subprocess, sys, tempfile, urllib.error, urllib.request
+import argparse, base64, hashlib, json, math, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-HOME, SITE = Path.home(), Path(__file__).resolve().parent.parent
-RECOGNISER = HOME / "thai-lessons/models/thai-check"
+SITE = Path(__file__).resolve().parent.parent
+LESSONS = SITE / "src/data/lessons"
+RECOGNISER, REVISION = "airesearch/wav2vec2-large-xlsr-53-th", "3155938c549b23eee16b1d4b55dcb161b7fe4bcf"
 MODEL, VOICE, STYLE = "gemini-3.8-flash-tts", "Iapetus", "speaking slowly and clearly"
 TAKES = 3
+# More than this in one go is more likely a mistake than a lesson.
+MOST_WORDS = 200
 # How much less likely than what was heard the word may be, per letter. ทำ is heard as ธรรม, which sounds the same.
 # On 110 words of the site it accepted 107, refused all with a wrong first letter, and all but one with a wrong tone mark.
 CLOSE = -0.2
@@ -30,11 +42,12 @@ def letters(text):
     text = re.sub(r"([\u0e00-\u0e45\u0e47-\u0e7f]+)ๆ", r"\1\1", text)
     return re.sub(r"[^\u0e00-\u0e7f]", "", text)
 
-def recorded(node):
-    """The words that have a sound, with its path, wherever they are in a lesson file."""
+def entries(node):
+    """Everything in a lesson file that is a Thai word with a reading: words, times and tips."""
+    if isinstance(node, dict) and "thai" in node:
+        return [node]
     children = node.values() if isinstance(node, dict) else node if isinstance(node, list) else []
-    own = {node["thai"]: node["audio"]} if isinstance(node, dict) and node.get("audio") and "thai" in node else {}
-    return {word: path for child in children for word, path in recorded(child).items()} | own
+    return [entry for child in children for entry in entries(child)]
 
 def record(word, key, path):
     content = {"type": "text", "text": said(word), "annotations": [{"type": "speech_metadata", "style": STYLE}]}
@@ -45,10 +58,15 @@ def record(word, key, path):
         "generation_config": {"speech_config": [{"voice": VOICE}]},
     }
     request = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/interactions", json.dumps(body).encode(), {"x-goog-api-key": key, "Content-Type": "application/json"})
-    try:
-        reply = json.load(urllib.request.urlopen(request, timeout=60))
-    except urllib.error.HTTPError as error:
-        sys.exit(f"STOPPED: Google answered {error.code}. {error.read().decode()[:300].replace(key, '***')}")
+    for wait in (15, 40, None):
+        try:
+            reply = json.load(urllib.request.urlopen(request, timeout=60))
+            break
+        except urllib.error.HTTPError as error:
+            if error.code == 429 and wait:
+                time.sleep(wait)
+                continue
+            sys.exit(f"STOPPED: Google answered {error.code}. {error.read().decode()[:300].replace(key, '***')}")
     sounds = [part for step in reply["steps"] if step["type"] == "model_output" for part in step["content"] if part["type"] == "audio"]
     if sounds:
         path.write_bytes(base64.b64decode(sounds[-1]["data"]))
@@ -63,13 +81,15 @@ def clean(take, path):
 
 def load_recogniser():
     import numpy, torch, warnings
+    from huggingface_hub import snapshot_download
     warnings.filterwarnings("ignore")
     from transformers import Wav2Vec2FeatureExtractor, Wav2Vec2ForCTC
     from transformers.utils import logging
     logging.set_verbosity_error()
-    numbers = json.loads((RECOGNISER / "vocab.json").read_text())
+    files = Path(snapshot_download(RECOGNISER, revision=REVISION, allow_patterns=["config.json", "preprocessor_config.json", "pytorch_model.bin", "vocab.json"]))
+    numbers = json.loads((files / "vocab.json").read_text())
     names = {number: letter for letter, number in numbers.items()}
-    prepare, model = Wav2Vec2FeatureExtractor.from_pretrained(RECOGNISER), Wav2Vec2ForCTC.from_pretrained(RECOGNISER).eval()
+    prepare, model = Wav2Vec2FeatureExtractor.from_pretrained(files), Wav2Vec2ForCTC.from_pretrained(files).eval()
     blank = model.config.pad_token_id
 
     def listen(path, word):
@@ -89,30 +109,16 @@ def load_recogniser():
 
     return listen
 
-if __name__ == "__main__":
-    options = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    options.add_argument("words", nargs="+")
-    options.add_argument("--again", action="store_true", help="replace sounds that are there already")
-    options.add_argument("--to", type=Path, default=SITE / "public", help="folder to save in, for a try")
-    options = options.parse_args()
-
-    key = (HOME / ".gemini-key").read_text().strip()
-    known = {word: path for file in (SITE / "src/data/lessons").glob("*.json") for word, path in recorded(json.loads(file.read_text())).items()}
-    path_of = {word: known.get(word) or f"audio/lessons/{hashlib.sha1(word.encode()).hexdigest()[:12]}.mp3" for word in dict.fromkeys(options.words)}
-    todo = [word for word in path_of if options.again or not (options.to / path_of[word]).exists()]
-    for word in path_of:
-        if word not in todo:
-            print(f"have  {word}  {path_of[word]}")
-    if not todo:
-        sys.exit()
-    (options.to / "audio/lessons").mkdir(parents=True, exist_ok=True)
-
-    with tempfile.TemporaryDirectory() as folder, ThreadPoolExecutor(3) as pool:
-        loading, listen = pool.submit(load_recogniser), None
+def record_all(path_of, key, folder):
+    """Saves a sound for each word under the folder. Returns the words that no take was good enough for."""
+    todo = list(path_of)
+    (folder / "audio/lessons").mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as scratch, ThreadPoolExecutor(3) as pool:
+        loading = pool.submit(load_recogniser)
         for number in range(TAKES):
-            takes = [Path(folder, f"{number}-{place}.wav") for place in range(len(todo))]
+            takes = [Path(scratch, f"{number}-{place}.wav") for place in range(len(todo))]
             made = list(pool.map(lambda job: record(job[0], key, job[1]), zip(todo, takes)))
-            listen, missed = listen or loading.result(), []
+            listen, missed = loading.result(), []
             for word, take, is_made in zip(todo, takes, made):
                 if not is_made:
                     missed.append(word)
@@ -121,7 +127,7 @@ if __name__ == "__main__":
                 clean(take, clip)
                 heard, fit = listen(clip, word)
                 if fit >= CLOSE:
-                    (options.to / path_of[word]).write_bytes(clip.read_bytes())
+                    (folder / path_of[word]).write_bytes(clip.read_bytes())
                     print(f"ok    {word}  {path_of[word]}" + ("" if heard in (letters(word), letters(said(word))) else f"  (heard as {heard})"), flush=True)
                 else:
                     missed.append(word)
@@ -129,5 +135,50 @@ if __name__ == "__main__":
             todo = missed
             if not todo:
                 break
-    if todo:
-        sys.exit(f"NOT SAVED: {', '.join(todo)}. No take was heard as the word.")
+    return todo
+
+if __name__ == "__main__":
+    options = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    options.add_argument("words", nargs="*")
+    options.add_argument("--missing", action="store_true", help="record every lesson word that has no sound")
+    options.add_argument("--list", action="store_true", help="only say what would be recorded")
+    options.add_argument("--again", action="store_true", help="replace sounds that are there already")
+    options.add_argument("--to", type=Path, default=SITE / "public", help="folder to save in, for a try")
+    options = options.parse_args()
+    if options.missing == bool(options.words):
+        sys.exit("Give either words or --missing.")
+
+    texts = {file: file.read_text() for file in sorted(LESSONS.glob("*.json"))}
+    lessons = {file: json.loads(text) for file, text in texts.items()}
+    # A word that still has to be checked is not on the site, so it needs no sound.
+    shown = [entry for lesson in lessons.values() for entry in entries(lesson) if entry.get("sure", True)]
+    known = {entry["thai"]: entry["audio"] for entry in shown if entry.get("audio")}
+    words = [entry["thai"] for entry in shown if not entry.get("audio")] if options.missing else options.words
+    path_of = {word: known.get(word) or f"audio/lessons/{hashlib.sha1(word.encode()).hexdigest()[:12]}.mp3" for word in dict.fromkeys(words)}
+    if options.words and not options.again:
+        for word in [word for word in path_of if (options.to / path_of[word]).exists()]:
+            print(f"have  {word}  {path_of.pop(word)}")
+    if options.list:
+        print("\n".join(path_of))
+    if options.list or not path_of:
+        sys.exit()
+    if len(path_of) > MOST_WORDS:
+        sys.exit(f"STOPPED: {len(path_of)} words at once. The most is {MOST_WORDS}.")
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        try:
+            key = (Path.home() / ".gemini-key").read_text().strip()
+        except FileNotFoundError:
+            sys.exit("STOPPED: no Gemini API key in GEMINI_API_KEY or ~/.gemini-key.")
+
+    missed = record_all(path_of, key, options.to)
+    if options.missing:
+        for file, lesson in lessons.items():
+            for entry in entries(lesson):
+                if entry.get("sure", True) and not entry.get("audio") and entry["thai"] in path_of.keys() - missed:
+                    entry["audio"] = path_of[entry["thai"]]
+            text = json.dumps(lesson, ensure_ascii=False, indent=2) + "\n" * texts[file].endswith("\n")
+            if text != texts[file]:
+                file.write_text(text)
+    if missed:
+        sys.exit(f"NOT SAVED: {', '.join(missed)}. No take was heard as the word.")
