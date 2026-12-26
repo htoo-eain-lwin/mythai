@@ -310,35 +310,40 @@
           "reading": "sôm tam mii rót phèt",
           "en": "Papaya salad tastes spicy.",
           "my": "သင်္ဘောသီးသုပ်က စပ်တယ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/8a6ebc9d104c.mp3"
         },
         {
           "thai": "ผมชอบกินเผ็ด",
           "reading": "phǒm chɔ̂ɔp kin phèt",
           "en": "I like spicy food.",
           "my": "ကျွန်တော် အစပ် ကြိုက်တယ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/09316c29c73e.mp3"
         },
         {
           "thai": "ผมชอบกินหวาน",
           "reading": "phǒm chɔ̂ɔp kin wǎan",
           "en": "I like sweet food.",
           "my": "ကျွန်တော် အချို ကြိုက်တယ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/499f260f109e.mp3"
         },
         {
           "thai": "ผมชอบกินขม",
           "reading": "phǒm chɔ̂ɔp kin khǒm",
           "en": "I like bitter food.",
           "my": "ကျွန်တော် အခါး ကြိုက်တယ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/42a274eea9da.mp3"
         },
         {
           "thai": "ผมชอบกินเค็ม",
           "reading": "phǒm chɔ̂ɔp kin khem",
           "en": "I like salty food.",
           "my": "ကျွန်တော် အငန် ကြိုက်တယ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/609372f1a58c.mp3"
         }
       ]
     },
@@ -357,14 +362,16 @@
           "note": {
             "en": "Often only โล (loo): โลละ (loo lá) = per kilo.",
             "my": "โล (loo) လို့ပဲ ပြောတာ များပါတယ်။ โลละ (loo lá) = တစ်ကီလိုကို။"
-          }
+          },
+          "audio": "audio/lessons/9b9b9939cd8c.mp3"
         },
         {
           "thai": "เงินทอน",
           "reading": "ngən thɔɔn",
           "en": "change (money you get back)",
           "my": "ပြန်အမ်းငွေ",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/ab2a57f7bada.mp3"
         },
         {
           "thai": "พี่ครับ มีมะม่วงมั้ยครับ",
