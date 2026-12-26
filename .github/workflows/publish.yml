@@ -1,0 +1,84 @@
+# Every push to main: record the lesson words that have no sound yet, then build the site and publish it.
+name: Publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Look for words without a sound
+        id: words
+        run: |
+          python3 scripts/record.py --missing --list | tee words.txt
+          echo "count=$(grep -c . words.txt || true)" >> "$GITHUB_OUTPUT"
+          rm words.txt
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        if: steps.words.outputs.count != '0'
+
+      - name: Keep the recogniser between runs
+        if: steps.words.outputs.count != '0'
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/huggingface
+          key: recogniser-3155938c
+
+      - name: Record them
+        id: record
+        if: steps.words.outputs.count != '0'
+        # A word that fails must not hold back the rest. The last step reports it.
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg)
+          uv run scripts/record.py --missing
+
+      - name: Save the new sounds
+        if: steps.words.outputs.count != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/audio src/data/lessons
+          git diff --cached --quiet && exit 0
+          git commit -m "Record the new words"
+          git pull --rebase
+          git push
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          npm ci --no-audit --no-fund
+          npm run lint
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global url."https://x-access-token:${GH_TOKEN}@github.com/".insteadOf "https://github.com/"
+          npm run deploy
+          # A push made with this token may not start a Pages build by itself.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
+
+      - name: Report words that could not be recorded
+        if: steps.record.outcome == 'failure'
+        run: |
+          echo "::error::Published, but some words have no sound yet. See the step 'Record them'."
+          exit 1

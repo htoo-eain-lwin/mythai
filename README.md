@@ -15,7 +15,9 @@ npm run dev
 
 ## Publish it
 
-`npm run deploy` builds the site and pushes it to the `gh-pages` branch, which GitHub Pages serves at <https://htoo-eain-lwin.github.io/mythai/>. Pushing to `main` does not update that site.
+Every push to `main` publishes the site at <https://htoo-eain-lwin.github.io/mythai/>. The job in `.github/workflows/publish.yml` does it on GitHub's computers: it records the lesson words that have no sound yet, saves the sounds to `main`, then runs `npm run deploy`, which builds the site and pushes it to the `gh-pages` branch. It needs a Gemini API key as the repository secret `GEMINI_API_KEY`. Its result is under Actions on GitHub: a red run after "Build and publish" means that the site is up, but a word has no sound.
+
+`npm run deploy` also works from a computer that may push to this repository.
 
 `npm run build` alone builds the site for the root of an address, as Cloudflare Pages needs it: build command `npm run build`, output folder `dist`. A Pages project connected to this repository publishes every push to `main` by itself. Cloudflare's free plan takes 20,000 files per site and 25 MB per file.
 
@@ -61,12 +63,13 @@ The heads of ข ฃ ช ซ ฆ ฑ are drawn as they are written by hand, curl
 
 ## Add a word
 
-1. Record it: `uv run scripts/record.py ฝรั่งเศส`. It takes several words at once, about half a minute for six. It listens to every take, and saves only those heard as the word.
-2. Put the word in a file of `src/data/lessons/`, with the `audio` path that was printed. A reading has a space between syllables and a mark for each tone, such as `má mûuang`.
-3. Give it a place in `src/data/topics.ts`.
-4. `npm run lint`, `npm run build`, look at the page, commit, push to `main`, then `npm run deploy`.
+1. Put the word in a file of `src/data/lessons/`, with `"sure": true` and without `audio`. A reading has a space between syllables and a mark for each tone, such as `má mûuang`.
+2. Give it a place in `src/data/topics.ts`.
+3. `npm run lint` and `npm run build`, then push to `main`. The word gets its sound on GitHub and is live a few minutes later.
 
-`--again` replaces a sound that is wrong, and `--to <folder>` saves somewhere else for a try. A word that is refused three times is not saved: spell it the way it is said in `SAID` in the script, or leave it without a sound.
+To replace a sound that is wrong, remove the word's `audio` line and push.
+
+`scripts/record.py` does the recording. It listens to every take and saves only those heard as the word. A word that is refused three times stays without a sound: spell it the way it is said in `SAID` in the script. On a computer with the key, `uv run scripts/record.py <word> ...` records right away, and `--to <folder>` saves somewhere else for a try.
 
 ## Space
 
