@@ -25,7 +25,7 @@ Every push to `main` publishes the site at <https://htoo-eain-lwin.github.io/myt
 
 ## Count visits
 
-Cloudflare Web Analytics counts the visits to `htoothai.pages.dev`: pages, countries, devices and loading speed, without cookies. The numbers are in the Cloudflare dashboard under Web Analytics. To count another address, add it there as a site and put its code in `src/lib/visits.ts`.
+Cloudflare Web Analytics counts the visits to `htoothai.pages.dev`: pages, countries, devices and loading speed, without cookies. It is turned on in the Cloudflare Pages project, which adds the script when it publishes, so there is nothing for it in the code. The numbers are in the Cloudflare dashboard under Web Analytics. Visits to the GitHub Pages address are not counted.
 
 ## Find your way
 
