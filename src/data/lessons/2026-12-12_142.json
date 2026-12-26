@@ -78,14 +78,10 @@
         {
           "thai": "ป้า",
           "reading": "pâa",
-          "en": "aunt (older than your father or mother)",
+          "en": "aunt (older sister of your father or mother)",
           "my": "ကြီးတော်၊ အဒေါ်ကြီး",
           "audio": "audio/lessons/3805d733e76d.mp3",
-          "sure": false,
-          "note": {
-            "en": "The meaning still needs checking.",
-            "my": "အဓိပ္ပာယ်ကို ထပ်စစ်ဖို့ လိုပါသေးတယ်။"
-          }
+          "sure": true
         }
       ]
     },
