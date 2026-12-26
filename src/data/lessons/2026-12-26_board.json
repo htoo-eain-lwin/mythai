@@ -187,7 +187,8 @@
           "reading": "pàa",
           "en": "forest, jungle",
           "my": "တော",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/01e9087ae5af.mp3"
         },
         {
           "thai": "ปี่",
@@ -205,14 +206,16 @@
           "note": {
             "en": "เป่าปี่ (pàw pìi) = to play the pipe.",
             "my": "เป่าปี่ (pàw pìi) = နှဲမှုတ်တယ်။"
-          }
+          },
+          "audio": "audio/lessons/503bd58f1b65.mp3"
         },
         {
           "thai": "เป้า",
           "reading": "pâw",
           "en": "target",
           "my": "ပစ်မှတ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/df0038bd647d.mp3"
         }
       ]
     }
