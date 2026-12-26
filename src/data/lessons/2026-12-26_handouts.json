@@ -202,7 +202,8 @@
           "reading": "phǒm mây chɔ̂ɔp kin ngɔ́",
           "en": "I don't like eating rambutan.",
           "my": "ကျွန်တော် ကြက်မောက်သီး စားရတာ မကြိုက်ဘူး",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/00f6fd196e7c.mp3"
         },
         {
           "thai": "เพราะว่าเงาะชอบติดฟัน",
@@ -213,7 +214,8 @@
           "note": {
             "en": "Here ชอบ (chɔ̂ɔp) means often, not to like.",
             "my": "ဒီမှာ ชอบ (chɔ̂ɔp) က ကြိုက်တာ မဟုတ်ဘဲ ...တတ်တယ် လို့ ဆိုလိုပါတယ်။"
-          }
+          },
+          "audio": "audio/lessons/1d3c58df5009.mp3"
         }
       ]
     },
@@ -228,49 +230,56 @@
           "reading": "phǒm mây khəəy kin phǒn lá máay chá nít níi",
           "en": "I have never eaten this kind of fruit.",
           "my": "ကျွန်တော် ဒီအသီးမျိုး မစားဖူးဘူး",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/f049e81ee638.mp3"
         },
         {
           "thai": "ผลไม้ชนิดนี้รสชาติเป็นยังไง",
           "reading": "phǒn lá máay chá nít níi rót châat pen yang ngay",
           "en": "What does this kind of fruit taste like?",
           "my": "ဒီအသီးမျိုးက အရသာ ဘယ်လိုလဲ",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/a9ab895a5afe.mp3"
         },
         {
           "thai": "ผลไม้ชนิดนี้มีรสเปรี้ยว",
           "reading": "phǒn lá máay chá nít níi mii rót prîiaw",
           "en": "This kind of fruit tastes sour.",
           "my": "ဒီအသီးမျိုးက ချဉ်တယ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/326c42ade240.mp3"
         },
         {
           "thai": "มะม่วงมีรสเปรี้ยว",
           "reading": "má mûuang mii rót prîiaw",
           "en": "Mango tastes sour.",
           "my": "သရက်သီးက ချဉ်တယ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/c7fd90df7576.mp3"
         },
         {
           "thai": "ทุเรียนมีรสหวานมัน",
           "reading": "thú riian mii rót wǎan man",
           "en": "Durian tastes sweet and rich.",
           "my": "ဒူးရင်းသီးက ချိုဆိမ့်တယ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/1b8fa56326a6.mp3"
         },
         {
           "thai": "ส้มมีรสหวานอมเปรี้ยว",
           "reading": "sôm mii rót wǎan om prîiaw",
           "en": "Orange tastes sweet and a little sour.",
           "my": "လိမ္မော်သီးက ချိုချဉ်အရသာ ရှိတယ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/2b4957b8578f.mp3"
         },
         {
           "thai": "มะขามป้อมมีรสฝาด",
           "reading": "má khǎam pɔ̂m mii rót fàat",
           "en": "Indian gooseberry tastes astringent.",
           "my": "ဆီးဖြူသီးက ဖန်တယ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/ade409eccfc5.mp3"
         }
       ]
     },
@@ -285,14 +294,16 @@
           "reading": "kaa fɛɛ mii rót khǒm",
           "en": "Coffee tastes bitter.",
           "my": "ကော်ဖီက ခါးတယ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/f1235da977a0.mp3"
         },
         {
           "thai": "ส้มตำมีรสเค็ม",
           "reading": "sôm tam mii rót khem",
           "en": "Papaya salad tastes salty.",
           "my": "သင်္ဘောသီးသုပ်က ငန်တယ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/560e23852ec6.mp3"
         },
         {
           "thai": "ส้มตำมีรสเผ็ด",
