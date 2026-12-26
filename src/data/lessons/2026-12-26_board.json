@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-26",
+  "title": {
+    "en": "Words with ต and the tone marks",
+    "my": "ต နဲ့ အသံသင်္ကေတ ပါတဲ့ စကားလုံးများ"
+  },
+  "summary": {
+    "en": "Words from the whiteboard that start with ต and carry a tone mark. ตู้ and ตั๋ว were on it too, and are in earlier lessons.",
+    "my": "ต နဲ့ စပြီး အသံသင်္ကေတ ပါတဲ့ သင်ပုန်းပေါ်က စကားလုံးများ။ ตู้ နဲ့ ตั๋ว လည်း ပါပြီး အရင်သင်ခန်းစာတွေမှာ ရှိပါတယ်။"
+  },
+  "groups": [
+    {
+      "title": {
+        "en": "Words with ต",
+        "my": "ต ပါတဲ့ စကားလုံးများ"
+      },
+      "words": [
+        {
+          "thai": "ตาตี่",
+          "reading": "taa tìi",
+          "en": "narrow eyes",
+          "my": "မျက်လုံးမှေးမှေး",
+          "sure": true,
+          "note": {
+            "en": "ตา (taa) = eye, ตี่ (tìi) = narrow.",
+            "my": "ตา (taa) = မျက်လုံး၊ ตี่ (tìi) = မှေးတယ်။"
+          }
+        },
+        {
+          "thai": "อาตี๋",
+          "reading": "aa tǐi",
+          "en": "young Chinese man, Chinese boy",
+          "my": "တရုတ်ကောင်လေး",
+          "sure": true,
+          "note": {
+            "en": "From Chinese. A way to call a young man of a Chinese family.",
+            "my": "တရုတ်စကားက လာတာပါ။ တရုတ်မိသားစုက လူငယ်လေးကို ခေါ်တဲ့ စကားပါ။"
+          }
+        },
+        {
+          "thai": "ตื๊อ",
+          "reading": "tɨ́ɨ",
+          "en": "to pester, to keep asking",
+          "my": "ဇွတ်ပူဆာတယ်",
+          "sure": true
+        },
+        {
+          "thai": "แต่",
+          "reading": "tɛ̀ɛ",
+          "en": "but",
+          "my": "ဒါပေမဲ့",
+          "sure": true
+        },
+        {
+          "thai": "ต่อ",
+          "reading": "tɔ̀ɔ",
+          "en": "to continue, to join",
+          "my": "ဆက်တယ်",
+          "sure": true,
+          "note": {
+            "en": "After a verb it means to go on: ไปไหนต่อ (pay nǎy tɔ̀ɔ) = Where are you going next?",
+            "my": "ကြိယာနောက်မှာ ဆက်လုပ်တာကို ပြပါတယ်။ ไปไหนต่อ (pay nǎy tɔ̀ɔ) = ပြီးရင် ဘယ်ဆက်သွားမလဲ။"
+          }
+        },
+        {
+          "thai": "เตี้ย",
+          "reading": "tîia",
+          "en": "short (not tall)",
+          "my": "ပုတယ်",
+          "sure": true,
+          "note": {
+            "en": "The opposite of สูง (sǔung) for a person.",
+            "my": "လူအတွက် สูง (sǔung) ရဲ့ ဆန့်ကျင်ဘက်ပါ။"
+          }
+        },
+        {
+          "thai": "ต่ำ",
+          "reading": "tàm",
+          "en": "low",
+          "my": "နိမ့်တယ်",
+          "sure": true
+        },
+        {
+          "thai": "ใต้",
+          "reading": "tâay",
+          "en": "under, below; south",
+          "my": "အောက်မှာ၊ တောင်ဘက်",
+          "sure": true,
+          "note": {
+            "en": "ใต้โต๊ะ (tâay tó) = under the table.",
+            "my": "ใต้โต๊ะ (tâay tó) = စားပွဲအောက်မှာ။"
+          }
+        },
+        {
+          "thai": "เต่า",
+          "reading": "tàw",
+          "en": "turtle, tortoise",
+          "my": "လိပ်",
+          "sure": true
+        }
+      ]
+    }
+  ]
+}

@@ -84,7 +84,8 @@ export const shelves = [
 
 export const topics = shelves.flatMap((shelf) => shelf.topics)
 export const cardsOf = ({ sections }: Topic) => sections.flatMap(({ cards }) => cards)
-export const allCards = topics.flatMap(cardsOf)
+/** Every word once, also when a class day repeats it. */
+export const allCards = [...new Set(topics.flatMap(cardsOf))]
 
 /** Where the topics are, or a topic, one of its sections or its quiz. Sections count from one. */
 export const lessonLink = (screen: Record<string, string> = {}) => ({ pathname: '/lessons', search: `${new URLSearchParams(screen)}` })

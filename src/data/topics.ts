@@ -15,6 +15,21 @@ export type TopicPlan = {
  */
 export const shelves: { id: string; title: Both; topics: TopicPlan[] }[] = [
   {
+    // One topic per class day, named by its date. It shows the whole whiteboard, so it may repeat a word that has a topic already.
+    id: 'classes',
+    title: { en: 'By class day', my: 'အတန်းရက်အလိုက်' },
+    topics: [
+      {
+        id: '2026-12-26',
+        emoji: '📝',
+        title: { en: '26 December 2026', my: '၂၀၂၆ ဒီဇင်ဘာ ၂၆' },
+        sections: [
+          { title: { en: 'Words with ต', my: 'ต ပါတဲ့ စကားလုံးများ' }, words: ['ตาตี่', 'อาตี๋', 'ตื๊อ', 'ตู้', 'แต่', 'ต่อ', 'เตี้ย', 'ตั๋ว', 'ต่ำ', 'ใต้', 'เต่า'] },
+        ],
+      },
+    ],
+  },
+  {
     id: 'talking',
     title: { en: 'Talking', my: 'စကားပြောဖို့' },
     topics: [
