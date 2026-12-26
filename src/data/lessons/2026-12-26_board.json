@@ -1,12 +1,12 @@
 {
   "date": "2026-12-26",
   "title": {
-    "en": "Words with ต and บ and the tone marks",
-    "my": "ต၊ บ နဲ့ အသံသင်္ကေတ ပါတဲ့ စကားလုံးများ"
+    "en": "Words with ต, บ and ป and the tone marks",
+    "my": "ต၊ บ၊ ป နဲ့ အသံသင်္ကေတ ပါတဲ့ စကားလုံးများ"
   },
   "summary": {
-    "en": "Words from two whiteboards, one with ต and one with บ, that carry a tone mark. ตู้ and ตั๋ว were on the first too, and are in earlier lessons.",
-    "my": "အသံသင်္ကေတ ပါတဲ့ သင်ပုန်းနှစ်ခုက စကားလုံးများ၊ တစ်ခုက ต နဲ့၊ တစ်ခုက บ နဲ့။ ตู้ နဲ့ ตั๋ว လည်း ပထမသင်ပုန်းမှာ ပါပြီး အရင်သင်ခန်းစာတွေမှာ ရှိပါတယ်။"
+    "en": "Words from three whiteboards, with ต, with บ and with ป, that carry a tone mark. ตู้, ตั๋ว, ป้า and ปู่ were on them too, and are in earlier lessons.",
+    "my": "အသံသင်္ကေတ ပါတဲ့ သင်ပုန်းသုံးခုက စကားလုံးများ၊ ต နဲ့၊ บ နဲ့၊ ป နဲ့။ ตู้၊ ตั๋ว၊ ป้า နဲ့ ปู่ လည်း ပါပြီး အရင်သင်ခန်းစာတွေမှာ ရှိပါတယ်။"
   },
   "groups": [
     {
@@ -173,6 +173,46 @@
           "my": "ဆွံ့အတယ်",
           "sure": true,
           "audio": "audio/lessons/cfe3126bc8b2.mp3"
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Words with ป",
+        "my": "ป ပါတဲ့ စကားလုံးများ"
+      },
+      "words": [
+        {
+          "thai": "ป่า",
+          "reading": "pàa",
+          "en": "forest, jungle",
+          "my": "တော",
+          "sure": true
+        },
+        {
+          "thai": "ปี่",
+          "reading": "pìi",
+          "en": "pipe, Thai oboe",
+          "my": "နှဲ",
+          "sure": true
+        },
+        {
+          "thai": "เป่า",
+          "reading": "pàw",
+          "en": "to blow",
+          "my": "မှုတ်တယ်",
+          "sure": true,
+          "note": {
+            "en": "เป่าปี่ (pàw pìi) = to play the pipe.",
+            "my": "เป่าปี่ (pàw pìi) = နှဲမှုတ်တယ်။"
+          }
+        },
+        {
+          "thai": "เป้า",
+          "reading": "pâw",
+          "en": "target",
+          "my": "ပစ်မှတ်",
+          "sure": true
         }
       ]
     }
