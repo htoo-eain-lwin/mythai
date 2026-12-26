@@ -1,0 +1,1 @@
+import{g as e,h as t,u as n}from"./index-uO_jhmKu.js";var r=e(),i=({name:e=``,isPlaying:i,onPlay:a})=>{let{t:o}=t();return r.jsx(`button`,{type:`button`,"aria-label":`${o(`play`)} ${e}`.trim(),onClick:a,className:`tile icon-button ${i?`animate-pop bg-ink text-white`:`bg-rule text-ink`}`,children:r.jsx(n,{className:`size-6`})})};export{i as t};
