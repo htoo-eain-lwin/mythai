@@ -1,0 +1,547 @@
+{
+  "date": "2026-12-26",
+  "title": {
+    "en": "Tastes, buying fruit and ordering drinks",
+    "my": "အရသာ၊ အသီးဝယ်တာ နဲ့ သောက်စရာ မှာတာ"
+  },
+  "summary": {
+    "en": "Three handouts of one class: sentences about tastes and fruit, a talk with a fruit seller, and how to order a drink and say how sweet it should be. Numbers are written out, as they are said.",
+    "my": "အတန်းတစ်ခုရဲ့ စာရွက်သုံးရွက်၊ အရသာ နဲ့ အသီးအကြောင်း ဝါကျများ၊ အသီးသည်နဲ့ စကားပြော၊ သောက်စရာ မှာနည်း နဲ့ အချိုအဆင့် ပြောနည်း။ ဂဏန်းတွေကို ပြောတဲ့အတိုင်း စာလုံးနဲ့ ရေးထားပါတယ်။"
+  },
+  "groups": [
+    {
+      "title": {
+        "en": "Tastes",
+        "my": "အရသာများ"
+      },
+      "words": [
+        {
+          "thai": "รสชาติ",
+          "reading": "rót châat",
+          "en": "taste, flavour",
+          "my": "အရသာ",
+          "sure": true
+        },
+        {
+          "thai": "รส",
+          "reading": "rót",
+          "en": "taste",
+          "my": "အရသာ",
+          "sure": true,
+          "note": {
+            "en": "The short form of รสชาติ. มีรส (mii rót) + a taste = it tastes ...",
+            "my": "รสชาติ ရဲ့ အတိုပါ။ มีรส (mii rót) + အရသာ = ... အရသာ ရှိတယ်။"
+          }
+        },
+        {
+          "thai": "เค็ม",
+          "reading": "khem",
+          "en": "salty",
+          "my": "ငန်တယ်",
+          "sure": true
+        },
+        {
+          "thai": "ขม",
+          "reading": "khǒm",
+          "en": "bitter",
+          "my": "ခါးတယ်",
+          "sure": true
+        },
+        {
+          "thai": "เผ็ด",
+          "reading": "phèt",
+          "en": "spicy, hot",
+          "my": "စပ်တယ်",
+          "sure": true
+        },
+        {
+          "thai": "ฝาด",
+          "reading": "fàat",
+          "en": "astringent (it dries the mouth)",
+          "my": "ဖန်တယ်",
+          "sure": true
+        },
+        {
+          "thai": "มัน",
+          "reading": "man",
+          "en": "rich, creamy",
+          "my": "ဆိမ့်တယ်",
+          "sure": true,
+          "note": {
+            "en": "หวานมัน (wǎan man) = sweet and rich, as durian is.",
+            "my": "หวานมัน (wǎan man) = ချိုဆိမ့်တယ်၊ ဒူးရင်းသီးလိုပါ။"
+          }
+        },
+        {
+          "thai": "หวานอมเปรี้ยว",
+          "reading": "wǎan om prîiaw",
+          "en": "sweet and a little sour",
+          "my": "ချိုချဉ်",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Smells and reasons",
+        "my": "အနံ့ နဲ့ အကြောင်းပြချက်"
+      },
+      "words": [
+        {
+          "thai": "กลิ่น",
+          "reading": "klìn",
+          "en": "smell",
+          "my": "အနံ့",
+          "sure": true
+        },
+        {
+          "thai": "เหม็น",
+          "reading": "měn",
+          "en": "to stink, bad-smelling",
+          "my": "နံတယ်",
+          "sure": true
+        },
+        {
+          "thai": "ติดฟัน",
+          "reading": "tìt fan",
+          "en": "to stick to the teeth",
+          "my": "သွားမှာ ကပ်တယ်",
+          "sure": true,
+          "note": {
+            "en": "ติด (tìt) = to stick, ฟัน (fan) = tooth.",
+            "my": "ติด (tìt) = ကပ်တယ်၊ ฟัน (fan) = သွား။"
+          }
+        },
+        {
+          "thai": "ชนิด",
+          "reading": "chá nít",
+          "en": "kind, type",
+          "my": "အမျိုးအစား",
+          "sure": true,
+          "note": {
+            "en": "ผลไม้ชนิดนี้ (phǒn lá máay chá nít níi) = this kind of fruit.",
+            "my": "ผลไม้ชนิดนี้ (phǒn lá máay chá nít níi) = ဒီအသီးမျိုး။"
+          }
+        },
+        {
+          "thai": "เพราะว่า",
+          "reading": "phrɔ́ wâa",
+          "en": "because",
+          "my": "ဘာလို့လဲဆိုတော့",
+          "sure": true
+        },
+        {
+          "thai": "ส้มตำ",
+          "reading": "sôm tam",
+          "en": "papaya salad",
+          "my": "သင်္ဘောသီးသုပ်",
+          "sure": true
+        },
+        {
+          "thai": "กาแฟ",
+          "reading": "kaa fɛɛ",
+          "en": "coffee",
+          "my": "ကော်ဖီ",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "I like it, because…",
+        "my": "ကြိုက်တယ်၊ ဘာလို့လဲဆိုတော့"
+      },
+      "words": [
+        {
+          "thai": "ผมชอบกินแตงโมครับ",
+          "reading": "phǒm chɔ̂ɔp kin tɛɛng moo khráp",
+          "en": "I like eating watermelon.",
+          "my": "ကျွန်တော် ဖရဲသီး စားရတာ ကြိုက်ပါတယ်",
+          "sure": true
+        },
+        {
+          "thai": "เพราะว่าแตงโมมีรสหวาน",
+          "reading": "phrɔ́ wâa tɛɛng moo mii rót wǎan",
+          "en": "Because watermelon tastes sweet.",
+          "my": "ဘာလို့လဲဆိုတော့ ဖရဲသီးက ချိုလို့ပါ",
+          "sure": true
+        },
+        {
+          "thai": "ผมไม่ชอบกินทุเรียน",
+          "reading": "phǒm mây chɔ̂ɔp kin thú riian",
+          "en": "I don't like eating durian.",
+          "my": "ကျွန်တော် ဒူးရင်းသီး စားရတာ မကြိုက်ဘူး",
+          "sure": true
+        },
+        {
+          "thai": "เพราะว่าทุเรียนมีกลิ่นเหม็น",
+          "reading": "phrɔ́ wâa thú riian mii klìn měn",
+          "en": "Because durian smells bad.",
+          "my": "ဘာလို့လဲဆိုတော့ ဒူးရင်းသီးက နံလို့ပါ",
+          "sure": true
+        },
+        {
+          "thai": "ผมไม่ชอบกินเงาะ",
+          "reading": "phǒm mây chɔ̂ɔp kin ngɔ́",
+          "en": "I don't like eating rambutan.",
+          "my": "ကျွန်တော် ကြက်မောက်သီး စားရတာ မကြိုက်ဘူး",
+          "sure": true
+        },
+        {
+          "thai": "เพราะว่าเงาะชอบติดฟัน",
+          "reading": "phrɔ́ wâa ngɔ́ chɔ̂ɔp tìt fan",
+          "en": "Because rambutan often sticks to the teeth.",
+          "my": "ဘာလို့လဲဆိုတော့ ကြက်မောက်သီးက သွားမှာ ကပ်တတ်လို့ပါ",
+          "sure": true,
+          "note": {
+            "en": "Here ชอบ (chɔ̂ɔp) means often, not to like.",
+            "my": "ဒီမှာ ชอบ (chɔ̂ɔp) က ကြိုက်တာ မဟုတ်ဘဲ ...တတ်တယ် လို့ ဆိုလိုပါတယ်။"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "How does this fruit taste?",
+        "my": "ဒီအသီး အရသာ ဘယ်လိုလဲ"
+      },
+      "words": [
+        {
+          "thai": "ผมไม่เคยกินผลไม้ชนิดนี้",
+          "reading": "phǒm mây khəəy kin phǒn lá máay chá nít níi",
+          "en": "I have never eaten this kind of fruit.",
+          "my": "ကျွန်တော် ဒီအသီးမျိုး မစားဖူးဘူး",
+          "sure": true
+        },
+        {
+          "thai": "ผลไม้ชนิดนี้รสชาติเป็นยังไง",
+          "reading": "phǒn lá máay chá nít níi rót châat pen yang ngay",
+          "en": "What does this kind of fruit taste like?",
+          "my": "ဒီအသီးမျိုးက အရသာ ဘယ်လိုလဲ",
+          "sure": true
+        },
+        {
+          "thai": "ผลไม้ชนิดนี้มีรสเปรี้ยว",
+          "reading": "phǒn lá máay chá nít níi mii rót prîiaw",
+          "en": "This kind of fruit tastes sour.",
+          "my": "ဒီအသီးမျိုးက ချဉ်တယ်",
+          "sure": true
+        },
+        {
+          "thai": "มะม่วงมีรสเปรี้ยว",
+          "reading": "má mûuang mii rót prîiaw",
+          "en": "Mango tastes sour.",
+          "my": "သရက်သီးက ချဉ်တယ်",
+          "sure": true
+        },
+        {
+          "thai": "ทุเรียนมีรสหวานมัน",
+          "reading": "thú riian mii rót wǎan man",
+          "en": "Durian tastes sweet and rich.",
+          "my": "ဒူးရင်းသီးက ချိုဆိမ့်တယ်",
+          "sure": true
+        },
+        {
+          "thai": "ส้มมีรสหวานอมเปรี้ยว",
+          "reading": "sôm mii rót wǎan om prîiaw",
+          "en": "Orange tastes sweet and a little sour.",
+          "my": "လိမ္မော်သီးက ချိုချဉ်အရသာ ရှိတယ်",
+          "sure": true
+        },
+        {
+          "thai": "มะขามป้อมมีรสฝาด",
+          "reading": "má khǎam pɔ̂m mii rót fàat",
+          "en": "Indian gooseberry tastes astringent.",
+          "my": "ဆီးဖြူသီးက ဖန်တယ်",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Bitter, salty, spicy",
+        "my": "ခါးတယ်၊ ငန်တယ်၊ စပ်တယ်"
+      },
+      "words": [
+        {
+          "thai": "กาแฟมีรสขม",
+          "reading": "kaa fɛɛ mii rót khǒm",
+          "en": "Coffee tastes bitter.",
+          "my": "ကော်ဖီက ခါးတယ်",
+          "sure": true
+        },
+        {
+          "thai": "ส้มตำมีรสเค็ม",
+          "reading": "sôm tam mii rót khem",
+          "en": "Papaya salad tastes salty.",
+          "my": "သင်္ဘောသီးသုပ်က ငန်တယ်",
+          "sure": true
+        },
+        {
+          "thai": "ส้มตำมีรสเผ็ด",
+          "reading": "sôm tam mii rót phèt",
+          "en": "Papaya salad tastes spicy.",
+          "my": "သင်္ဘောသီးသုပ်က စပ်တယ်",
+          "sure": true
+        },
+        {
+          "thai": "ผมชอบกินเผ็ด",
+          "reading": "phǒm chɔ̂ɔp kin phèt",
+          "en": "I like spicy food.",
+          "my": "ကျွန်တော် အစပ် ကြိုက်တယ်",
+          "sure": true
+        },
+        {
+          "thai": "ผมชอบกินหวาน",
+          "reading": "phǒm chɔ̂ɔp kin wǎan",
+          "en": "I like sweet food.",
+          "my": "ကျွန်တော် အချို ကြိုက်တယ်",
+          "sure": true
+        },
+        {
+          "thai": "ผมชอบกินขม",
+          "reading": "phǒm chɔ̂ɔp kin khǒm",
+          "en": "I like bitter food.",
+          "my": "ကျွန်တော် အခါး ကြိုက်တယ်",
+          "sure": true
+        },
+        {
+          "thai": "ผมชอบกินเค็ม",
+          "reading": "phǒm chɔ̂ɔp kin khem",
+          "en": "I like salty food.",
+          "my": "ကျွန်တော် အငန် ကြိုက်တယ်",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Buying fruit at the market",
+        "my": "ဈေးမှာ အသီးဝယ်တာ"
+      },
+      "words": [
+        {
+          "thai": "กิโล",
+          "reading": "kì loo",
+          "en": "kilo",
+          "my": "ကီလို",
+          "sure": true,
+          "note": {
+            "en": "Often only โล (loo): โลละ (loo lá) = per kilo.",
+            "my": "โล (loo) လို့ပဲ ပြောတာ များပါတယ်။ โลละ (loo lá) = တစ်ကီလိုကို။"
+          }
+        },
+        {
+          "thai": "เงินทอน",
+          "reading": "ngən thɔɔn",
+          "en": "change (money you get back)",
+          "my": "ပြန်အမ်းငွေ",
+          "sure": true
+        },
+        {
+          "thai": "พี่ครับ มีมะม่วงมั้ยครับ",
+          "reading": "phîi khráp mii má mûuang máy khráp",
+          "en": "Excuse me, do you have mangoes?",
+          "my": "အစ်မရေ၊ သရက်သီး ရှိလားခင်ဗျာ",
+          "sure": true,
+          "note": {
+            "en": "พี่ (phîi) = older brother or sister. It is a polite way to call a seller.",
+            "my": "พี่ (phîi) = အစ်ကို၊ အစ်မ။ ဈေးသည်ကို ယဉ်ယဉ်ကျေးကျေး ခေါ်တာပါ။"
+          }
+        },
+        {
+          "thai": "มีค่ะ เอากี่กิโลคะ",
+          "reading": "mii khâ aw kìi kì loo khá",
+          "en": "Yes, I do. How many kilos would you like?",
+          "my": "ရှိပါတယ်ရှင့်။ ဘယ်နှကီလို ယူမလဲရှင်",
+          "sure": true
+        },
+        {
+          "thai": "โลละเท่าไหร่ครับ",
+          "reading": "loo lá thâw rày khráp",
+          "en": "How much is it per kilo?",
+          "my": "တစ်ကီလို ဘယ်လောက်လဲခင်ဗျာ",
+          "sure": true
+        },
+        {
+          "thai": "โลละห้าสิบบาทค่ะ",
+          "reading": "loo lá hâa sìp bàat khâ",
+          "en": "50 baht per kilo.",
+          "my": "တစ်ကီလို ၅၀ ဘတ်ပါရှင့်",
+          "sure": true
+        },
+        {
+          "thai": "ผมเอามะม่วงหนึ่งกิโลครับ",
+          "reading": "phǒm aw má mûuang nɨ̀ng kì loo khráp",
+          "en": "I'll take one kilo of mangoes.",
+          "my": "ကျွန်တော် သရက်သီး တစ်ကီလို ယူမယ်ခင်ဗျာ",
+          "sure": true
+        },
+        {
+          "thai": "ได้ค่ะ นี่ค่ะมะม่วง",
+          "reading": "dâay khâ nîi khâ má mûuang",
+          "en": "Sure. Here are your mangoes.",
+          "my": "ရပါတယ်ရှင့်။ ဒီမှာ သရက်သီးပါ",
+          "sure": true
+        },
+        {
+          "thai": "นี่ครับ หนึ่งร้อยบาท",
+          "reading": "nîi khráp nɨ̀ng rɔ́ɔy bàat",
+          "en": "Here you are, 100 baht.",
+          "my": "ဒီမှာပါခင်ဗျာ၊ ဘတ် ၁၀၀",
+          "sure": true
+        },
+        {
+          "thai": "เงินทอนห้าสิบค่ะ ขอบคุณนะคะ",
+          "reading": "ngən thɔɔn hâa sìp khâ khɔ̀ɔp khun ná khá",
+          "en": "Your change is 50 baht. Thank you.",
+          "my": "ပြန်အမ်းငွေ ၅၀ ဘတ်ပါရှင့်။ ကျေးဇူးတင်ပါတယ်နော်",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Drinks and how sweet",
+        "my": "သောက်စရာ နဲ့ အချိုအဆင့်"
+      },
+      "words": [
+        {
+          "thai": "สั่ง",
+          "reading": "sàng",
+          "en": "to order",
+          "my": "မှာတယ်",
+          "sure": true
+        },
+        {
+          "thai": "เครื่องดื่ม",
+          "reading": "khrɨ̂ɨang dɨ̀ɨm",
+          "en": "drink, beverage",
+          "my": "သောက်စရာ၊ အဖျော်ယမကာ",
+          "sure": true
+        },
+        {
+          "thai": "น้ำแตงโม",
+          "reading": "náam tɛɛng moo",
+          "en": "watermelon juice",
+          "my": "ဖရဲသီးဖျော်ရည်",
+          "sure": true,
+          "note": {
+            "en": "น้ำ (náam) before a fruit makes its juice.",
+            "my": "အသီးရှေ့မှာ น้ำ (náam) ထည့်ရင် ဖျော်ရည် ဖြစ်ပါတယ်။"
+          }
+        },
+        {
+          "thai": "น้ำมะม่วง",
+          "reading": "náam má mûuang",
+          "en": "mango juice",
+          "my": "သရက်သီးဖျော်ရည်",
+          "sure": true
+        },
+        {
+          "thai": "ปั่น",
+          "reading": "pàn",
+          "en": "to blend; blended with ice",
+          "my": "ကြိတ်ဖျော်တယ်",
+          "sure": true,
+          "note": {
+            "en": "After a juice it makes a smoothie: น้ำมะพร้าวปั่น (náam má phráaw pàn) = coconut smoothie.",
+            "my": "ဖျော်ရည်နောက်မှာ ထည့်ရင် ရေခဲနဲ့ ကြိတ်ဖျော်ထားတာပါ။ น้ำมะพร้าวปั่น (náam má phráaw pàn) = အုန်းသီးကြိတ်ဖျော်ရည်။"
+          }
+        },
+        {
+          "thai": "ระดับความหวาน",
+          "reading": "rá dàp khwaam wǎan",
+          "en": "sweetness level",
+          "my": "အချိုအဆင့်",
+          "sure": true
+        },
+        {
+          "thai": "หวานปกติ",
+          "reading": "wǎan pòk kà tì",
+          "en": "normal sweetness",
+          "my": "ပုံမှန်အချို",
+          "sure": true
+        },
+        {
+          "thai": "หวานน้อย",
+          "reading": "wǎan nɔ́ɔy",
+          "en": "less sweet",
+          "my": "အချိုလျှော့",
+          "sure": true
+        },
+        {
+          "thai": "หวานมาก",
+          "reading": "wǎan mâak",
+          "en": "very sweet",
+          "my": "အချိုများများ",
+          "sure": true
+        },
+        {
+          "thai": "ไม่หวาน",
+          "reading": "mây wǎan",
+          "en": "not sweet, no sugar",
+          "my": "မချိုဘူး၊ သကြားမထည့်ဘူး",
+          "sure": true
+        },
+        {
+          "thai": "หวานยี่สิบห้าเปอร์เซ็นต์",
+          "reading": "wǎan yîi sìp hâa pəə sen",
+          "en": "25 percent sweet",
+          "my": "အချို ၂၅ ရာခိုင်နှုန်း",
+          "sure": true
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Ordering a drink",
+        "my": "သောက်စရာ မှာတာ"
+      },
+      "words": [
+        {
+          "thai": "ผมขอน้ำแตงโมหนึ่งแก้วครับ",
+          "reading": "phǒm khɔ̌ɔ náam tɛɛng moo nɨ̀ng kɛ̂ɛw khráp",
+          "en": "May I have a glass of watermelon juice? (a man speaking)",
+          "my": "ဖရဲသီးဖျော်ရည် တစ်ခွက် ပေးပါခင်ဗျာ",
+          "sure": true
+        },
+        {
+          "thai": "ฉันขอน้ำมะม่วงหนึ่งแก้วค่ะ",
+          "reading": "chán khɔ̌ɔ náam má mûuang nɨ̀ng kɛ̂ɛw khâ",
+          "en": "May I have a glass of mango juice? (a woman speaking)",
+          "my": "သရက်သီးဖျော်ရည် တစ်ခွက် ပေးပါရှင့်",
+          "sure": true
+        },
+        {
+          "thai": "ผมขอน้ำแตงโม หวานปกติ หนึ่งแก้วครับ",
+          "reading": "phǒm khɔ̌ɔ náam tɛɛng moo wǎan pòk kà tì nɨ̀ng kɛ̂ɛw khráp",
+          "en": "May I have a glass of watermelon juice, normal sweetness?",
+          "my": "ဖရဲသီးဖျော်ရည် ပုံမှန်အချို တစ်ခွက် ပေးပါခင်ဗျာ",
+          "sure": true
+        },
+        {
+          "thai": "ฉันขอน้ำมะม่วง หวานน้อย หนึ่งแก้วค่ะ",
+          "reading": "chán khɔ̌ɔ náam má mûuang wǎan nɔ́ɔy nɨ̀ng kɛ̂ɛw khâ",
+          "en": "May I have a glass of mango juice, less sweet?",
+          "my": "သရက်သီးဖျော်ရည် အချိုလျှော့ တစ်ခွက် ပေးပါရှင့်",
+          "sure": true
+        },
+        {
+          "thai": "ผมเอาน้ำมะพร้าวปั่นหนึ่งแก้วครับ",
+          "reading": "phǒm aw náam má phráaw pàn nɨ̀ng kɛ̂ɛw khráp",
+          "en": "I'll have a coconut smoothie.",
+          "my": "ကျွန်တော် အုန်းသီးကြိတ်ဖျော်ရည် တစ်ခွက် ယူမယ်ခင်ဗျာ",
+          "sure": true
+        },
+        {
+          "thai": "ฉันเอาน้ำอะโวคาโดปั่นหนึ่งแก้วค่ะ",
+          "reading": "chán aw náam à woo khaa dôo pàn nɨ̀ng kɛ̂ɛw khâ",
+          "en": "I'll have an avocado smoothie.",
+          "my": "ကျွန်မ ထောပတ်သီးကြိတ်ဖျော်ရည် တစ်ခွက် ယူမယ်ရှင့်",
+          "sure": true
+        }
+      ]
+    }
+  ]
+}
