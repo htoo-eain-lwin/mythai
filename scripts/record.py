@@ -17,7 +17,7 @@ Usage: uv run scripts/record.py --missing             every lesson word without 
 A word that already has a sound is left alone, unless --again.
 Needs ffmpeg, and a Gemini API key in GEMINI_API_KEY or ~/.gemini-key. The recogniser is a download of 1.2 GB, once.
 Only the words are sent to Google. A word costs far less than one baht."""
-import argparse, base64, hashlib, json, math, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
+import argparse, base64, hashlib, json, math, os, re, subprocess, sys, tempfile, threading, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -26,6 +26,8 @@ LESSONS = SITE / "src/data/lessons"
 RECOGNISER, REVISION = "airesearch/wav2vec2-large-xlsr-53-th", "3155938c549b23eee16b1d4b55dcb161b7fe4bcf"
 MODEL, VOICE, STYLE = "gemini-3.8-flash-tts", "Iapetus", "speaking slowly and clearly"
 TAKES = 3
+# Seconds from one request to the next. Google's first tier allows 10 requests a minute, and 100 a day.
+EVERY = 7
 # More than this in one go is more likely a mistake than a lesson.
 MOST_WORDS = 200
 # How much less likely than what was heard the word may be, per letter. ทำ is heard as ธรรม, which sounds the same.
@@ -50,6 +52,17 @@ def entries(node):
     children = node.values() if isinstance(node, dict) else node if isinstance(node, list) else []
     return [entry for child in children for entry in entries(child)]
 
+class Stopped(Exception):
+    """Google does not answer any more."""
+
+turn, last, stopped = threading.Lock(), [-math.inf], []
+
+def wait_turn():
+    """Lets one request through at a time, so that they stay under Google's limit per minute."""
+    with turn:
+        time.sleep(max(0, last[0] + EVERY - time.monotonic()))
+        last[0] = time.monotonic()
+
 def record(word, key, path):
     content = {"type": "text", "text": said(word), "annotations": [{"type": "speech_metadata", "style": STYLE}]}
     body = {
@@ -59,15 +72,22 @@ def record(word, key, path):
         "generation_config": {"speech_config": [{"voice": VOICE}]},
     }
     request = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/interactions", json.dumps(body).encode(), {"x-goog-api-key": key, "Content-Type": "application/json"})
-    for wait in (15, 40, None):
+    for wait in (30, 65, None):
+        if not stopped:
+            wait_turn()
+        if stopped:
+            raise Stopped(stopped[0])
         try:
             reply = json.load(urllib.request.urlopen(request, timeout=60))
             break
         except urllib.error.HTTPError as error:
-            if error.code == 429 and wait:
+            why = error.read().decode()[:300].replace(key, "***")
+            # Waiting helps against the limit per minute, not against the one per day.
+            if error.code == 429 and wait and "per day" not in why:
                 time.sleep(wait)
                 continue
-            sys.exit(f"STOPPED: Google answered {error.code}. {error.read().decode()[:300].replace(key, '***')}")
+            stopped.append(f"STOPPED: Google answered {error.code}. {why}")
+            raise Stopped(stopped[0])
     sounds = [part for step in reply["steps"] if step["type"] == "model_output" for part in step["content"] if part["type"] == "audio"]
     if sounds:
         path.write_bytes(base64.b64decode(sounds[-1]["data"]))
@@ -118,9 +138,14 @@ def record_all(path_of, key, folder, kept):
         loading = pool.submit(load_recogniser)
         for number in range(TAKES):
             takes = [Path(scratch, f"{number}-{place}.wav") for place in range(len(todo))]
-            made = list(pool.map(lambda job: record(job[0], key, job[1]), zip(todo, takes)))
+            jobs = [pool.submit(record, word, key, take) for word, take in zip(todo, takes)]
             listen, missed = loading.result(), []
-            for word, take, is_made in zip(todo, takes, made):
+            for word, take, job in zip(todo, takes, jobs):
+                try:
+                    is_made = job.result()
+                except Stopped:
+                    # The takes that Google did answer are still listened to.
+                    is_made = False
                 if not is_made:
                     missed.append(word)
                     continue
@@ -135,6 +160,8 @@ def record_all(path_of, key, folder, kept):
                     missed.append(word)
                     print(f"take {number + 1} of {word} was heard as {heard}", flush=True)
             todo = missed
+            if stopped:
+                sys.exit(stopped[0])
             if not todo:
                 break
 
