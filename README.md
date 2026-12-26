@@ -23,6 +23,10 @@ Every push to `main` publishes the site at <https://htoo-eain-lwin.github.io/myt
 
 `npm run build` writes the site to `dist/`. It copies `index.html` to one file per page, because GitHub Pages only serves files that exist; a new page needs adding to that list in `package.json`.
 
+## Count visits
+
+Cloudflare Web Analytics counts the visits to `htoothai.pages.dev`: pages, countries, devices and loading speed, without cookies. The numbers are in the Cloudflare dashboard under Web Analytics. To count another address, add it there as a site and put its code in `src/lib/visits.ts`.
+
 ## Find your way
 
 - `src/data/` holds what is taught, and where each sound file is. `src/data/text.ts` holds every other text on the pages, in both languages.
