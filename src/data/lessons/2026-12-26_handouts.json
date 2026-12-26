@@ -20,7 +20,8 @@
           "reading": "rót châat",
           "en": "taste, flavour",
           "my": "အရသာ",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/a432c5a8ab12.mp3"
         },
         {
           "thai": "รส",
@@ -38,21 +39,24 @@
           "reading": "khem",
           "en": "salty",
           "my": "ငန်တယ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/dd205dac226f.mp3"
         },
         {
           "thai": "ขม",
           "reading": "khǒm",
           "en": "bitter",
           "my": "ခါးတယ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/ec1c698ec467.mp3"
         },
         {
           "thai": "เผ็ด",
           "reading": "phèt",
           "en": "spicy, hot",
           "my": "စပ်တယ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/f29312f51251.mp3"
         },
         {
           "thai": "ฝาด",
@@ -70,14 +74,16 @@
           "note": {
             "en": "หวานมัน (wǎan man) = sweet and rich, as durian is.",
             "my": "หวานมัน (wǎan man) = ချိုဆိမ့်တယ်၊ ဒူးရင်းသီးလိုပါ။"
-          }
+          },
+          "audio": "audio/lessons/f41d0965c8f6.mp3"
         },
         {
           "thai": "หวานอมเปรี้ยว",
           "reading": "wǎan om prîiaw",
           "en": "sweet and a little sour",
           "my": "ချိုချဉ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/62775d936d92.mp3"
         }
       ]
     },
@@ -92,14 +98,16 @@
           "reading": "klìn",
           "en": "smell",
           "my": "အနံ့",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/f499d1c13332.mp3"
         },
         {
           "thai": "เหม็น",
           "reading": "měn",
           "en": "to stink, bad-smelling",
           "my": "နံတယ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/f37aa8793d47.mp3"
         },
         {
           "thai": "ติดฟัน",
@@ -110,7 +118,8 @@
           "note": {
             "en": "ติด (tìt) = to stick, ฟัน (fan) = tooth.",
             "my": "ติด (tìt) = ကပ်တယ်၊ ฟัน (fan) = သွား။"
-          }
+          },
+          "audio": "audio/lessons/85f38b665378.mp3"
         },
         {
           "thai": "ชนิด",
@@ -121,28 +130,32 @@
           "note": {
             "en": "ผลไม้ชนิดนี้ (phǒn lá máay chá nít níi) = this kind of fruit.",
             "my": "ผลไม้ชนิดนี้ (phǒn lá máay chá nít níi) = ဒီအသီးမျိုး။"
-          }
+          },
+          "audio": "audio/lessons/3cea984d73f2.mp3"
         },
         {
           "thai": "เพราะว่า",
           "reading": "phrɔ́ wâa",
           "en": "because",
           "my": "ဘာလို့လဲဆိုတော့",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/dd61d082841c.mp3"
         },
         {
           "thai": "ส้มตำ",
           "reading": "sôm tam",
           "en": "papaya salad",
           "my": "သင်္ဘောသီးသုပ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/1583e4d9ab7d.mp3"
         },
         {
           "thai": "กาแฟ",
           "reading": "kaa fɛɛ",
           "en": "coffee",
           "my": "ကော်ဖီ",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/60726f774034.mp3"
         }
       ]
     },
@@ -157,28 +170,32 @@
           "reading": "phǒm chɔ̂ɔp kin tɛɛng moo khráp",
           "en": "I like eating watermelon.",
           "my": "ကျွန်တော် ဖရဲသီး စားရတာ ကြိုက်ပါတယ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/badb0d458e5a.mp3"
         },
         {
           "thai": "เพราะว่าแตงโมมีรสหวาน",
           "reading": "phrɔ́ wâa tɛɛng moo mii rót wǎan",
           "en": "Because watermelon tastes sweet.",
           "my": "ဘာလို့လဲဆိုတော့ ဖရဲသီးက ချိုလို့ပါ",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/7b81a138be13.mp3"
         },
         {
           "thai": "ผมไม่ชอบกินทุเรียน",
           "reading": "phǒm mây chɔ̂ɔp kin thú riian",
           "en": "I don't like eating durian.",
           "my": "ကျွန်တော် ဒူးရင်းသီး စားရတာ မကြိုက်ဘူး",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/30df995b4c2f.mp3"
         },
         {
           "thai": "เพราะว่าทุเรียนมีกลิ่นเหม็น",
           "reading": "phrɔ́ wâa thú riian mii klìn měn",
           "en": "Because durian smells bad.",
           "my": "ဘာလို့လဲဆိုတော့ ဒူးရင်းသီးက နံလို့ပါ",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/80f17f45bccb.mp3"
         },
         {
           "thai": "ผมไม่ชอบกินเงาะ",
