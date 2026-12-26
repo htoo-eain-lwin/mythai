@@ -24,7 +24,8 @@
           "note": {
             "en": "ตา (taa) = eye, ตี่ (tìi) = narrow.",
             "my": "ตา (taa) = မျက်လုံး၊ ตี่ (tìi) = မှေးတယ်။"
-          }
+          },
+          "audio": "audio/lessons/df02c3f36503.mp3"
         },
         {
           "thai": "อาตี๋",
@@ -35,7 +36,8 @@
           "note": {
             "en": "From Chinese. A way to call a young man of a Chinese family.",
             "my": "တရုတ်စကားက လာတာပါ။ တရုတ်မိသားစုက လူငယ်လေးကို ခေါ်တဲ့ စကားပါ။"
-          }
+          },
+          "audio": "audio/lessons/9522760927d7.mp3"
         },
         {
           "thai": "ตื๊อ",
@@ -49,7 +51,8 @@
           "reading": "tɛ̀ɛ",
           "en": "but",
           "my": "ဒါပေမဲ့",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/0044f89f2117.mp3"
         },
         {
           "thai": "ต่อ",
@@ -60,7 +63,8 @@
           "note": {
             "en": "After a verb it means to go on: ไปไหนต่อ (pay nǎy tɔ̀ɔ) = Where are you going next?",
             "my": "ကြိယာနောက်မှာ ဆက်လုပ်တာကို ပြပါတယ်။ ไปไหนต่อ (pay nǎy tɔ̀ɔ) = ပြီးရင် ဘယ်ဆက်သွားမလဲ။"
-          }
+          },
+          "audio": "audio/lessons/36484dd06f15.mp3"
         },
         {
           "thai": "เตี้ย",
@@ -71,14 +75,16 @@
           "note": {
             "en": "The opposite of สูง (sǔung) for a person.",
             "my": "လူအတွက် สูง (sǔung) ရဲ့ ဆန့်ကျင်ဘက်ပါ။"
-          }
+          },
+          "audio": "audio/lessons/dc086870d9f3.mp3"
         },
         {
           "thai": "ต่ำ",
           "reading": "tàm",
           "en": "low",
           "my": "နိမ့်တယ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/5cf5500cd81a.mp3"
         },
         {
           "thai": "ใต้",
@@ -96,7 +102,8 @@
           "reading": "tàw",
           "en": "turtle, tortoise",
           "my": "လိပ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/8478ebe5a8f7.mp3"
         }
       ]
     }
