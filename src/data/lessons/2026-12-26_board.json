@@ -123,7 +123,8 @@
           "note": {
             "en": "ไอ้ (ây) before a word makes a rude name for a man. บ้า (bâa) = crazy.",
             "my": "စကားလုံးရှေ့မှာ ไอ้ (ây) ထည့်ရင် ယောက်ျားကို ရိုင်းရိုင်းခေါ်တာ ဖြစ်ပါတယ်။ บ้า (bâa) = ရူးတယ်။"
-          }
+          },
+          "audio": "audio/lessons/9a337d87a80c.mp3"
         },
         {
           "thai": "อีบ้า",
@@ -134,14 +135,16 @@
           "note": {
             "en": "อี (ii) before a word makes a rude name for a woman.",
             "my": "စကားလုံးရှေ့မှာ อี (ii) ထည့်ရင် မိန်းမကို ရိုင်းရိုင်းခေါ်တာ ဖြစ်ပါတယ်။"
-          }
+          },
+          "audio": "audio/lessons/63327f4a51a1.mp3"
         },
         {
           "thai": "สบู่",
           "reading": "sà bùu",
           "en": "soap",
           "my": "ဆပ်ပြာ",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/564e67b5926a.mp3"
         },
         {
           "thai": "บ่อน้ำ",
@@ -152,21 +155,24 @@
           "note": {
             "en": "บ่อ (bɔ̀ɔ) = well, pit. น้ำ (náam) = water.",
             "my": "บ่อ (bɔ̀ɔ) = တွင်း။ น้ำ (náam) = ရေ။"
-          }
+          },
+          "audio": "audio/lessons/f936806646a7.mp3"
         },
         {
           "thai": "เบื่อ",
           "reading": "bɨ̀ɨa",
           "en": "to be bored, to be fed up",
           "my": "ငြီးငွေ့တယ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/735f321edcf6.mp3"
         },
         {
           "thai": "ใบ้",
           "reading": "bây",
           "en": "mute (unable to speak)",
           "my": "ဆွံ့အတယ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/cfe3126bc8b2.mp3"
         }
       ]
     }
