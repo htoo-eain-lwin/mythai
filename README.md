@@ -71,7 +71,7 @@ The heads of ข ฃ ช ซ ฆ ฑ are drawn as they are written by hand, curl
 
 To replace a sound that is wrong, remove the word's `audio` line and push.
 
-`scripts/record.py` does the recording. It listens to every take and saves only those heard as the word. A word that is refused three times stays without a sound: spell it the way it is said in `SAID` in the script. Google allows the key 100 voice requests a day on its first tier, and every take is one. When that runs out the recorder stops, keeps the words it has saved, and the next push after about 15:00 in Thailand goes on with the rest. A run cannot be started again from a cloud session, only by a push to `main` or by hand under Actions.
+`scripts/record.py` does the recording. It listens to every take and saves only those heard as the word. A word that is refused three times stays without a sound: spell it the way it is said in `SAID` in the script. Google allows the key 10 voice requests a minute and 100 a day on its first tier, and every take is one. The recorder sends one every 7 seconds, so 60 words take about 7 minutes. When that runs out the recorder stops, keeps the words it has saved, and the next push after about 15:00 in Thailand goes on with the rest. A run cannot be started again from a cloud session, only by a push to `main` or by hand under Actions.
 
 On a computer with the key, `uv run scripts/record.py <word> ...` records right away, and `--to <folder>` saves somewhere else for a try.
 
