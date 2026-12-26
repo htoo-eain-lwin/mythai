@@ -32,7 +32,8 @@ MOST_WORDS = 200
 # On 110 words of the site it accepted 107, refused all with a wrong first letter, and all but one with a wrong tone mark.
 CLOSE = -0.2
 # Spelled the way they are said, because the voice reads the usual spelling in the wrong tone.
-SAID = {"เขา": "เค้า", "ไหม": "มั้ย", "ฉัน": "ชั้น"}
+# ใต้ is written as it is heard: ไต้ sounds the same, and the recogniser prefers it.
+SAID = {"เขา": "เค้า", "ไหม": "มั้ย", "ฉัน": "ชั้น", "ใต้": "ไต้"}
 
 def said(word):
     word = re.sub(r"\s*/\s*", ", ", word)
