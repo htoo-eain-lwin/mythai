@@ -110,8 +110,8 @@ def load_recogniser():
 
     return listen
 
-def record_all(path_of, key, folder):
-    """Saves a sound for each word under the folder. Returns the words that no take was good enough for."""
+def record_all(path_of, key, folder, kept):
+    """Saves a sound for each word under the folder, and adds the word to those that are kept."""
     todo = list(path_of)
     (folder / "audio/lessons").mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as scratch, ThreadPoolExecutor(3) as pool:
@@ -129,6 +129,7 @@ def record_all(path_of, key, folder):
                 heard, fit = listen(clip, word)
                 if fit >= CLOSE:
                     (folder / path_of[word]).write_bytes(clip.read_bytes())
+                    kept.add(word)
                     print(f"ok    {word}  {path_of[word]}" + ("" if heard in (letters(word), letters(said(word))) else f"  (heard as {heard})"), flush=True)
                 else:
                     missed.append(word)
@@ -136,7 +137,6 @@ def record_all(path_of, key, folder):
             todo = missed
             if not todo:
                 break
-    return todo
 
 if __name__ == "__main__":
     options = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -172,7 +172,13 @@ if __name__ == "__main__":
         except FileNotFoundError:
             sys.exit("STOPPED: no Gemini API key in GEMINI_API_KEY or ~/.gemini-key.")
 
-    missed = record_all(path_of, key, options.to)
+    kept, stop = set(), None
+    try:
+        record_all(path_of, key, options.to, kept)
+    except SystemExit as error:
+        # Google stopped answering. The words that are saved by then still get their path below.
+        stop = error
+    missed = [word for word in path_of if word not in kept]
     if options.missing:
         for file, lesson in lessons.items():
             for entry in entries(lesson):
@@ -181,5 +187,7 @@ if __name__ == "__main__":
             text = json.dumps(lesson, ensure_ascii=False, indent=2) + "\n" * texts[file].endswith("\n")
             if text != texts[file]:
                 file.write_text(text)
+    if stop:
+        raise stop
     if missed:
         sys.exit(f"NOT SAVED: {', '.join(missed)}. No take was heard as the word.")
