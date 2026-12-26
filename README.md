@@ -59,6 +59,15 @@ The heads of ข ฃ ช ซ ฆ ฑ are drawn as they are written by hand, curl
 
 `judge` in `src/lib/writing.ts` compares a drawing with the letter. It catches lines drawn backwards, loops that turn the wrong way and other letters. It also follows the drawing point by point, so a skipped or reversed loop or a missing beak, as in ก, is refused and shown in yellow. Very small notches, such as those in the heads of ฃ ซ ฆ ฑ, can still be left out unnoticed.
 
+## Add a word
+
+1. Record it: `uv run scripts/record.py ฝรั่งเศส`. It takes several words at once, about half a minute for six. It listens to every take, and saves only those heard as the word.
+2. Put the word in a file of `src/data/lessons/`, with the `audio` path that was printed. A reading has a space between syllables and a mark for each tone, such as `má mûuang`.
+3. Give it a place in `src/data/topics.ts`.
+4. `npm run lint`, `npm run build`, look at the page, commit, push to `main`, then `npm run deploy`.
+
+`--again` replaces a sound that is wrong, and `--to <folder>` saves somewhere else for a try. A word that is refused three times is not saved: spell it the way it is said in `SAID` in the script, or leave it without a sound.
+
 ## Space
 
 GitHub Pages allows 1 GB per site. `npm run deploy` prints how much is used, warns from 500 MB and refuses from 950 MB. A class adds about 0.5 MB, nearly all of it sound. When space runs out, move `public/audio/lessons` to other storage: lesson files hold each sound's path, and `soundUrl` and `load` in `src/lib/sounds.ts` are the only places that turn a path into an address.
