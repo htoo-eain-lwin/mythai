@@ -36,6 +36,15 @@ CLOSE = -0.2
 # Spelled the way they are said, because the voice reads the usual spelling in the wrong tone.
 # ใต้ is written as it is heard: ไต้ sounds the same, and the recogniser prefers it.
 SAID = {"เขา": "เค้า", "ไหม": "มั้ย", "ฉัน": "ชั้น", "ใต้": "ไต้"}
+# Spelled the way the recogniser writes them. Both spellings sound the same, so a take that is heard like this is right.
+HEARD = {
+    "รส": "รถ",
+    "ฝาด": "ฝาท",
+    "ข้า": "ค่า",
+    "ขี้": "คี่",
+    "หวานยี่สิบห้าเปอร์เซ็นต์": "หวานยี่สิบห้าเปอร์เซนต์",
+    "ฉันเอาน้ำอะโวคาโดปั่นหนึ่งแก้วค่ะ": "ฉันเอาน้ำอโวคาโดปั่นหนึ่งแก้วค่ะ",
+}
 
 def said(word):
     word = re.sub(r"\s*/\s*", ", ", word)
@@ -44,6 +53,10 @@ def said(word):
 def letters(text):
     text = re.sub(r"([\u0e00-\u0e45\u0e47-\u0e7f]+)ๆ", r"\1\1", text)
     return re.sub(r"[^\u0e00-\u0e7f]", "", text)
+
+def spellings(word):
+    """Every spelling that a right take of the word may be heard as."""
+    return {letters(word), letters(said(word)), letters(HEARD.get(word, word))}
 
 def entries(node):
     """Everything in a lesson file that is a Thai word with a reading: words, times and tips."""
@@ -125,8 +138,8 @@ def load_recogniser():
             target = torch.tensor([[numbers[letter] for letter in text if letter in numbers]])
             return -torch.nn.functional.ctc_loss(chances[:, None], target, torch.tensor([len(chances)]), torch.tensor([target.shape[1]]), blank=blank, reduction="sum").item()
 
-        # The way it is written or the way it is said: both are right.
-        return heard, max(fit(text) - fit(heard) for text in {letters(word), letters(said(word))}) / len(letters(word)) if heard else -math.inf
+        # The way it is written, the way it is said or the way the recogniser writes it: all are right.
+        return heard, max(fit(text) - fit(heard) for text in spellings(word)) / len(letters(word)) if heard else -math.inf
 
     return listen
 
@@ -155,7 +168,7 @@ def record_all(path_of, key, folder, kept):
                 if fit >= CLOSE:
                     (folder / path_of[word]).write_bytes(clip.read_bytes())
                     kept.add(word)
-                    print(f"ok    {word}  {path_of[word]}" + ("" if heard in (letters(word), letters(said(word))) else f"  (heard as {heard})"), flush=True)
+                    print(f"ok    {word}  {path_of[word]}" + ("" if heard in spellings(word) else f"  (heard as {heard})"), flush=True)
                 else:
                     missed.append(word)
                     print(f"take {number + 1} of {word} was heard as {heard}", flush=True)
