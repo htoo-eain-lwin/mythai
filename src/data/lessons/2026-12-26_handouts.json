@@ -32,7 +32,8 @@
           "note": {
             "en": "The short form of รสชาติ. มีรส (mii rót) + a taste = it tastes ...",
             "my": "รสชาติ ရဲ့ အတိုပါ။ มีรส (mii rót) + အရသာ = ... အရသာ ရှိတယ်။"
-          }
+          },
+          "audio": "audio/lessons/496a7d8734b9.mp3"
         },
         {
           "thai": "เค็ม",
@@ -63,7 +64,8 @@
           "reading": "fàat",
           "en": "astringent (it dries the mouth)",
           "my": "ဖန်တယ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/565849e18597.mp3"
         },
         {
           "thai": "มัน",
@@ -454,7 +456,8 @@
           "reading": "sàng",
           "en": "to order",
           "my": "မှာတယ်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/651afe4a446d.mp3"
         },
         {
           "thai": "เครื่องดื่ม",
