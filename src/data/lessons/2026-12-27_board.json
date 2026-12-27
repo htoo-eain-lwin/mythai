@@ -5,8 +5,8 @@
     "my": "ข နဲ့ အသံသင်္ကေတ ပါတဲ့ စကားလုံးများ"
   },
   "summary": {
-    "en": "Ten words with ข that carry a tone mark. ข is in group 2, so ◌่ is low and ◌้ falls.",
-    "my": "အသံသင်္ကေတ ပါတဲ့ ข စကားလုံး ဆယ်လုံး။ ข က အုပ်စု ၂ ဖြစ်လို့ ◌่ ပါရင် “အနိမ့်”၊ ◌้ ပါရင် “အကျ” ပါ။"
+    "en": "Ten words with ข that carry a tone mark. ข is in group 2, so ◌่ is low and ◌้ falls. Then one sound in three tones: ขาว, ข่าว and ข้าว. ข้าว and เขา were in the notes too, and are in earlier lessons.",
+    "my": "အသံသင်္ကေတ ပါတဲ့ ข စကားလုံး ဆယ်လုံး။ ข က အုပ်စု ၂ ဖြစ်လို့ ◌่ ပါရင် “အနိမ့်”၊ ◌้ ပါရင် “အကျ” ပါ။ ပြီးတော့ အသံတစ်ခုကို အသံနေအသံထား သုံးမျိုးနဲ့၊ ขาว၊ ข่าว နဲ့ ข้าว။ ข้าว နဲ့ เขา လည်း မှတ်စုထဲ ပါပြီး အရင်သင်ခန်းစာတွေမှာ ရှိပါတယ်။"
   },
   "groups": [
     {
@@ -111,6 +111,47 @@
           "note": {
             "en": "เข้าห้องน้ำ (khâw hɔ̂ɔng náam) = to go to the toilet. The opposite is ออก (ɔ̀ɔk).",
             "my": "เข้าห้องน้ำ (khâw hɔ̂ɔng náam) = အိမ်သာဝင်တယ်။ ဆန့်ကျင်ဘက်က ออก (ɔ̀ɔk) ပါ။"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "White, news, rice",
+        "my": "ဖြူတယ်၊ သတင်း၊ ထမင်း"
+      },
+      "words": [
+        {
+          "thai": "ขาว",
+          "reading": "khǎaw",
+          "en": "white",
+          "my": "ဖြူတယ်၊ အဖြူ",
+          "sure": true,
+          "note": {
+            "en": "One sound, three tones: ขาว (khǎaw) = white, ข่าว (khàaw) = news, ข้าว (khâaw) = rice. The colour is also สีขาว (sǐi khǎaw).",
+            "my": "အသံတစ်ခုကို အသံနေအသံထား သုံးမျိုး။ ขาว (khǎaw) = ဖြူတယ်၊ ข่าว (khàaw) = သတင်း၊ ข้าว (khâaw) = ထမင်း။ အရောင်ကို สีขาว (sǐi khǎaw) လို့လည်း ပြောပါတယ်။"
+          }
+        },
+        {
+          "thai": "ข่าว",
+          "reading": "khàaw",
+          "en": "news",
+          "my": "သတင်း",
+          "sure": true,
+          "note": {
+            "en": "ดูข่าว (duu khàaw) = to watch the news.",
+            "my": "ดูข่าว (duu khàaw) = သတင်းကြည့်တယ်။"
+          }
+        },
+        {
+          "thai": "เจ้าชู้",
+          "reading": "jâw chúu",
+          "en": "flirtatious, a womaniser",
+          "my": "ပွေတယ်၊ ကြာကူလီ",
+          "sure": true,
+          "note": {
+            "en": "Said of a man or a woman who flirts with many people.",
+            "my": "လူအများကြီးကို ပိုးပန်းတတ်တဲ့ ယောက်ျား၊ မိန်းမ နှစ်မျိုးလုံးကို ပြောနိုင်ပါတယ်။"
           }
         }
       ]
