@@ -23,7 +23,10 @@ export const shelves: { id: string; title: Both; topics: TopicPlan[] }[] = [
         id: '2026-12-27',
         emoji: '📝',
         title: { en: '27 December 2026', my: '၂၀၂၆ ဒီဇင်ဘာ ၂၇' },
-        sections: [{ title: { en: 'Words with ข', my: 'ข ပါတဲ့ စကားလုံးများ' }, words: ['ข่า', 'ข้า', 'ขี่', 'ขี้', 'ขู่', 'ข้อ', 'ไข่', 'ไข้', 'เข่า', 'เข้า'] }],
+        sections: [
+          { title: { en: 'Words with ข', my: 'ข ပါတဲ့ စကားလုံးများ' }, words: ['ข่า', 'ข้า', 'ขี่', 'ขี้', 'ขู่', 'ข้อ', 'ไข่', 'ไข้', 'เข่า', 'เข้า'] },
+          { title: { en: 'White, news, rice', my: 'ဖြူတယ်၊ သတင်း၊ ထမင်း' }, words: ['ขาว', 'ข่าว', 'ข้าว', 'เขา', 'เจ้าชู้'] },
+        ],
       },
       {
         id: '2026-12-26',
