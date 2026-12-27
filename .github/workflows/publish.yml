@@ -54,6 +54,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/audio src/data/lessons
+          # The words that were refused in every take, so that the next run does not ask for them again.
+          [ ! -f scripts/refused.json ] || git add scripts/refused.json
           git diff --cached --quiet && exit 0
           git commit -m "Record the new words"
           git pull --rebase
@@ -78,7 +80,12 @@ jobs:
           gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
 
       - name: Report words that could not be recorded
-        if: steps.record.outcome == 'failure'
         run: |
-          echo "::error::Published, but some words have no sound yet. See the step 'Record them'."
-          exit 1
+          refused="$(python3 scripts/record.py --refused | paste -sd, - | sed 's/,/, /g')"
+          if [ -n "$refused" ]; then
+            echo "::error::Published, but these words have no sound, because no take was heard as the word: $refused. They are not asked for again until they are spelled in SAID or HEARD in scripts/record.py."
+          fi
+          if [ "${{ steps.record.outcome }}" = "failure" ]; then
+            echo "::error::Published, but some words have no sound yet. See the step 'Record them'."
+          fi
+          [ -z "$refused" ] && [ "${{ steps.record.outcome }}" != "failure" ]
