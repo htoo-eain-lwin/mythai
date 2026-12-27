@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-27",
+  "title": {
+    "en": "Words with ข and the tone marks",
+    "my": "ข နဲ့ အသံသင်္ကေတ ပါတဲ့ စကားလုံးများ"
+  },
+  "summary": {
+    "en": "Ten words with ข that carry a tone mark. ข is in group 2, so ◌่ is low and ◌้ falls.",
+    "my": "အသံသင်္ကေတ ပါတဲ့ ข စကားလုံး ဆယ်လုံး။ ข က အုပ်စု ၂ ဖြစ်လို့ ◌่ ပါရင် “အနိမ့်”၊ ◌้ ပါရင် “အကျ” ပါ။"
+  },
+  "groups": [
+    {
+      "title": {
+        "en": "Words with ข",
+        "my": "ข ပါတဲ့ စကားလုံးများ"
+      },
+      "words": [
+        {
+          "thai": "ข่า",
+          "reading": "khàa",
+          "en": "galangal",
+          "my": "ပတဲကော",
+          "sure": true,
+          "note": {
+            "en": "A root like ginger, used in Thai soups such as ต้มข่า (tôm khàa).",
+            "my": "ဂျင်းနဲ့ တူတဲ့ အမြစ်ပါ။ ต้มข่า (tôm khàa) လို ထိုင်းဟင်းရည်တွေမှာ ထည့်ပါတယ်။"
+          }
+        },
+        {
+          "thai": "ข้า",
+          "reading": "khâa",
+          "en": "I (old or rough); servant",
+          "my": "ငါ (ရှေးစကား၊ ကြမ်းတယ်)၊ ကျွန်",
+          "sure": true,
+          "note": {
+            "en": "Heard in old stories and between close friends. Every day, say ผม (phǒm) or ฉัน (chán).",
+            "my": "ရှေးဇာတ်လမ်းတွေနဲ့ ရင်းနှီးတဲ့ သူငယ်ချင်းတွေကြားမှာ ကြားရပါတယ်။ နေ့စဉ်သုံးမှာ ผม (phǒm) ဒါမှမဟုတ် ฉัน (chán) လို့ ပြောပါ။"
+          }
+        },
+        {
+          "thai": "ขี่",
+          "reading": "khìi",
+          "en": "to ride (a horse, bicycle or motorbike)",
+          "my": "စီးတယ် (မြင်း၊ စက်ဘီး၊ ဆိုင်ကယ်)",
+          "sure": true,
+          "note": {
+            "en": "For a car, bus or train, say นั่ง (nâng): นั่งรถ (nâng rót).",
+            "my": "ကား၊ ဘတ်စ်ကား၊ ရထားအတွက် นั่ง (nâng) လို့ ပြောပါတယ်။ นั่งรถ (nâng rót)။"
+          }
+        },
+        {
+          "thai": "ขี้",
+          "reading": "khîi",
+          "en": "poo, excrement",
+          "my": "ချေး၊ မစင်",
+          "sure": true,
+          "note": {
+            "en": "Before a word it means someone does it a lot: ขี้เกียจ (khîi kìiat) = lazy.",
+            "my": "စကားလုံးရှေ့မှာ ထည့်ရင် အဲဒီလို လုပ်တတ်တာကို ပြပါတယ်။ ขี้เกียจ (khîi kìiat) = ပျင်းတယ်။"
+          }
+        },
+        {
+          "thai": "ขู่",
+          "reading": "khùu",
+          "en": "to threaten",
+          "my": "ခြိမ်းခြောက်တယ်",
+          "sure": true
+        },
+        {
+          "thai": "ข้อ",
+          "reading": "khɔ̂ɔ",
+          "en": "joint; item, point",
+          "my": "အဆစ်၊ အချက်",
+          "sure": true,
+          "note": {
+            "en": "ข้อมือ (khɔ̂ɔ mɨɨ) = wrist. It also counts questions and rules: ข้อหนึ่ง (khɔ̂ɔ nɨ̀ng) = number one.",
+            "my": "ข้อมือ (khɔ̂ɔ mɨɨ) = လက်ကောက်ဝတ်။ မေးခွန်းနဲ့ စည်းကမ်းတွေကိုလည်း ရေတွက်ပါတယ်။ ข้อหนึ่ง (khɔ̂ɔ nɨ̀ng) = နံပါတ်တစ်။"
+          }
+        },
+        {
+          "thai": "ไข่",
+          "reading": "khày",
+          "en": "egg",
+          "my": "ဥ၊ ကြက်ဥ",
+          "sure": true
+        },
+        {
+          "thai": "ไข้",
+          "reading": "khây",
+          "en": "fever",
+          "my": "အဖျား",
+          "sure": true,
+          "note": {
+            "en": "เป็นไข้ (pen khây) = to have a fever.",
+            "my": "เป็นไข้ (pen khây) = ဖျားတယ်။"
+          }
+        },
+        {
+          "thai": "เข่า",
+          "reading": "khàw",
+          "en": "knee",
+          "my": "ဒူး",
+          "sure": true
+        },
+        {
+          "thai": "เข้า",
+          "reading": "khâw",
+          "en": "to enter, to go in",
+          "my": "ဝင်တယ်",
+          "sure": true,
+          "note": {
+            "en": "เข้าห้องน้ำ (khâw hɔ̂ɔng náam) = to go to the toilet. The opposite is ออก (ɔ̀ɔk).",
+            "my": "เข้าห้องน้ำ (khâw hɔ̂ɔng náam) = အိမ်သာဝင်တယ်။ ဆန့်ကျင်ဘက်က ออก (ɔ̀ɔk) ပါ။"
+          }
+        }
+      ]
+    }
+  ]
+}
