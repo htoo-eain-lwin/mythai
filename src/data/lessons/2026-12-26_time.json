@@ -380,6 +380,10 @@
           "reading": "wan jan",
           "en": "Monday",
           "my": "တနင်္လာနေ့",
+          "note": {
+            "en": "The day's colour is yellow: สีเหลือง (sǐi lɨ̌ɨang).",
+            "my": "ဒီရက်ရဲ့ အရောင်က အဝါရောင်ပါ။ สีเหลือง (sǐi lɨ̌ɨang)။"
+          },
           "audio": "audio/lessons/a5e06c4590db.mp3",
           "sure": true
         },
@@ -388,6 +392,10 @@
           "reading": "wan ang khaan",
           "en": "Tuesday",
           "my": "အင်္ဂါနေ့",
+          "note": {
+            "en": "The day's colour is pink: สีชมพู (sǐi chom phuu).",
+            "my": "ဒီရက်ရဲ့ အရောင်က ပန်းရောင်ပါ။ สีชมพู (sǐi chom phuu)။"
+          },
           "audio": "audio/lessons/d6b8c4127188.mp3",
           "sure": true
         },
@@ -396,6 +404,10 @@
           "reading": "wan phút",
           "en": "Wednesday",
           "my": "ဗုဒ္ဓဟူးနေ့",
+          "note": {
+            "en": "The day's colour is green: สีเขียว (sǐi khǐiaw).",
+            "my": "ဒီရက်ရဲ့ အရောင်က အစိမ်းရောင်ပါ။ สีเขียว (sǐi khǐiaw)။"
+          },
           "audio": "audio/lessons/c59bd5817744.mp3",
           "sure": true
         },
@@ -407,8 +419,8 @@
           "audio": "audio/lessons/030135ee82f4.mp3",
           "sure": true,
           "note": {
-            "en": "Short for วันพฤหัสบดี (wan phá rɨ́ hàt sà bɔɔ dii).",
-            "my": "วันพฤหัสบดี (wan phá rɨ́ hàt sà bɔɔ dii) ရဲ့ အတိုကောက် ဖြစ်ပါတယ်။"
+            "en": "Short for วันพฤหัสบดี (wan phá rɨ́ hàt sà bɔɔ dii). The day's colour is orange: สีส้ม (sǐi sôm).",
+            "my": "วันพฤหัสบดี (wan phá rɨ́ hàt sà bɔɔ dii) ရဲ့ အတိုကောက် ဖြစ်ပါတယ်။ ဒီရက်ရဲ့ အရောင်က လိမ္မော်ရောင်ပါ။ สีส้ม (sǐi sôm)။"
           }
         },
         {
@@ -416,6 +428,10 @@
           "reading": "wan sùk",
           "en": "Friday",
           "my": "သောကြာနေ့",
+          "note": {
+            "en": "The day's colour is sky blue: สีฟ้า (sǐi fáa).",
+            "my": "ဒီရက်ရဲ့ အရောင်က ကောင်းကင်ပြာရောင်ပါ။ สีฟ้า (sǐi fáa)။"
+          },
           "audio": "audio/lessons/579544866fec.mp3",
           "sure": true
         },
@@ -424,6 +440,10 @@
           "reading": "wan sǎw",
           "en": "Saturday",
           "my": "စနေနေ့",
+          "note": {
+            "en": "The day's colour is purple: สีม่วง (sǐi mûuang).",
+            "my": "ဒီရက်ရဲ့ အရောင်က ခရမ်းရောင်ပါ။ สีม่วง (sǐi mûuang)။"
+          },
           "audio": "audio/lessons/674e5e635f05.mp3",
           "sure": true
         },
@@ -432,6 +452,10 @@
           "reading": "wan aa thít",
           "en": "Sunday",
           "my": "တနင်္ဂနွေနေ့",
+          "note": {
+            "en": "The day's colour is red: สีแดง (sǐi dɛɛng).",
+            "my": "ဒီရက်ရဲ့ အရောင်က အနီရောင်ပါ။ สีแดง (sǐi dɛɛng)။"
+          },
           "audio": "audio/lessons/1ecf4386ca08.mp3",
           "sure": true
         }
