@@ -1,12 +1,12 @@
 {
   "date": "2026-12-27",
   "title": {
-    "en": "Words with ข and the tone marks",
-    "my": "ข နဲ့ အသံသင်္ကေတ ပါတဲ့ စကားလုံးများ"
+    "en": "Words with ข and ถ and the tone marks",
+    "my": "ข၊ ถ နဲ့ အသံသင်္ကေတ ပါတဲ့ စကားလုံးများ"
   },
   "summary": {
-    "en": "Ten words with ข that carry a tone mark. ข is in group 2, so ◌่ is low and ◌้ falls. Then one sound in three tones: ขาว, ข่าว and ข้าว. ข้าว and เขา were in the notes too, and are in earlier lessons.",
-    "my": "အသံသင်္ကေတ ပါတဲ့ ข စကားလုံး ဆယ်လုံး။ ข က အုပ်စု ၂ ဖြစ်လို့ ◌่ ပါရင် “အနိမ့်”၊ ◌้ ပါရင် “အကျ” ပါ။ ပြီးတော့ အသံတစ်ခုကို အသံနေအသံထား သုံးမျိုးနဲ့၊ ขาว၊ ข่าว နဲ့ ข้าว။ ข้าว နဲ့ เขา လည်း မှတ်စုထဲ ပါပြီး အရင်သင်ခန်းစာတွေမှာ ရှိပါတယ်။"
+    "en": "Ten words with ข that carry a tone mark, and six with ถ. Both letters are in group 2, so ◌่ is low and ◌้ falls. Between them, one sound in three tones: ขาว, ข่าว and ข้าว. ข้าว, เขา and ถ้า were in the notes too, and are in earlier lessons.",
+    "my": "အသံသင်္ကေတ ပါတဲ့ ข စကားလုံး ဆယ်လုံး နဲ့ ถ စကားလုံး ခြောက်လုံး။ ဗျည်းနှစ်လုံးစလုံး အုပ်စု ၂ ဖြစ်လို့ ◌่ ပါရင် “အနိမ့်”၊ ◌้ ပါရင် “အကျ” ပါ။ ကြားထဲမှာ အသံတစ်ခုကို အသံနေအသံထား သုံးမျိုးနဲ့၊ ขาว၊ ข่าว နဲ့ ข้าว။ ข้าว၊ เขา နဲ့ ถ้า လည်း မှတ်စုထဲ ပါပြီး အရင်သင်ခန်းစာတွေမှာ ရှိပါတယ်။"
   },
   "groups": [
     {
@@ -152,6 +152,72 @@
           "note": {
             "en": "Said of a man or a woman who flirts with many people.",
             "my": "လူအများကြီးကို ပိုးပန်းတတ်တဲ့ ယောက်ျား၊ မိန်းမ နှစ်မျိုးလုံးကို ပြောနိုင်ပါတယ်။"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Words with ถ",
+        "my": "ถ ပါတဲ့ စကားလုံးများ"
+      },
+      "words": [
+        {
+          "thai": "ถี่",
+          "reading": "thìi",
+          "en": "frequent, close together",
+          "my": "စိပ်တယ်",
+          "sure": true
+        },
+        {
+          "thai": "โถ",
+          "reading": "thǒo",
+          "en": "jar or bowl with a lid",
+          "my": "အဖုံးပါတဲ့ အိုး",
+          "sure": true,
+          "note": {
+            "en": "No mark, so it rises. โถส้วม (thǒo sûuam) = toilet bowl.",
+            "my": "အမှတ်မပါလို့ “အတက်” ပါ။ โถส้วม (thǒo sûuam) = အိမ်သာခွက်။"
+          }
+        },
+        {
+          "thai": "ถ่อ",
+          "reading": "thɔ̀ɔ",
+          "en": "to push a boat with a pole; the pole",
+          "my": "ထိုးဝါးနဲ့ လှေထိုးတယ်၊ ထိုးဝါး",
+          "sure": true,
+          "note": {
+            "en": "In speech, ถ่อมา (thɔ̀ɔ maa) = to come all this way, with trouble.",
+            "my": "စကားပြောမှာ ถ่อมา (thɔ̀ɔ maa) = အဝေးကြီးကနေ ဒုက္ခခံပြီး လာတယ်။"
+          }
+        },
+        {
+          "thai": "ถั่ว",
+          "reading": "thùua",
+          "en": "bean, pea, nut",
+          "my": "ပဲ",
+          "sure": true,
+          "note": {
+            "en": "ถั่วลิสง (thùua lí sǒng) = peanut.",
+            "my": "ถั่วลิสง (thùua lí sǒng) = မြေပဲ။"
+          }
+        },
+        {
+          "thai": "ถ้ำ",
+          "reading": "thâm",
+          "en": "cave",
+          "my": "ဂူ",
+          "sure": true
+        },
+        {
+          "thai": "เถ้า",
+          "reading": "thâw",
+          "en": "ash",
+          "my": "ပြာ",
+          "sure": true,
+          "note": {
+            "en": "The everyday word is ขี้เถ้า (khîi thâw).",
+            "my": "နေ့စဉ်သုံး စကားက ขี้เถ้า (khîi thâw) ပါ။"
           }
         }
       ]
