@@ -1,12 +1,12 @@
 {
   "date": "2026-12-27",
   "title": {
-    "en": "Words with ข and ถ and the tone marks",
-    "my": "ข၊ ถ နဲ့ အသံသင်္ကေတ ပါတဲ့ စကားလုံးများ"
+    "en": "Words with ข, ฉ and ถ and the tone marks",
+    "my": "ข၊ ฉ၊ ถ နဲ့ အသံသင်္ကေတ ပါတဲ့ စကားလုံးများ"
   },
   "summary": {
-    "en": "Ten words with ข that carry a tone mark, and six with ถ. Both letters are in group 2, so ◌่ is low and ◌้ falls. Between them, one sound in three tones: ขาว, ข่าว and ข้าว. ข้าว, เขา and ถ้า were in the notes too, and are in earlier lessons.",
-    "my": "အသံသင်္ကေတ ပါတဲ့ ข စကားလုံး ဆယ်လုံး နဲ့ ถ စကားလုံး ခြောက်လုံး။ ဗျည်းနှစ်လုံးစလုံး အုပ်စု ၂ ဖြစ်လို့ ◌่ ပါရင် “အနိမ့်”၊ ◌้ ပါရင် “အကျ” ပါ။ ကြားထဲမှာ အသံတစ်ခုကို အသံနေအသံထား သုံးမျိုးနဲ့၊ ขาว၊ ข่าว နဲ့ ข้าว။ ข้าว၊ เขา နဲ့ ถ้า လည်း မှတ်စုထဲ ပါပြီး အရင်သင်ခန်းစာတွေမှာ ရှိပါတယ်။"
+    "en": "Ten words with ข that carry a tone mark, two with ฉ and six with ถ. All three letters are in group 2, so ◌่ is low and ◌้ falls. Between them, one sound in three tones: ขาว, ข่าว and ข้าว. ข้าว, เขา and ถ้า were in the notes too, and are in earlier lessons.",
+    "my": "အသံသင်္ကေတ ပါတဲ့ ข စကားလုံး ဆယ်လုံး၊ ฉ စကားလုံး နှစ်လုံး နဲ့ ถ စကားလုံး ခြောက်လုံး။ ဗျည်းသုံးလုံးစလုံး အုပ်စု ၂ ဖြစ်လို့ ◌่ ပါရင် “အနိမ့်”၊ ◌้ ပါရင် “အကျ” ပါ။ ကြားထဲမှာ အသံတစ်ခုကို အသံနေအသံထား သုံးမျိုးနဲ့၊ ขาว၊ ข่าว နဲ့ ข้าว။ ข้าว၊ เขา နဲ့ ถ้า လည်း မှတ်စုထဲ ပါပြီး အရင်သင်ခန်းစာတွေမှာ ရှိပါတယ်။"
   },
   "groups": [
     {
@@ -111,6 +111,36 @@
           "note": {
             "en": "เข้าห้องน้ำ (khâw hɔ̂ɔng náam) = to go to the toilet. The opposite is ออก (ɔ̀ɔk).",
             "my": "เข้าห้องน้ำ (khâw hɔ̂ɔng náam) = အိမ်သာဝင်တယ်။ ဆန့်ကျင်ဘက်က ออก (ɔ̀ɔk) ပါ။"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Words with ฉ",
+        "my": "ฉ ပါတဲ့ စကားလုံးများ"
+      },
+      "words": [
+        {
+          "thai": "ฉี่",
+          "reading": "chìi",
+          "en": "to pee; pee",
+          "my": "သေးပေါက်တယ်၊ ရှူးရှူး",
+          "sure": true,
+          "note": {
+            "en": "The everyday word, also used with children. It goes with ขี้ (khîi) = poo.",
+            "my": "နေ့စဉ်သုံး စကားဖြစ်ပြီး ကလေးတွေနဲ့လည်း သုံးပါတယ်။ ขี้ (khîi) = ချေး နဲ့ တွဲမှတ်ပါ။"
+          }
+        },
+        {
+          "thai": "ฉ่ำ",
+          "reading": "chàm",
+          "en": "juicy; soaking wet",
+          "my": "အရည်ရွှမ်းတယ်",
+          "sure": true,
+          "note": {
+            "en": "หวานฉ่ำ (wǎan chàm) = sweet and juicy, said of fruit.",
+            "my": "หวานฉ่ำ (wǎan chàm) = ချိုပြီး အရည်ရွှမ်းတယ်၊ အသီးအတွက် ပြောပါတယ်။"
           }
         }
       ]
