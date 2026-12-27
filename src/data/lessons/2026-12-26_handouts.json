@@ -390,49 +390,56 @@
           "reading": "mii khâ aw kìi kì loo khá",
           "en": "Yes, I do. How many kilos would you like?",
           "my": "ရှိပါတယ်ရှင့်။ ဘယ်နှကီလို ယူမလဲရှင်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/26390e803ee7.mp3"
         },
         {
           "thai": "โลละเท่าไหร่ครับ",
           "reading": "loo lá thâw rày khráp",
           "en": "How much is it per kilo?",
           "my": "တစ်ကီလို ဘယ်လောက်လဲခင်ဗျာ",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/0696ad4304b5.mp3"
         },
         {
           "thai": "โลละห้าสิบบาทค่ะ",
           "reading": "loo lá hâa sìp bàat khâ",
           "en": "50 baht per kilo.",
           "my": "တစ်ကီလို ၅၀ ဘတ်ပါရှင့်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/4f4546de3dbb.mp3"
         },
         {
           "thai": "ผมเอามะม่วงหนึ่งกิโลครับ",
           "reading": "phǒm aw má mûuang nɨ̀ng kì loo khráp",
           "en": "I'll take one kilo of mangoes.",
           "my": "ကျွန်တော် သရက်သီး တစ်ကီလို ယူမယ်ခင်ဗျာ",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/6aedd249642a.mp3"
         },
         {
           "thai": "ได้ค่ะ นี่ค่ะมะม่วง",
           "reading": "dâay khâ nîi khâ má mûuang",
           "en": "Sure. Here are your mangoes.",
           "my": "ရပါတယ်ရှင့်။ ဒီမှာ သရက်သီးပါ",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/148a4fd9c2d1.mp3"
         },
         {
           "thai": "นี่ครับ หนึ่งร้อยบาท",
           "reading": "nîi khráp nɨ̀ng rɔ́ɔy bàat",
           "en": "Here you are, 100 baht.",
           "my": "ဒီမှာပါခင်ဗျာ၊ ဘတ် ၁၀၀",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/08bdabf9a44e.mp3"
         },
         {
           "thai": "เงินทอนห้าสิบค่ะ ขอบคุณนะคะ",
           "reading": "ngən thɔɔn hâa sìp khâ khɔ̀ɔp khun ná khá",
           "en": "Your change is 50 baht. Thank you.",
           "my": "ပြန်အမ်းငွေ ၅၀ ဘတ်ပါရှင့်။ ကျေးဇူးတင်ပါတယ်နော်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/6696a751edf7.mp3"
         }
       ]
     },
@@ -454,7 +461,8 @@
           "reading": "khrɨ̂ɨang dɨ̀ɨm",
           "en": "drink, beverage",
           "my": "သောက်စရာ၊ အဖျော်ယမကာ",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/36478c4c2ab6.mp3"
         },
         {
           "thai": "น้ำแตงโม",
@@ -465,14 +473,16 @@
           "note": {
             "en": "น้ำ (náam) before a fruit makes its juice.",
             "my": "အသီးရှေ့မှာ น้ำ (náam) ထည့်ရင် ဖျော်ရည် ဖြစ်ပါတယ်။"
-          }
+          },
+          "audio": "audio/lessons/65165ab330e9.mp3"
         },
         {
           "thai": "น้ำมะม่วง",
           "reading": "náam má mûuang",
           "en": "mango juice",
           "my": "သရက်သီးဖျော်ရည်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/98b7b3b52931.mp3"
         },
         {
           "thai": "ปั่น",
@@ -490,35 +500,40 @@
           "reading": "rá dàp khwaam wǎan",
           "en": "sweetness level",
           "my": "အချိုအဆင့်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/3db8e91b82fa.mp3"
         },
         {
           "thai": "หวานปกติ",
           "reading": "wǎan pòk kà tì",
           "en": "normal sweetness",
           "my": "ပုံမှန်အချို",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/3d7cea48f64e.mp3"
         },
         {
           "thai": "หวานน้อย",
           "reading": "wǎan nɔ́ɔy",
           "en": "less sweet",
           "my": "အချိုလျှော့",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/7b38af7aa630.mp3"
         },
         {
           "thai": "หวานมาก",
           "reading": "wǎan mâak",
           "en": "very sweet",
           "my": "အချိုများများ",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/5e29f92621c5.mp3"
         },
         {
           "thai": "ไม่หวาน",
           "reading": "mây wǎan",
           "en": "not sweet, no sugar",
           "my": "မချိုဘူး၊ သကြားမထည့်ဘူး",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/e8f2e8d0d8de.mp3"
         },
         {
           "thai": "หวานยี่สิบห้าเปอร์เซ็นต์",
@@ -540,35 +555,40 @@
           "reading": "phǒm khɔ̌ɔ náam tɛɛng moo nɨ̀ng kɛ̂ɛw khráp",
           "en": "May I have a glass of watermelon juice? (a man speaking)",
           "my": "ဖရဲသီးဖျော်ရည် တစ်ခွက် ပေးပါခင်ဗျာ",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/2a955ac3ae64.mp3"
         },
         {
           "thai": "ฉันขอน้ำมะม่วงหนึ่งแก้วค่ะ",
           "reading": "chán khɔ̌ɔ náam má mûuang nɨ̀ng kɛ̂ɛw khâ",
           "en": "May I have a glass of mango juice? (a woman speaking)",
           "my": "သရက်သီးဖျော်ရည် တစ်ခွက် ပေးပါရှင့်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/0cbc5873c7f6.mp3"
         },
         {
           "thai": "ผมขอน้ำแตงโม หวานปกติ หนึ่งแก้วครับ",
           "reading": "phǒm khɔ̌ɔ náam tɛɛng moo wǎan pòk kà tì nɨ̀ng kɛ̂ɛw khráp",
           "en": "May I have a glass of watermelon juice, normal sweetness?",
           "my": "ဖရဲသီးဖျော်ရည် ပုံမှန်အချို တစ်ခွက် ပေးပါခင်ဗျာ",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/2e2c922d4bab.mp3"
         },
         {
           "thai": "ฉันขอน้ำมะม่วง หวานน้อย หนึ่งแก้วค่ะ",
           "reading": "chán khɔ̌ɔ náam má mûuang wǎan nɔ́ɔy nɨ̀ng kɛ̂ɛw khâ",
           "en": "May I have a glass of mango juice, less sweet?",
           "my": "သရက်သီးဖျော်ရည် အချိုလျှော့ တစ်ခွက် ပေးပါရှင့်",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/9d189baeeffe.mp3"
         },
         {
           "thai": "ผมเอาน้ำมะพร้าวปั่นหนึ่งแก้วครับ",
           "reading": "phǒm aw náam má phráaw pàn nɨ̀ng kɛ̂ɛw khráp",
           "en": "I'll have a coconut smoothie.",
           "my": "ကျွန်တော် အုန်းသီးကြိတ်ဖျော်ရည် တစ်ခွက် ယူမယ်ခင်ဗျာ",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/f616b78273eb.mp3"
         },
         {
           "thai": "ฉันเอาน้ำอะโวคาโดปั่นหนึ่งแก้วค่ะ",
