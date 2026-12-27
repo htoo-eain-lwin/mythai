@@ -24,7 +24,8 @@
           "note": {
             "en": "A root like ginger, used in Thai soups such as ต้มข่า (tôm khàa).",
             "my": "ဂျင်းနဲ့ တူတဲ့ အမြစ်ပါ။ ต้มข่า (tôm khàa) လို ထိုင်းဟင်းရည်တွေမှာ ထည့်ပါတယ်။"
-          }
+          },
+          "audio": "audio/lessons/6d28c582985a.mp3"
         },
         {
           "thai": "ข้า",
@@ -149,7 +150,8 @@
           "note": {
             "en": "หวานฉ่ำ (wǎan chàm) = sweet and juicy, said of fruit.",
             "my": "หวานฉ่ำ (wǎan chàm) = ချိုပြီး အရည်ရွှမ်းတယ်၊ အသီးအတွက် ပြောပါတယ်။"
-          }
+          },
+          "audio": "audio/lessons/7e285e119bd2.mp3"
         }
       ]
     },
@@ -220,7 +222,8 @@
           "note": {
             "en": "No mark, so it rises. โถส้วม (thǒo sûuam) = toilet bowl.",
             "my": "အမှတ်မပါလို့ “အတက်” ပါ။ โถส้วม (thǒo sûuam) = အိမ်သာခွက်။"
-          }
+          },
+          "audio": "audio/lessons/8bed2431f21f.mp3"
         },
         {
           "thai": "ถ่อ",
@@ -231,7 +234,8 @@
           "note": {
             "en": "In speech, ถ่อมา (thɔ̀ɔ maa) = to come all this way, with trouble.",
             "my": "စကားပြောမှာ ถ่อมา (thɔ̀ɔ maa) = အဝေးကြီးကနေ ဒုက္ခခံပြီး လာတယ်။"
-          }
+          },
+          "audio": "audio/lessons/9159bb81ea6d.mp3"
         },
         {
           "thai": "ถั่ว",
@@ -250,7 +254,8 @@
           "reading": "thâm",
           "en": "cave",
           "my": "ဂူ",
-          "sure": true
+          "sure": true,
+          "audio": "audio/lessons/7db7ec3ee70c.mp3"
         },
         {
           "thai": "เถ้า",
@@ -261,7 +266,8 @@
           "note": {
             "en": "The everyday word is ขี้เถ้า (khîi thâw).",
             "my": "နေ့စဉ်သုံး စကားက ขี้เถ้า (khîi thâw) ပါ။"
-          }
+          },
+          "audio": "audio/lessons/d205a4885d63.mp3"
         }
       ]
     }

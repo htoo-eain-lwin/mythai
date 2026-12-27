@@ -91,7 +91,7 @@ GitHub Pages allows 1 GB per site. `npm run deploy` prints how much is used, war
 
 The letter table on the Tones page spells the 27 everyday letters, one for each sound of a group, with the 12 long vowels and am, ai and ao, in every tone they can take: 1,520 syllables. The rare letters, such as ฒ and ฃ, are only on the Consonants page. The page fetches ahead only those of the chosen letter.
 
-The site has one synthetic voice: Iapetus, from Google's Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`). A few clips that Gemini did not say well are still Niwat, Microsoft's male Thai voice, through the unofficial `edge-tts` client: the lesson words ยำ, กับ, ผ้าถุง, อา and บ้า, the syllables อู๋, เห้ and โห้, and the vowel คัวะ. Check the terms of both before any commercial use. No Thai speaker has checked the sounds.
+The site has one synthetic voice: Iapetus, from Google's Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`). A few clips that Gemini did not say well are still Niwat, Microsoft's male Thai voice, through the unofficial `edge-tts` client: the lesson words ยำ, กับ, ผ้าถุง, อา, บ้า, โถ, ตื๊อ, ถ้ำ and เถ้า, the syllables อู๋, เห้ and โห้, and the vowel คัวะ. Check the terms of both before any commercial use. The lesson words ข่า, ฉ่ำ and ถ่อ are copies of the same syllables of the Tones page. Of these seven, the recogniser heard only โถ and ข่า as they are written; the others were chosen by their pitch and first letter. No Thai speaker has checked the sounds.
 
 The clips are mono MP3 at 48 kbps (a few are 64), 24 kHz. Convert a new one with `ffmpeg -i in.mp3 -ac 1 -ar 24000 -c:a libmp3lame -b:a 48k out.mp3`. They were 96 kbps up to commit `c7dd915`, which still has those files.
 
