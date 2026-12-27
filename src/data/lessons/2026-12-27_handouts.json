@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-27",
+  "title": {
+    "en": "Days of the week, today and next week",
+    "my": "ရက်သတ္တပတ်ရဲ့ နေ့များ၊ ဒီနေ့ နဲ့ နောက်အပတ်"
+  },
+  "summary": {
+    "en": "A handout on days: the seven days of the week, each in its colour, then today, tomorrow, another day, this week and next week. Most of them are in earlier lessons, and only the new ones are here.",
+    "my": "နေ့တွေအကြောင်း စာရွက်၊ ရက်သတ္တပတ်ရဲ့ ခုနစ်ရက်ကို အရောင်အလိုက်၊ ပြီးတော့ ဒီနေ့၊ မနက်ဖြန်၊ နောက်နေ့၊ ဒီအပတ် နဲ့ နောက်အပတ်။ အများစုက အရင်သင်ခန်းစာတွေမှာ ရှိပြီး အသစ်တွေပဲ ဒီမှာ ပါပါတယ်။"
+  },
+  "groups": [
+    {
+      "title": {
+        "en": "Days of the week",
+        "my": "ရက်သတ္တပတ်"
+      },
+      "words": [
+        {
+          "thai": "วันพฤหัสบดี",
+          "reading": "wan phá rɨ́ hàt sà bɔɔ dii",
+          "en": "Thursday",
+          "my": "ကြာသပတေးနေ့",
+          "sure": true,
+          "note": {
+            "en": "The full name. People mostly say วันพฤหัส (wan phá rɨ́ hàt). The day's colour is orange: สีส้ม (sǐi sôm).",
+            "my": "နာမည်အပြည့်အစုံပါ။ အများအားဖြင့် วันพฤหัส (wan phá rɨ́ hàt) လို့ပဲ ပြောကြပါတယ်။ ဒီရက်ရဲ့ အရောင်က လိမ္မော်ရောင်ပါ။ สีส้ม (sǐi sôm)။"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Today, tomorrow, next week",
+        "my": "ဒီနေ့၊ မနက်ဖြန်၊ နောက်အပတ်"
+      },
+      "words": [
+        {
+          "thai": "วันพรุ่งนี้",
+          "reading": "wan phrûng níi",
+          "en": "tomorrow",
+          "my": "မနက်ဖြန်",
+          "sure": true,
+          "note": {
+            "en": "The same as พรุ่งนี้ (phrûng níi), which is said more often.",
+            "my": "พรุ่งนี้ (phrûng níi) နဲ့ အတူတူပါ။ พรุ่งนี้ ကို ပိုသုံးကြပါတယ်။"
+          }
+        },
+        {
+          "thai": "วันหน้า / วันหลัง",
+          "reading": "wan nâa / wan lǎng",
+          "en": "another day, some day later",
+          "my": "နောက်နေ့",
+          "sure": true,
+          "note": {
+            "en": "For a day that is not fixed yet: ไว้วันหลังนะ (wáy wan lǎng ná) = let's leave it for another day.",
+            "my": "ရက်မသတ်မှတ်ရသေးတဲ့ နောက်နေ့အတွက် သုံးပါတယ်။ ไว้วันหลังนะ (wáy wan lǎng ná) = နောက်နေ့မှပဲ လုပ်ကြတာပေါ့။"
+          }
+        },
+        {
+          "thai": "วันที่แล้ว",
+          "reading": "wan thîi lɛ́ɛw",
+          "en": "the day before, the last day",
+          "my": "ပြီးခဲ့တဲ့နေ့",
+          "sure": true,
+          "note": {
+            "en": "After a day's name it means last: วันจันทร์ที่แล้ว (wan jan thîi lɛ́ɛw) = last Monday.",
+            "my": "နေ့နာမည်နောက်မှာ ထည့်ရင် ပြီးခဲ့တဲ့ လို့ အဓိပ္ပာယ်ရပါတယ်။ วันจันทร์ที่แล้ว (wan jan thîi lɛ́ɛw) = ပြီးခဲ့တဲ့ တနင်္လာနေ့။"
+          }
+        },
+        {
+          "thai": "สัปดาห์",
+          "reading": "sàp daa",
+          "en": "week",
+          "my": "ရက်သတ္တပတ်၊ အပတ်",
+          "sure": true,
+          "note": {
+            "en": "The formal word. In speech, อาทิตย์ (aa thít) is more common.",
+            "my": "စာသုံးစကားပါ။ စကားပြောမှာ อาทิตย์ (aa thít) ကို ပိုသုံးကြပါတယ်။"
+          }
+        },
+        {
+          "thai": "สัปดาห์นี้",
+          "reading": "sàp daa níi",
+          "en": "this week",
+          "my": "ဒီအပတ်",
+          "sure": true
+        },
+        {
+          "thai": "สัปดาห์หน้า",
+          "reading": "sàp daa nâa",
+          "en": "next week",
+          "my": "နောက်အပတ်",
+          "sure": true
+        }
+      ]
+    }
+  ]
+}
