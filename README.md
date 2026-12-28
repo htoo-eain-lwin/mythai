@@ -15,7 +15,7 @@ npm run dev
 
 ## Publish it
 
-Every push to `main` publishes the site at <https://htoo-eain-lwin.github.io/mythai/>. The job in `.github/workflows/publish.yml` does it on GitHub's computers: it records the lesson words that have no sound yet, saves the sounds to `main`, then runs `npm run deploy`, which builds the site and pushes it to the `gh-pages` branch. It needs a Gemini API key as the repository secret `GEMINI_API_KEY`. Its result is under Actions on GitHub: a red run after "Build and publish" means that the site is up, but a word has no sound.
+Every push to `main` publishes the site at <https://htoo-eain-lwin.github.io/mythai/>. The job in `.github/workflows/publish.yml` does it on GitHub's computers: it records the lesson words that have no sound yet, saves the sounds to `main`, then runs `npm run deploy`, which builds the site and pushes it to the `gh-pages` branch. It needs a Gemini API key as the repository secret `GEMINI_API_KEY`. Its result is under Actions on GitHub: a red run after "Build and publish" means that the site is up, but a word has no sound. The last step names the words that were refused.
 
 `npm run deploy` also works from a computer that may push to this repository.
 
@@ -75,9 +75,13 @@ The heads of ข ฃ ช ซ ฆ ฑ are drawn as they are written by hand, curl
 
 To replace a sound that is wrong, remove the word's `audio` line and push.
 
-`scripts/record.py` does the recording. It listens to every take and saves only those heard as the word. A word that is refused three times stays without a sound: spell it the way it is said in `SAID` in the script. If the log shows that it was heard as a spelling that sounds the same, such as รถ for รส, add that spelling to `HEARD` instead. Google allows the key 10 voice requests a minute and 100 a day on its first tier, and every take is one. The recorder sends one every 7 seconds, so 60 words take about 7 minutes. When that runs out the recorder stops, keeps the words it has saved, and the next push after about 15:00 in Thailand goes on with the rest. A run cannot be started again from a cloud session, only by a push to `main` or by hand under Actions.
+`scripts/record.py` does the recording. Google allows the key 10 voice requests a minute and 100 a day on its first tier, however many words a request holds. So the recorder asks for up to ten words in one request, with `<long pause>` between them, and fewer when they are sentences (`GROUPS` and `LETTERS` in the script). It cuts the answer at its pauses, listens to every piece and saves only those heard as their word. It goes through the pieces in the order of the words, so a piece is checked against the word it was said for. A word whose piece is missing or refused is asked for again with two others, and a third time alone. If no word comes out of several groups, the rest is asked for one word at a time. 50 new words take about 5 requests when every piece is right, and the log ends with the number that were sent.
 
-On a computer with the key, `uv run scripts/record.py <word> ...` records right away, and `--to <folder>` saves somewhere else for a try.
+A word that is refused all three times stays without a sound. The recorder writes it to `scripts/refused.json` and leaves it out from then on, so that it does not use up requests at every push. Every run stays red and names it until it has a sound. To get one, spell the word the way it is said in `SAID` in the script. If the log shows that it was heard as a spelling that sounds the same, such as รถ for รส, add that spelling to `HEARD` instead. The next push then asks for it again, and so does one after its lines are taken out of `scripts/refused.json`.
+
+When the day's requests run out the recorder stops, keeps the words it has saved, and the next push after about 15:00 in Thailand goes on with the rest. A run cannot be started again from a cloud session, only by a push to `main` or by hand under Actions.
+
+On a computer with the key, `uv run scripts/record.py <word> ...` records right away, and `--to <folder>` saves somewhere else for a try. Words named like this are asked for even when they are in `scripts/refused.json`.
 
 ## Space
 
@@ -95,7 +99,7 @@ The site has one synthetic voice: Iapetus, from Google's Gemini 3.8 Flash TTS (`
 
 The clips are mono MP3 at 48 kbps (a few are 64), 24 kHz. Convert a new one with `ffmpeg -i in.mp3 -ac 1 -ar 24000 -c:a libmp3lame -b:a 48k out.mp3`. They were 96 kbps up to commit `c7dd915`, which still has those files.
 
-About 60 words went into one request, with `<long pause>` between them and the style "speaking slowly and clearly". The recording was then cut at its pauses, and each piece matched to its word by a speech recogniser.
+About 60 words went into one request, with `<long pause>` between them and the style "speaking slowly and clearly". The recording was then cut at its pauses, and each piece matched to its word by a speech recogniser. `scripts/record.py` records the lesson words the same way, ten at a time.
 
 - **Syllables:** spoken as the tone drill of Thai schools, กา ก่า ก้า ก๊า ก๋า, with the common spelling of each sound. On its own, a syllable that is not a real word often came out in the wrong tone. Letters such as น are drilled with ห in front for the low and rising tones, which the site does not use. The pitch of every clip was checked against its tone, and its first letter against the 20 others.
 - **Vowels:** the long ones, am, ai and ao are the same recordings as in the letter table of the Tones page.
